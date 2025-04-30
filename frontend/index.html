@@ -57,12 +57,37 @@
   <section id="contact" class="py-20 px-6 max-w-3xl mx-auto">
     <h3 class="text-3xl font-bold mb-4">Contact Us</h3>
     <p class="text-gray-400 mb-6">Have a big idea? Looking for a syndicate to back your crypto project? Drop us your details below.</p>
-    <form class="space-y-4">
-      <input type="text" placeholder="Your name" class="w-full p-3 rounded bg-gray-800 text-white border border-gray-700" required />
-      <input type="email" placeholder="Email address" class="w-full p-3 rounded bg-gray-800 text-white border border-gray-700" required />
-      <textarea placeholder="Tell us about your project" rows="5" class="w-full p-3 rounded bg-gray-800 text-white border border-gray-700"></textarea>
+    <form id="contactForm" class="space-y-4">
+      <input type="text" name="name" placeholder="Your name" class="w-full p-3 rounded bg-gray-800 text-white border border-gray-700" required />
+      <input type="email" name="email" placeholder="Email address" class="w-full p-3 rounded bg-gray-800 text-white border border-gray-700" required />
+      <textarea name="message" placeholder="Tell us about your project" rows="5" class="w-full p-3 rounded bg-gray-800 text-white border border-gray-700"></textarea>
       <button type="submit" class="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200">Submit</button>
     </form>
+    <script>
+      document.getElementById('contactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const data = {
+          name: form.name.value,
+          email: form.email.value,
+          message: form.message.value
+        };
+
+        const res = await fetch('https://affect.vc/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+          alert('Message sent!');
+          form.reset();
+        } else {
+          alert(result.error || 'Something went wrong.');
+        }
+      });
+    </script>
   </section>
 
   <footer class="text-center py-6 border-t border-gray-800 text-gray-500 text-sm">
