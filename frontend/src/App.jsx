@@ -56,7 +56,14 @@ import {
   Wrap,
   WrapItem,
   Link,
-  Tooltip
+  Tooltip,
+  Drawer,
+  DrawerBody,
+  DrawerHeader,
+  DrawerOverlay,
+  DrawerContent,
+  DrawerCloseButton,
+  IconButton
 } from '@chakra-ui/react'
 import {
   FaChartLine,
@@ -86,7 +93,8 @@ import {
   FaCheckCircle,
   FaExclamationTriangle,
   FaInfoCircle,
-  FaExternalLinkAlt
+  FaExternalLinkAlt,
+  FaBars
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -281,6 +289,7 @@ const riskFactors = [
 function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState(null)
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const { isOpen: isMobileMenuOpen, onOpen: onMobileMenuOpen, onClose: onMobileMenuClose } = useDisclosure()
 
   const cardBg = useColorModeValue('white', '#1a1a1a')
   const borderColor = useColorModeValue('gray.200', '#2a2a2a')
@@ -299,11 +308,10 @@ function HomePage() {
               <Heading size="lg" color="#1DB954">
                 Affect.fund
               </Heading>
-              <Badge colorScheme="green" variant="solid" px={3} py={1} borderRadius="full">
-                Diversified Growth Fund
-              </Badge>
             </HStack>
-            <HStack spacing={4}>
+
+            {/* Desktop Navigation */}
+            <HStack spacing={4} display={{ base: "none", md: "flex" }}>
               <Button
                 variant="outline"
                 size="sm"
@@ -329,9 +337,64 @@ function HomePage() {
                 Schedule Meeting
               </Button>
             </HStack>
+
+            {/* Mobile Menu Button */}
+            <IconButton
+              display={{ base: "flex", md: "none" }}
+              onClick={onMobileMenuOpen}
+              icon={<FaBars />}
+              variant="outline"
+              borderColor="#1DB954"
+              color="#1DB954"
+              _hover={{ bg: "#1DB954", color: "white" }}
+              aria-label="Open menu"
+            />
           </Flex>
         </Container>
       </Box>
+
+      {/* Mobile Navigation Drawer */}
+      <Drawer isOpen={isMobileMenuOpen} placement="right" onClose={onMobileMenuClose}>
+        <DrawerOverlay />
+        <DrawerContent bg="#121212" borderLeft="1px solid" borderColor="#2a2a2a">
+          <DrawerCloseButton color="#1DB954" />
+          <DrawerHeader color="#1DB954" borderBottom="1px solid" borderColor="#2a2a2a">
+            Menu
+          </DrawerHeader>
+          <DrawerBody>
+            <VStack spacing={4} align="stretch" pt={4}>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/assets"
+                onClick={onMobileMenuClose}
+                w="full"
+              >
+                View All Assets
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as="a"
+                href="https://tidycal.com/benvspak/investment-consultation"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onMobileMenuClose}
+                w="full"
+              >
+                Schedule Meeting
+              </Button>
+            </VStack>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
 
       {/* Hero Section */}
       <Container maxW="7xl" py={20}>
@@ -562,29 +625,43 @@ function HomePage() {
             </CardHeader>
             <CardBody>
               <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6}>
-                {fundCategories.map((category, index) => (
-                  <Box key={index}>
-                    <VStack spacing={3}>
-                      <Icon as={category.icon} boxSize={8} color={category.color} />
-                      <Text fontWeight="bold" color="white" textAlign="center">
-                        {category.name}
-                      </Text>
-                      <Text fontSize="2xl" fontWeight="bold" color={category.color}>
-                        {category.percentage}%
-                      </Text>
-                      <Progress
-                        value={category.percentage}
-                        colorScheme={category.color.split('.')[0]}
-                        size="lg"
-                        w="full"
-                        borderRadius="md"
-                      />
-                      <Text fontSize="sm" color={textMuted} textAlign="center">
-                        {category.description}
-                      </Text>
-                    </VStack>
-                  </Box>
-                ))}
+                {fundCategories.map((category, index) => {
+                  // Map category IDs to valid Chakra UI colorSchemes
+                  const colorSchemeMap = {
+                    'tech-ai': 'green',
+                    'semiconductors': 'blue',
+                    'healthcare': 'purple',
+                    'financials': 'orange',
+                    'crypto': 'yellow',
+                    'consumer': 'teal',
+                    'energy': 'cyan',
+                    'international': 'pink'
+                  }
+
+                  return (
+                    <Box key={index}>
+                      <VStack spacing={3}>
+                        <Icon as={category.icon} boxSize={8} color={category.color} />
+                        <Text fontWeight="bold" color="white" textAlign="center">
+                          {category.name}
+                        </Text>
+                        <Text fontSize="2xl" fontWeight="bold" color={category.color}>
+                          {category.percentage}%
+                        </Text>
+                        <Progress
+                          value={category.percentage}
+                          colorScheme={colorSchemeMap[category.id] || 'green'}
+                          size="lg"
+                          w="full"
+                          borderRadius="md"
+                        />
+                        <Text fontSize="sm" color={textMuted} textAlign="center">
+                          {category.description}
+                        </Text>
+                      </VStack>
+                    </Box>
+                  )
+                })}
               </SimpleGrid>
             </CardBody>
           </Card>
@@ -619,23 +696,23 @@ function HomePage() {
                         </VStack>
                       </Flex>
                     </CardHeader>
-                    <CardBody>
+                    <CardBody overflowX="auto">
                       <Table variant="simple" colorScheme="gray">
                         <Thead>
                           <Tr>
                             <Th color={textMuted}>Symbol</Th>
-                            <Th color={textMuted}>Company</Th>
+                            <Th color={textMuted} display={{ base: "none", sm: "table-cell" }}>Company</Th>
                             <Th color={textMuted}>Weight</Th>
-                            <Th color={textMuted}>Investment Thesis</Th>
+                            <Th color={textMuted} display={{ base: "none", md: "table-cell" }}>Investment Thesis</Th>
                           </Tr>
                         </Thead>
                         <Tbody>
                           {category.keyHoldings.map((holding, holdingIndex) => (
                             <Tr key={holdingIndex}>
                               <Td color={textPrimary} fontWeight="bold">{holding.symbol}</Td>
-                              <Td color={textSecondary}>{holding.name}</Td>
+                              <Td color={textSecondary} display={{ base: "none", sm: "table-cell" }}>{holding.name}</Td>
                               <Td color={category.color} fontWeight="medium">{holding.weight}</Td>
-                              <Td color={textMuted} fontSize="sm">{holding.note}</Td>
+                              <Td color={textMuted} fontSize="sm" display={{ base: "none", md: "table-cell" }}>{holding.note}</Td>
                             </Tr>
                           ))}
                         </Tbody>

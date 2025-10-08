@@ -152,9 +152,6 @@ function AssetsPage() {
               <Heading size="lg" color="#1DB954" as={RouterLink} to="/" cursor="pointer">
                 Affect.fund
               </Heading>
-              <Badge colorScheme="green" variant="solid" px={3} py={1} borderRadius="full">
-                Live Asset Tracker
-              </Badge>
             </HStack>
             <HStack spacing={4}>
               <Button
