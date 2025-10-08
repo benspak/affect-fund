@@ -3,6 +3,8 @@ import cors from 'cors'
 import helmet from 'helmet'
 import rateLimit from 'express-rate-limit'
 import dotenv from 'dotenv'
+import { startPriceMonitoring, getLatestPrices, getPriceBySymbol } from './jobs/priceMonitor.js'
+import { testFinnhubConnection } from './services/finnhubService.js'
 
 dotenv.config()
 
@@ -149,6 +151,85 @@ app.get('/api/performance', (req, res) => {
   res.json(performance)
 })
 
+// Get all latest prices from Finnhub
+app.get('/api/prices', (req, res) => {
+  try {
+    const priceData = getLatestPrices()
+
+    res.json({
+      success: true,
+      data: priceData.prices,
+      lastUpdate: priceData.lastUpdate,
+      count: priceData.count
+    })
+  } catch (error) {
+    console.error('Error fetching prices:', error)
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch prices',
+      message: error.message
+    })
+  }
+})
+
+// Get price for a specific symbol
+app.get('/api/prices/:symbol', (req, res) => {
+  try {
+    const { symbol } = req.params
+    const price = getPriceBySymbol(symbol.toUpperCase())
+
+    if (price) {
+      res.json({
+        success: true,
+        data: price
+      })
+    } else {
+      res.status(404).json({
+        success: false,
+        error: 'Symbol not found',
+        message: `No price data available for ${symbol}`
+      })
+    }
+  } catch (error) {
+    console.error('Error fetching price:', error)
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch price',
+      message: error.message
+    })
+  }
+})
+
+// Get top gainers and losers
+app.get('/api/prices/market/movers', (req, res) => {
+  try {
+    const priceData = getLatestPrices()
+    const prices = priceData.prices
+
+    // Sort by percent change
+    const sortedByChange = [...prices].sort((a, b) => b.percentChange - a.percentChange)
+
+    const topGainers = sortedByChange.slice(0, 10)
+    const topLosers = sortedByChange.slice(-10).reverse()
+
+    res.json({
+      success: true,
+      data: {
+        topGainers,
+        topLosers,
+        lastUpdate: priceData.lastUpdate
+      }
+    })
+  } catch (error) {
+    console.error('Error fetching market movers:', error)
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch market movers',
+      message: error.message
+    })
+  }
+})
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack)
@@ -163,7 +244,21 @@ app.use('*', (req, res) => {
   res.status(404).json({ error: 'Route not found' })
 })
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
   console.log(`🚀 Affect.fund API server running on port ${PORT}`)
   console.log(`📊 Environment: ${process.env.NODE_ENV || 'development'}`)
+
+  // Test Finnhub connection
+  console.log('\n🔍 Testing Finnhub API connection...')
+  const isConnected = await testFinnhubConnection()
+
+  if (isConnected) {
+    console.log('✅ Finnhub API connection successful')
+
+    // Start price monitoring service
+    startPriceMonitoring()
+  } else {
+    console.error('❌ Finnhub API connection failed. Please check your FINNHUB_API_KEY in .env')
+    console.log('⚠️  Price monitoring service not started')
+  }
 })
