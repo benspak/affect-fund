@@ -12,5 +12,12 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  build: {
+    // Ensure proper build output
+    outDir: 'dist',
+    emptyOutDir: true,
+    // Copy public folder files to dist
+    copyPublicDir: true
   }
 })
