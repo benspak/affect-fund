@@ -49,11 +49,10 @@ A professional investment fund providing hand-selected, expert-curated stock and
 - **React Icons** for consistent iconography
 
 ### Backend
-- **Node.js** with Express.js
-- **MongoDB** with Mongoose for data persistence
-- **Stripe** for payment processing
-- **Resend** for transactional emails
-- **OpenAI API** for AI-powered insights
+- **Node.js** script-based architecture (no Express server)
+- **JSON file storage** for price data
+- **Finnhub API** for real-time market data
+- **Lightweight & efficient** - runs as scheduled script
 
 ### Infrastructure
 - **Render.com** for hosting and deployment
@@ -65,7 +64,7 @@ A professional investment fund providing hand-selected, expert-curated stock and
 ### Prerequisites
 - Node.js 18+
 - npm or yarn
-- MongoDB (local or cloud)
+- Finnhub API key (free at https://finnhub.io/ - 60 calls/minute)
 
 ### Installation
 
@@ -77,27 +76,49 @@ A professional investment fund providing hand-selected, expert-curated stock and
 
 2. **Install dependencies**
    ```bash
-   npm run install-all
+   # Install backend dependencies
+   cd backend
+   npm install
+
+   # Install frontend dependencies
+   cd ../frontend
+   npm install
    ```
 
 3. **Environment Setup**
    ```bash
-   # Quick setup (recommended)
-   ./setup-env.sh
-
-   # Or manually copy environment files
-   cp backend/env.example backend/.env
-   cp frontend/env.example frontend/.env
+   # Create backend .env file
+   cd backend
+   cp env.example .env
    ```
 
-4. **Start development servers**
+   Edit `backend/.env` and add your Finnhub API key:
+   ```env
+   FINNHUB_API_KEY=your_actual_api_key_here
+   ```
+
+4. **Test Finnhub Connection**
    ```bash
+   cd backend
+   npm run test:finnhub
+   ```
+
+5. **Fetch initial asset prices**
+   ```bash
+   # From backend directory
+   npm run fetch-prices
+   ```
+
+6. **Start frontend development server**
+   ```bash
+   # From frontend directory
+   cd ../frontend
    npm run dev
    ```
 
-This will start:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:5000
+   Frontend will be available at: http://localhost:5173
+
+   **Note**: The backend runs as a script (not a server). The frontend reads directly from static JSON files in `frontend/public/`.
 
 ### Environment Variables
 
@@ -105,45 +126,71 @@ Create `.env` files in both `frontend/` and `backend/` directories:
 
 #### Backend (.env)
 ```env
-# Server Configuration
+# Node Environment
 NODE_ENV=development
-PORT=5001
-FRONTEND_URL=http://localhost:3000
 
-# Database
-MONGODB_URI=mongodb://localhost:27017/affect-fund
-
-# Stripe Payment Processing
-STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key_here
-STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret_here
-
-# Email Service (Resend)
-RESEND_API_KEY=re_your_resend_api_key_here
-
-# OpenAI API for AI-powered insights
-OPENAI_API_KEY=sk-your_openai_api_key_here
-
-# JWT Authentication
-JWT_SECRET=your_super_secret_jwt_key_here
+# Finnhub API (Stock Market Data)
+# Get your free API key at: https://finnhub.io/register
+# Free tier: 60 API calls per minute
+FINNHUB_API_KEY=your_finnhub_api_key_here
 ```
 
 #### Frontend (.env)
-```env
-# API Configuration
-VITE_API_URL=http://localhost:5001/api
+Frontend currently doesn't require environment variables (reads from static JSON files).
 
-# Stripe Payment Processing (Public Key)
-VITE_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_publishable_key_here
+## 📊 Price System
 
-# App Configuration
-VITE_APP_NAME=Affect.fund
-VITE_APP_VERSION=1.0.0
+### How It Works
 
-# Feature Flags
-VITE_ENABLE_ANALYTICS=true
-VITE_ENABLE_PAYMENTS=true
-VITE_ENABLE_AI_INSIGHTS=true
+Affect.fund uses a **static JSON-based** price tracking system with two key files in `frontend/public/`:
+
+1. **`asset_prices_at_start.json`** - Inception prices (baseline, never changes)
+2. **`current_asset_prices.json`** - Current prices (updated via script)
+
+The frontend reads directly from these JSON files - **no API server required!**
+
+### Updating Prices
+
+Fetch latest prices for all assets:
+```bash
+cd backend
+npm run fetch-prices
 ```
+
+Or run the main script:
+```bash
+cd backend
+npm start
+```
+
+This will:
+- Read symbols from `current_asset_prices.json`
+- Fetch current prices from Finnhub API (respects 60 calls/min rate limit)
+- Update the file with new data
+- Takes ~3-4 minutes for 230+ assets
+
+### Available Commands
+
+```bash
+npm start              # Run price fetch once
+npm run fetch-prices   # Direct price fetch script
+npm run test:finnhub   # Test API connection
+```
+
+### Adding New Assets
+
+1. Edit `frontend/public/current_asset_prices.json`
+2. Add the asset with this structure:
+   ```json
+   {
+     "company": "Company Name",
+     "symbol": "TICKER",
+     "notes": "Investment thesis",
+     "priceDetails": null
+   }
+   ```
+3. Run `npm run fetch-prices` to populate price data
+4. Update `asset_prices_at_start.json` if setting inception price
 
 ## 📈 Performance Metrics
 
@@ -162,25 +209,44 @@ VITE_ENABLE_AI_INSIGHTS=true
 
 ## 🔒 Security
 
-- Helmet.js for security headers
-- Rate limiting to prevent abuse
-- CORS configuration for cross-origin requests
-- Environment variable protection
+- Static file architecture - no exposed API endpoints
+- Environment variable protection for API keys
+- Respects Finnhub API rate limits (60 calls/minute)
+- Client-side data validation
 
 ## 📱 Deployment
 
 ### Render.com Setup
 
-1. **Backend Deployment**
-   - Connect GitHub repository
-   - Set build command: `cd backend && npm install`
-   - Set start command: `cd backend && npm start`
-   - Add environment variables
-
-2. **Frontend Deployment**
+1. **Frontend Deployment** (Static Site)
    - Connect GitHub repository
    - Set build command: `cd frontend && npm install && npm run build`
    - Set publish directory: `frontend/dist`
+   - Add `_redirects` file for client-side routing
+
+2. **Backend - Scheduled Price Updates** (Cron Job)
+   - Create a Render Cron Job service
+   - Command: `cd backend && npm install && npm run fetch-prices`
+   - Schedule: Daily at market close (e.g., `0 20 * * *` for 8 PM UTC)
+   - Add environment variable: `FINNHUB_API_KEY`
+
+   **Note**: The backend runs as a scheduled script, not a web service. This is more efficient and cost-effective since the frontend reads from static JSON files.
+
+### Alternative: Manual Updates
+
+You can also update prices manually by running locally:
+```bash
+cd backend
+npm run fetch-prices
+```
+
+Then commit and push the updated JSON files:
+```bash
+cd frontend/public
+git add current_asset_prices.json
+git commit -m "Update asset prices"
+git push
+```
 
 ## 🤝 Contributing
 

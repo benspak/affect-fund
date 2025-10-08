@@ -1,20 +1,18 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import cron from 'node-cron'
 import { getStockQuote } from './services/finnhubService.js'
-import { savePriceSnapshot, getDatabaseStats } from './database/db.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-const ASSETS_FILE_PATH = path.join(__dirname, '../frontend/public/Assets_with_prices.json')
+const CURRENT_PRICES_PATH = path.join(__dirname, '../frontend/public/current_asset_prices.json')
 const DELAY_BETWEEN_REQUESTS = 1100 // 1.1 seconds to stay under 60 requests/minute
 
 let isRunning = false
 
 /**
- * Fetch price details for all assets and update both JSON file and database
+ * Fetch price details for all assets and update JSON file
  */
 async function fetchAndUpdateAssetPrices() {
   // Prevent concurrent runs
@@ -31,10 +29,10 @@ async function fetchAndUpdateAssetPrices() {
     console.log('🚀 STARTING PRICE UPDATE')
     console.log('='.repeat(70))
     console.log(`⏰ Started at: ${new Date().toLocaleString()}`)
-    console.log('📖 Reading Assets_with_prices.json...')
+    console.log(`📖 Reading current_asset_prices.json...`)
 
-    // Read the assets file
-    const assetsData = JSON.parse(fs.readFileSync(ASSETS_FILE_PATH, 'utf-8'))
+    // Read the current assets file
+    const assetsData = JSON.parse(fs.readFileSync(CURRENT_PRICES_PATH, 'utf-8'))
 
     console.log(`\n📊 Found ${assetsData.length} assets to process`)
     console.log(`⏳ Estimated time: ~${Math.ceil(assetsData.length * DELAY_BETWEEN_REQUESTS / 1000 / 60)} minutes\n`)
@@ -92,22 +90,14 @@ async function fetchAndUpdateAssetPrices() {
       }
     }
 
-    // Save to JSON file (for caching)
-    console.log(`\n💾 Saving to JSON file: ${ASSETS_FILE_PATH}...`)
+    // Save to JSON file
+    console.log(`\n💾 Saving to: ${CURRENT_PRICES_PATH}...`)
     fs.writeFileSync(
-      ASSETS_FILE_PATH,
+      CURRENT_PRICES_PATH,
       JSON.stringify(updatedAssets, null, 2),
       'utf-8'
     )
     console.log('✅ JSON file updated successfully')
-
-    // Save to database (for long-term storage and queries)
-    console.log('\n💾 Saving to database...')
-    const savedCount = savePriceSnapshot(updatedAssets)
-    console.log('✅ Database updated successfully')
-
-    // Get database stats
-    const dbStats = getDatabaseStats()
 
     // Calculate execution time
     const executionTime = ((Date.now() - startTime) / 1000 / 60).toFixed(2)
@@ -120,13 +110,7 @@ async function fetchAndUpdateAssetPrices() {
     console.log(`📊 Total assets: ${assetsData.length}`)
     console.log(`✓  Successfully fetched: ${successCount} (${(successCount / assetsData.length * 100).toFixed(1)}%)`)
     console.log(`✗  Failed to fetch: ${failCount} (${(failCount / assetsData.length * 100).toFixed(1)}%)`)
-    console.log(`\n📁 JSON Cache: ${ASSETS_FILE_PATH}`)
-    console.log(`\n💾 Database Statistics:`)
-    console.log(`   Total records: ${dbStats.totalRecords}`)
-    console.log(`   Unique symbols: ${dbStats.uniqueSymbols}`)
-    console.log(`   Database size: ${dbStats.databaseSizeMB} MB`)
-    console.log(`   Latest snapshot: ${dbStats.latestSnapshot}`)
-    console.log(`   Oldest snapshot: ${dbStats.oldestSnapshot}`)
+    console.log(`\n📁 Updated file: ${CURRENT_PRICES_PATH}`)
     console.log('='.repeat(70))
     console.log(`⏰ Completed at: ${new Date().toLocaleString()}`)
     console.log('='.repeat(70) + '\n')
@@ -137,32 +121,6 @@ async function fetchAndUpdateAssetPrices() {
   } finally {
     isRunning = false
   }
-}
-
-/**
- * Start the scheduled price fetching service
- * Runs once per day at 9:00 AM
- */
-export function startScheduledPriceFetching() {
-  console.log('\n🚀 Starting scheduled price fetching service...')
-  console.log('📅 Schedule: Once per day at 9:00 AM')
-
-  // Run immediately on startup (optional - comment out if you don't want this)
-  console.log('\n▶️  Running initial price fetch...')
-  fetchAndUpdateAssetPrices()
-
-  // Schedule to run once per day at 9:00 AM
-  // Cron pattern: '0 9 * * *' = every day at 9:00 AM
-  const job = cron.schedule('0 9 * * *', () => {
-    console.log('\n⏰ Cron job triggered: Running scheduled price update')
-    fetchAndUpdateAssetPrices()
-  })
-
-  console.log('✅ Price fetching cron job scheduled successfully')
-  console.log('💡 Next run: Tomorrow at 9:00 AM')
-  console.log('💡 To run manually, use: npm run fetch-prices\n')
-
-  return job
 }
 
 // If run directly (not imported), execute once

@@ -42,17 +42,6 @@ import {
   ListItem,
   ListIcon,
   useDisclosure,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
-  Accordion,
-  AccordionItem,
-  AccordionButton,
-  AccordionPanel,
-  AccordionIcon,
   Wrap,
   WrapItem,
   Link,
@@ -68,33 +57,24 @@ import {
 import {
   FaChartLine,
   FaBitcoin,
-  FaBuilding,
   FaShieldAlt,
   FaRocket,
   FaDollarSign,
   FaArrowUp,
-  FaGem,
   FaCogs,
   FaHeartbeat,
-  FaCoins,
   FaGlobe,
-  FaIndustry,
-  FaCar,
   FaShoppingCart,
   FaBolt,
-  FaDatabase,
   FaRobot,
   FaChartPie,
-  FaDownload,
-  FaFileAlt,
   FaCalendarAlt,
   FaUsers,
   FaAward,
-  FaCheckCircle,
   FaExclamationTriangle,
-  FaInfoCircle,
   FaExternalLinkAlt,
-  FaBars
+  FaBars,
+  FaArrowDown
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -287,9 +267,8 @@ const riskFactors = [
 ]
 
 function HomePage() {
-  const [selectedCategory, setSelectedCategory] = useState(null)
-  const { isOpen, onOpen, onClose } = useDisclosure()
   const { isOpen: isMobileMenuOpen, onOpen: onMobileMenuOpen, onClose: onMobileMenuClose } = useDisclosure()
+  const [portfolioStats, setPortfolioStats] = useState({})
 
   const cardBg = useColorModeValue('white', '#1a1a1a')
   const borderColor = useColorModeValue('gray.200', '#2a2a2a')
@@ -297,6 +276,36 @@ function HomePage() {
   const textSecondary = useColorModeValue('gray.600', 'gray.300')
   const textMuted = useColorModeValue('gray.500', 'gray.400')
   const headingColor = useColorModeValue('gray.800', 'white')
+
+  useEffect(() => {
+    // Load real portfolio data from JSON file
+    fetch('/current_asset_prices.json')
+      .then(response => response.json())
+      .then(data => {
+        // Calculate real portfolio statistics
+        const totalAssets = data.length
+        const gainers = data.filter(a => a.priceDetails && a.priceDetails.percentChange > 0).length
+        const losers = data.filter(a => a.priceDetails && a.priceDetails.percentChange < 0).length
+        const avgChange = data.reduce((sum, a) => sum + (a.priceDetails?.percentChange || 0), 0) / totalAssets
+
+        // Get top and bottom performers
+        const sorted = [...data].filter(a => a.priceDetails).sort((a, b) => b.priceDetails.percentChange - a.priceDetails.percentChange)
+
+        // Calculate total portfolio value
+        const totalValue = data.reduce((sum, a) => sum + (a.priceDetails?.currentPrice || 0), 0)
+
+        setPortfolioStats({
+          totalAssets,
+          gainers,
+          losers,
+          avgChange,
+          totalValue,
+          topGainer: sorted[0],
+          topLoser: sorted[sorted.length - 1]
+        })
+      })
+      .catch(error => console.error('Error loading portfolio data:', error))
+  }, [])
 
   return (
     <Box minH="100vh" bg="#191414">
@@ -397,224 +406,174 @@ function HomePage() {
       </Drawer>
 
       {/* Hero Section */}
-      <Container maxW="7xl" py={20}>
-        <VStack spacing={8} textAlign="center">
-          <VStack spacing={6}>
+      <Container maxW="7xl" py={12}>
+        <VStack spacing={6} textAlign="center">
+          <VStack spacing={4}>
             <Heading
               as="h1"
-              size="4xl"
+              size="3xl"
               bgGradient="linear(to-r, #1DB954, #1ed760)"
               bgClip="text"
               fontWeight="bold"
             >
-              Affect.fund Diversified Growth Fund
+              Affect.fund Diversified Growth Portfolio
             </Heading>
-            <Text fontSize="xl" color={textSecondary} maxW="4xl">
-              Expert-Curated Investment Fund for High-Net-Worth Individuals and Institutional Investors
+            <Text fontSize="xl" color="gray.300" maxW="4xl">
+              Professional portfolio management with daily performance tracking
             </Text>
-            <Text fontSize="lg" color={textMuted} maxW="3xl">
-              A hand-selected portfolio of 229+ assets spanning technology, healthcare,
-              financial services, and digital assets. Each holding is personally researched
-              and selected by our investment team for sophisticated investors seeking
-              diversified exposure to the world's most innovative companies.
+            <Text fontSize="md" color="gray.400" maxW="3xl">
+              {portfolioStats.totalAssets || 229} hand-selected assets spanning technology, healthcare,
+              financial services, and digital assets - all professionally researched and actively monitored
             </Text>
           </VStack>
+        </VStack>
+      </Container>
 
-          {/* Key Metrics */}
-          <SimpleGrid columns={{ base: 2, md: 4 }} spacing={8} w="full" maxW="4xl">
-            <Stat textAlign="center">
-              <StatLabel color={textMuted}>Target AUM</StatLabel>
-              <StatNumber color="#1DB954" fontSize="2xl">$100K</StatNumber>
-              <StatHelpText color={textMuted}>Year 1 Target</StatHelpText>
-            </Stat>
-            <Stat textAlign="center">
-              <StatLabel color={textMuted}>Fund Launch</StatLabel>
-              <StatNumber color="#1DB954" fontSize="2xl">Oct 7, 2025</StatNumber>
-              <StatHelpText color={textMuted}>Inception Date</StatHelpText>
-            </Stat>
-            <Stat textAlign="center">
-              <StatLabel color={textMuted}>Target Return</StatLabel>
-              <StatNumber color="#1DB954" fontSize="2xl">20-25%</StatNumber>
-              <StatHelpText color={textMuted}>Annual Target</StatHelpText>
-            </Stat>
-            <Stat textAlign="center">
-              <StatLabel color={textMuted}>Portfolio Holdings</StatLabel>
-              <StatNumber color="#1DB954" fontSize="2xl">229</StatNumber>
-              <StatHelpText color={textMuted}>Diversified Assets</StatHelpText>
-            </Stat>
-          </SimpleGrid>
-
-          {/* Fund Details Summary */}
-          <Card bg="#1a1a1a" borderRadius="xl" border="2px solid" borderColor="#1DB954" w="full" maxW="4xl">
-            <CardHeader>
-              <Flex align="center" gap={3}>
-                <Icon as={FaGem} color="#1DB954" boxSize={6} />
-                <Heading size="md" color="white">Fund Details</Heading>
-                <Badge colorScheme="green" variant="solid" ml="auto">
-                  Investment Information
-                </Badge>
-              </Flex>
-            </CardHeader>
+      {/* Portfolio Statistics */}
+      <Container maxW="7xl" pb={8}>
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6}>
+          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
             <CardBody>
-              <SimpleGrid columns={{ base: 1, md: 2, lg: 5 }} spacing={6}>
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaCalendarAlt} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Inception Date</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="lg" textAlign="center">{fundDetails.inceptionDate}</Text>
-                </VStack>
-
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaDollarSign} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Minimum Investment</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="lg" textAlign="center">{fundDetails.minimumInvestment}</Text>
-                </VStack>
-
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaCogs} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Management Fee</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="lg" textAlign="center">{fundDetails.managementFee}</Text>
-                </VStack>
-
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaArrowUp} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Performance Fee</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="lg" textAlign="center">{fundDetails.performanceFee}</Text>
-                </VStack>
-
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaChartPie} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Expense Ratio</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="lg" textAlign="center">{fundDetails.expenseRatio}</Text>
-                </VStack>
-              </SimpleGrid>
+              <Stat>
+                <StatLabel color="gray.400">Total Assets</StatLabel>
+                <StatNumber color="#1DB954" fontSize="3xl">{portfolioStats.totalAssets || '...'}</StatNumber>
+                <StatHelpText color="gray.400">
+                  <HStack spacing={2}>
+                    <Text color="green.400">{portfolioStats.gainers || 0} gainers</Text>
+                    <Text>•</Text>
+                    <Text color="red.400">{portfolioStats.losers || 0} losers</Text>
+                  </HStack>
+                </StatHelpText>
+              </Stat>
             </CardBody>
           </Card>
 
+          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+            <CardBody>
+              <Stat>
+                <StatLabel color="gray.400">Portfolio Performance</StatLabel>
+                <StatNumber color={portfolioStats.avgChange >= 0 ? 'green.400' : 'red.400'} fontSize="3xl">
+                  {portfolioStats.avgChange ?
+                    `${portfolioStats.avgChange >= 0 ? '+' : ''}${portfolioStats.avgChange.toFixed(2)}%`
+                    : '...'
+                  }
+                </StatNumber>
+                <StatHelpText color="gray.400">
+                  {portfolioStats.avgChange >= 0 ? (
+                    <HStack spacing={1}>
+                      <StatArrow type="increase" />
+                      <Text>Daily average change</Text>
+                    </HStack>
+                  ) : (
+                    <HStack spacing={1}>
+                      <StatArrow type="decrease" />
+                      <Text>Daily average change</Text>
+                    </HStack>
+                  )}
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
 
-        </VStack>
+          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="green.500">
+            <CardBody>
+              <Stat>
+                <StatLabel color="gray.400">Top Performer</StatLabel>
+                <StatNumber color="green.400" fontSize="2xl">
+                  {portfolioStats.topGainer?.symbol || '...'}
+                </StatNumber>
+                <StatHelpText color="gray.400">
+                  <HStack spacing={1}>
+                    <Icon as={FaArrowUp} color="green.400" />
+                    <Text color="green.400">
+                      {portfolioStats.topGainer ?
+                        `+${portfolioStats.topGainer.priceDetails.percentChange.toFixed(2)}%`
+                        : '...'
+                      }
+                    </Text>
+                  </HStack>
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+
+          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="red.500">
+            <CardBody>
+              <Stat>
+                <StatLabel color="gray.400">Biggest Decline</StatLabel>
+                <StatNumber color="red.400" fontSize="2xl">
+                  {portfolioStats.topLoser?.symbol || '...'}
+                </StatNumber>
+                <StatHelpText color="gray.400">
+                  <HStack spacing={1}>
+                    <Icon as={FaArrowDown} color="red.400" />
+                    <Text color="red.400">
+                      {portfolioStats.topLoser ?
+                        `${portfolioStats.topLoser.priceDetails.percentChange.toFixed(2)}%`
+                        : '...'
+                      }
+                    </Text>
+                  </HStack>
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+        </SimpleGrid>
       </Container>
 
       <Divider borderColor="#2a2a2a" />
 
-      {/* Fund Overview */}
-      <Container maxW="7xl" py={20}>
-        <VStack spacing={12}>
-          <VStack spacing={4} textAlign="center">
-            <Heading size="2xl" color="white">
-              Fund Overview & Strategy
-            </Heading>
-            <Text fontSize="lg" color={textMuted} maxW="3xl">
-              Our investment strategy combines hands-on fundamental analysis with thematic investing
-              to capture growth across multiple sectors and asset classes. Every decision is made
-              through careful manual research and expert judgment.
-            </Text>
-          </VStack>
+      {/* Investment Details */}
+      <Container maxW="7xl" py={12}>
+        <VStack spacing={8}>
+          <Heading size="xl" color="white" textAlign="center">
+            Investment Details
+          </Heading>
 
-          <Grid templateColumns={{ base: "1fr", lg: "repeat(2, 1fr)" }} gap={8}>
-            <GridItem>
-              <Card bg={cardBg} borderRadius="xl" borderColor={borderColor}>
-                <CardHeader>
-                  <Heading size="md" color={textPrimary}>Investment Philosophy</Heading>
-                </CardHeader>
-                <CardBody>
-                  <VStack align="start" spacing={4}>
-                    <List spacing={3}>
-                      <ListItem>
-                        <ListIcon as={FaCheckCircle} color="#1DB954" />
-                        <Text color={textSecondary}>Long-term growth orientation with quality focus</Text>
-                      </ListItem>
-                      <ListItem>
-                        <ListIcon as={FaCheckCircle} color="#1DB954" />
-                        <Text color={textSecondary}>Diversification across sectors and geographies</Text>
-                      </ListItem>
-                      <ListItem>
-                        <ListIcon as={FaCheckCircle} color="#1DB954" />
-                        <Text color={textSecondary}>Risk-adjusted returns through careful selection</Text>
-                      </ListItem>
-                      <ListItem>
-                        <ListIcon as={FaCheckCircle} color="#1DB954" />
-                        <Text color={textSecondary}>ESG considerations in investment decisions</Text>
-                      </ListItem>
-                    </List>
-                  </VStack>
-                </CardBody>
-              </Card>
-            </GridItem>
+          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a" w="full">
+            <CardBody>
+              <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6}>
+                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
+                  <Icon as={FaCalendarAlt} color="#1DB954" boxSize={8} />
+                  <Text color="gray.400" fontSize="sm" textAlign="center">Inception Date</Text>
+                  <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">
+                    {fundDetails.inceptionDate}
+                  </Text>
+                </VStack>
 
-            <GridItem>
-              <Card bg={cardBg} borderRadius="xl" border="2px solid" borderColor="#1DB954">
-                <CardHeader>
-                  <Flex align="center" gap={3}>
-                    <Icon as={FaChartLine} color="#1DB954" boxSize={6} />
-                    <Heading size="md" color={textPrimary}>Fund Details</Heading>
-                    <Badge colorScheme="green" variant="solid" ml="auto">
-                      Key Information
-                    </Badge>
-                  </Flex>
-                </CardHeader>
-                <CardBody>
-                  <VStack align="start" spacing={5}>
-                    <HStack justify="space-between" w="full" p={3} bg="#1a1a1a" borderRadius="md">
-                      <VStack align="start" spacing={1}>
-                        <Text color={textMuted} fontSize="sm">Inception Date</Text>
-                        <Text color="#1DB954" fontWeight="bold" fontSize="lg">{fundDetails.inceptionDate}</Text>
-                      </VStack>
-                      <Icon as={FaCalendarAlt} color="#1DB954" boxSize={5} />
-                    </HStack>
+                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
+                  <Icon as={FaDollarSign} color="#1DB954" boxSize={8} />
+                  <Text color="gray.400" fontSize="sm" textAlign="center">Minimum Investment</Text>
+                  <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">
+                    {fundDetails.minimumInvestment}
+                  </Text>
+                </VStack>
 
-                    <HStack justify="space-between" w="full" p={3} bg="#1a1a1a" borderRadius="md">
-                      <VStack align="start" spacing={1}>
-                        <Text color={textMuted} fontSize="sm">Minimum Investment</Text>
-                        <Text color="#1DB954" fontWeight="bold" fontSize="lg">{fundDetails.minimumInvestment}</Text>
-                      </VStack>
-                      <Icon as={FaDollarSign} color="#1DB954" boxSize={5} />
-                    </HStack>
-
-                    <HStack justify="space-between" w="full" p={3} bg="#1a1a1a" borderRadius="md">
-                      <VStack align="start" spacing={1}>
-                        <Text color={textMuted} fontSize="sm">Management Fee</Text>
-                        <Text color="#1DB954" fontWeight="bold" fontSize="lg">{fundDetails.managementFee}</Text>
-                        <Text color={textMuted} fontSize="xs">Annual fee</Text>
-                      </VStack>
-                      <Icon as={FaCogs} color="#1DB954" boxSize={5} />
-                    </HStack>
-
-                    <HStack justify="space-between" w="full" p={3} bg="#1a1a1a" borderRadius="md">
-                      <VStack align="start" spacing={1}>
-                        <Text color={textMuted} fontSize="sm">Performance Fee</Text>
-                        <Text color="#1DB954" fontWeight="bold" fontSize="lg">{fundDetails.performanceFee}</Text>
-                        <Text color={textMuted} fontSize="xs">On profits only</Text>
-                      </VStack>
-                      <Icon as={FaArrowUp} color="#1DB954" boxSize={5} />
-                    </HStack>
-
-                    <HStack justify="space-between" w="full" p={3} bg="#1a1a1a" borderRadius="md">
-                      <VStack align="start" spacing={1}>
-                        <Text color={textMuted} fontSize="sm">Total Expense Ratio</Text>
-                        <Text color="#1DB954" fontWeight="bold" fontSize="lg">{fundDetails.expenseRatio}</Text>
-                        <Text color={textMuted} fontSize="xs">All-in cost</Text>
-                      </VStack>
-                      <Icon as={FaChartPie} color="#1DB954" boxSize={5} />
-                    </HStack>
-                  </VStack>
-                </CardBody>
-              </Card>
-            </GridItem>
-          </Grid>
+                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
+                  <Icon as={FaCogs} color="#1DB954" boxSize={8} />
+                  <Text color="gray.400" fontSize="sm" textAlign="center">Management Fee</Text>
+                  <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">
+                    {fundDetails.managementFee}
+                  </Text>
+                  <Text color="gray.500" fontSize="xs" textAlign="center">+ {fundDetails.performanceFee} performance fee</Text>
+                </VStack>
+              </SimpleGrid>
+            </CardBody>
+          </Card>
         </VStack>
       </Container>
 
       <Divider borderColor="#2a2a2a" />
 
       {/* Portfolio Composition */}
-      <Container maxW="7xl" py={20}>
-        <VStack spacing={12}>
-          <VStack spacing={4} textAlign="center">
-            <Heading size="2xl" color="white">
+      <Container maxW="7xl" py={12}>
+        <VStack spacing={8}>
+          <VStack spacing={3} textAlign="center">
+            <Heading size="xl" color="white">
               Portfolio Composition
             </Heading>
-            <Text fontSize="lg" color={textMuted} maxW="3xl">
-              Strategic allocation across 8 major asset categories with 229 carefully selected holdings
+            <Text fontSize="md" color="gray.400" maxW="3xl">
+              Diversified across 8 major sectors with {portfolioStats.totalAssets || 229} holdings
             </Text>
           </VStack>
 
@@ -670,7 +629,7 @@ function HomePage() {
           <Tabs variant="soft-rounded" colorScheme="green" w="full">
             <TabList flexWrap="wrap" justify="center">
               {fundCategories.map((category, index) => (
-                <Tab key={index} onClick={() => setSelectedCategory(category)}>
+                <Tab key={index}>
                   <HStack spacing={2}>
                     <Icon as={category.icon} />
                     <Text>{category.name}</Text>
@@ -728,248 +687,44 @@ function HomePage() {
 
       <Divider borderColor="#2a2a2a" />
 
-      {/* Performance Section */}
-      <Container maxW="7xl" py={20}>
-        <VStack spacing={12}>
-          <VStack spacing={4} textAlign="center">
-            <Heading size="2xl" color="white">
-              Investment Targets & Strategy
-            </Heading>
-            <Text fontSize="lg" color={textMuted} maxW="3xl">
-              Our clear, measurable goals designed to help you understand exactly what to expect from your investment
-            </Text>
-          </VStack>
+      {/* Investment Strategy */}
+      <Container maxW="7xl" py={12}>
+        <VStack spacing={8}>
+          <Heading size="xl" color="white" textAlign="center">
+            Investment Strategy
+          </Heading>
 
-          {/* Simplified Overview */}
-          <Card bg={cardBg} borderRadius="xl" border="2px solid" borderColor="#1DB954" w="full">
-            <CardHeader>
-              <Flex align="center" gap={3}>
-                <Icon as={FaChartLine} color="#1DB954" boxSize={6} />
-                <Heading size="md" color={textPrimary}>What This Means For You</Heading>
-                <Badge colorScheme="green" variant="solid" ml="auto">
-                  Simple Overview
-                </Badge>
-              </Flex>
-            </CardHeader>
+          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#1DB954" w="full">
             <CardBody>
               <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6}>
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaRocket} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Expected Annual Return</Text>
+                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
+                  <Icon as={FaRocket} color="#1DB954" boxSize={8} />
+                  <Text color="gray.400" fontSize="sm" textAlign="center">Target Annual Return</Text>
                   <Text color="#1DB954" fontWeight="bold" fontSize="2xl" textAlign="center">20-25%</Text>
-                  <Text color={textMuted} fontSize="xs" textAlign="center">vs. 10-12% for S&P 500</Text>
+                  <Text color="gray.500" fontSize="xs" textAlign="center">vs. 10-12% for S&P 500</Text>
                 </VStack>
 
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaShieldAlt} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Worst Case Scenario</Text>
-                  <Text color="red.400" fontWeight="bold" fontSize="2xl" textAlign="center">-15%</Text>
-                  <Text color={textMuted} fontSize="xs" textAlign="center">Maximum expected loss</Text>
-                </VStack>
-
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaChartPie} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Risk Level</Text>
+                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
+                  <Icon as={FaShieldAlt} color="yellow.400" boxSize={8} />
+                  <Text color="gray.400" fontSize="sm" textAlign="center">Risk Level</Text>
                   <Text color="yellow.400" fontWeight="bold" fontSize="2xl" textAlign="center">Moderate</Text>
-                  <Text color={textMuted} fontSize="xs" textAlign="center">Balanced growth approach</Text>
+                  <Text color="gray.500" fontSize="xs" textAlign="center">Balanced growth strategy</Text>
                 </VStack>
 
-                <VStack spacing={2} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaAward} color="#1DB954" boxSize={6} />
-                  <Text color={textMuted} fontSize="sm" textAlign="center">Performance Goal</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="2xl" textAlign="center">Beat Market</Text>
-                  <Text color={textMuted} fontSize="xs" textAlign="center">Outperform by 10-15%</Text>
+                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
+                  <Icon as={FaChartLine} color="#1DB954" boxSize={8} />
+                  <Text color="gray.400" fontSize="sm" textAlign="center">Investment Style</Text>
+                  <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">Long-Term Growth</Text>
+                  <Text color="gray.500" fontSize="xs" textAlign="center">5+ year time horizon</Text>
+                </VStack>
+
+                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
+                  <Icon as={FaAward} color="#1DB954" boxSize={8} />
+                  <Text color="gray.400" fontSize="sm" textAlign="center">Target Alpha</Text>
+                  <Text color="#1DB954" fontWeight="bold" fontSize="2xl" textAlign="center">+10-15%</Text>
+                  <Text color="gray.500" fontSize="xs" textAlign="center">Market outperformance</Text>
                 </VStack>
               </SimpleGrid>
-            </CardBody>
-          </Card>
-
-          <Grid templateColumns={{ base: "1fr", lg: "repeat(3, 1fr)" }} gap={8}>
-            <GridItem>
-              <Card bg={cardBg} borderRadius="xl" borderColor={borderColor}>
-                <CardHeader>
-                  <Heading size="md" color={textPrimary}>Our Investment Strategy</Heading>
-                  <Text fontSize="sm" color={textMuted}>How we plan to achieve these returns</Text>
-                </CardHeader>
-                <CardBody>
-                  <VStack spacing={6}>
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">Risk-Adjusted Returns</Text>
-                        <Text color="#1DB954" fontWeight="bold">1.5+</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        This measures how much extra return you get for the risk you take.
-                        A score above 1.0 is considered good - we target 1.5+ for excellent risk-adjusted performance.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">Maximum Loss Limit</Text>
-                        <Text color="red.400" fontWeight="bold">-15%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        The most we expect to lose in any given period. This is our "stop-loss"
-                        to protect your capital during market downturns.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">Price Swings</Text>
-                        <Text color={textPrimary} fontWeight="bold">15-20%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        How much the fund's value might go up and down each year.
-                        This is normal for growth-focused investments.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">Market Sensitivity</Text>
-                        <Text color={textPrimary} fontWeight="bold">0.8-1.2</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        How much our fund moves compared to the overall market.
-                        1.0 = moves with market, 0.8 = less volatile, 1.2 = more volatile.
-                      </Text>
-                    </Box>
-                  </VStack>
-                </CardBody>
-              </Card>
-            </GridItem>
-
-            <GridItem>
-              <Card bg={cardBg} borderRadius="xl" borderColor={borderColor}>
-                <CardHeader>
-                  <Heading size="md" color={textPrimary}>Expected Returns</Heading>
-                  <Text fontSize="sm" color={textMuted}>Realistic targets based on our strategy</Text>
-                </CardHeader>
-                <CardBody>
-                  <VStack spacing={6}>
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">First Year</Text>
-                        <Text color="#1DB954" fontWeight="bold">20-25%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        Our target for the first year as we establish positions and
-                        the market responds to our strategy.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">3 Years</Text>
-                        <Text color="#1DB954" fontWeight="bold">22-28%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        Medium-term target as our investments mature and
-                        compound returns begin to accelerate.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">5 Years</Text>
-                        <Text color="#1DB954" fontWeight="bold">25-30%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        Long-term target showing the power of compound growth
-                        and our diversified approach.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">Ongoing Goal</Text>
-                        <Text color="#1DB954" fontWeight="bold">20%+ CAGR</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        Compound Annual Growth Rate - our long-term average target
-                        for consistent wealth building.
-                      </Text>
-                    </Box>
-                  </VStack>
-                </CardBody>
-              </Card>
-            </GridItem>
-
-            <GridItem>
-              <Card bg={cardBg} borderRadius="xl" borderColor={borderColor}>
-                <CardHeader>
-                  <Heading size="md" color={textPrimary}>Market Comparison</Heading>
-                  <Text fontSize="sm" color={textMuted}>How we stack up against major indexes</Text>
-                </CardHeader>
-                <CardBody>
-                  <VStack spacing={6}>
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">S&P 500 (Large US Companies)</Text>
-                        <Text color={textPrimary} fontWeight="bold">+10-12%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        The benchmark for large US stocks. We aim to significantly
-                        outperform this with our active strategy.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">Russell 2000 (Small Companies)</Text>
-                        <Text color={textPrimary} fontWeight="bold">+8-10%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        Small-cap stocks typically return less but are more volatile.
-                        Our diversified approach aims to beat this too.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">MSCI World (Global Market)</Text>
-                        <Text color={textPrimary} fontWeight="bold">+9-11%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        Global stock market average. Our international holdings
-                        help us outperform this benchmark.
-                      </Text>
-                    </Box>
-
-                    <Box p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#1DB954">
-                      <HStack justify="space-between" w="full" mb={2}>
-                        <Text color={textMuted} fontSize="sm">Our Target Outperformance</Text>
-                        <Text color="#1DB954" fontWeight="bold">+10-15%</Text>
-                      </HStack>
-                      <Text color={textSecondary} fontSize="xs">
-                        This is our "alpha" - the extra return we aim to generate
-                        above and beyond what the market provides.
-                      </Text>
-                    </Box>
-                  </VStack>
-                </CardBody>
-              </Card>
-            </GridItem>
-          </Grid>
-
-          {/* Key Takeaway */}
-          <Card bg="#1a1a1a" borderRadius="xl" border="2px solid" borderColor="#1DB954" w="full">
-            <CardBody p={8}>
-              <VStack spacing={4} textAlign="center">
-                <Icon as={FaInfoCircle} color="#1DB954" boxSize={8} />
-                <Heading size="md" color="white">The Bottom Line</Heading>
-                <Text color={textSecondary} fontSize="lg" maxW="4xl">
-                  We're targeting <strong>20-25% annual returns</strong> while keeping maximum losses under <strong>15%</strong>.
-                  This means if you invest $10,000, you could potentially see it grow to $12,000-$12,500 in the first year,
-                  with the worst-case scenario being a drop to $8,500. Our goal is to consistently beat the market by 10-15%
-                  through careful stock selection and diversification.
-                </Text>
-                <Text color={textMuted} fontSize="sm">
-                  *Past performance does not guarantee future results. All investments carry risk of loss.
-                </Text>
-              </VStack>
             </CardBody>
           </Card>
         </VStack>
@@ -977,108 +732,75 @@ function HomePage() {
 
       <Divider borderColor="#2a2a2a" />
 
-      {/* Risk Factors */}
-      <Container maxW="7xl" py={20}>
-        <VStack spacing={12}>
-          <VStack spacing={4} textAlign="center">
-            <Heading size="2xl" color="white">
-              Risk Factors & Considerations
-            </Heading>
-            <Text fontSize="lg" color={textMuted} maxW="3xl">
-              Important risk factors that investors should consider before investing
-            </Text>
-          </VStack>
-
-          <Accordion allowToggle w="full">
-            {riskFactors.map((risk, index) => (
-              <AccordionItem key={index} borderColor={borderColor}>
-                <h2>
-                  <AccordionButton>
-                    <Box flex="1" textAlign="left">
-                      <HStack spacing={3}>
-                        <Badge
-                          colorScheme={risk.severity === 'High' ? 'red' : risk.severity === 'Medium' ? 'yellow' : 'green'}
-                          variant="solid"
-                        >
-                          {risk.severity}
-                        </Badge>
-                        <Text fontWeight="bold" color="white">
-                          {risk.category}
-                        </Text>
-                      </HStack>
-                    </Box>
-                    <AccordionIcon color="gray.400" />
-                  </AccordionButton>
-                </h2>
-                <AccordionPanel pb={4}>
-                  <Text color={textSecondary}>
-                    {risk.description}
-                  </Text>
-                </AccordionPanel>
-              </AccordionItem>
-            ))}
-          </Accordion>
-
-          <Card bg={cardBg} borderRadius="xl" borderColor={borderColor}>
-            <CardBody>
-              <HStack spacing={4}>
-                <Icon as={FaExclamationTriangle} color="yellow.400" boxSize={6} />
-                <VStack align="start" spacing={2}>
-                  <Text fontWeight="bold" color={textPrimary}>
-                    Important Disclaimer
-                  </Text>
-                <Text color={textSecondary} fontSize="sm">
-                  Past performance does not guarantee future results. All investments carry risk of loss.
-                  The fund is suitable only for sophisticated investors who can bear the risk of substantial losses.
-                  All investment decisions are made through manual research and expert analysis.
+      {/* Risk Disclosure */}
+      <Container maxW="7xl" py={12}>
+        <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="yellow.600">
+          <CardBody p={6}>
+            <HStack spacing={4} align="start">
+              <Icon as={FaExclamationTriangle} color="yellow.400" boxSize={6} mt={1} />
+              <VStack align="start" spacing={3}>
+                <Text fontWeight="bold" color="white" fontSize="lg">
+                  Important Risk Disclosure
                 </Text>
-                </VStack>
-              </HStack>
-            </CardBody>
-          </Card>
-        </VStack>
+                <Text color="gray.300" fontSize="sm">
+                  Past performance does not guarantee future results. All investments carry risk of loss.
+                  This portfolio includes exposure to volatile sectors including technology, cryptocurrency, and international markets.
+                  Suitable only for sophisticated investors who can bear the risk of substantial losses.
+                </Text>
+                <HStack spacing={4} fontSize="xs" color="gray.400">
+                  <Link as={RouterLink} to="/risk-disclosures" color="#1DB954" _hover={{ textDecoration: 'underline' }}>
+                    Full Risk Disclosures
+                  </Link>
+                  <Text>•</Text>
+                  <Link as={RouterLink} to="/terms-of-service" color="#1DB954" _hover={{ textDecoration: 'underline' }}>
+                    Terms of Service
+                  </Link>
+                  <Text>•</Text>
+                  <Link as={RouterLink} to="/privacy-policy" color="#1DB954" _hover={{ textDecoration: 'underline' }}>
+                    Privacy Policy
+                  </Link>
+                </HStack>
+              </VStack>
+            </HStack>
+          </CardBody>
+        </Card>
       </Container>
 
       {/* CTA Section */}
-      <Container maxW="7xl" py={20}>
-        <Card bg={cardBg} borderRadius="2xl" borderColor={borderColor}>
-          <CardBody p={12}>
-            <VStack spacing={8} textAlign="center">
-              <VStack spacing={4}>
-                <Heading size="xl">
-                  Ready to Invest with Affect.fund?
+      <Container maxW="7xl" py={12}>
+        <Card bg="#1a1a1a" borderRadius="xl" border="2px solid" borderColor="#1DB954">
+          <CardBody p={8}>
+            <VStack spacing={6} textAlign="center">
+              <VStack spacing={3}>
+                <Heading size="lg" color="white">
+                  Schedule an Investment Consultation
                 </Heading>
-                <Text fontSize="lg" color={textMuted} maxW="2xl">
-                  Join sophisticated investors who trust our hand-picked, expert-curated approach
-                  to building wealth through strategic diversification and thematic investing.
-                  Every investment is personally researched and selected by our team.
+                <Text fontSize="md" color="gray.300" maxW="2xl">
+                  Discuss your investment goals and learn how Affect.fund can help you
+                  build wealth through our professionally managed portfolio.
                 </Text>
               </VStack>
 
-              <HStack spacing={4} flexWrap="wrap" justify="center">
-                <Button
-                  size="lg"
-                  variant="spotify"
-                  leftIcon={<FaUsers />}
-                  px={8}
-                  py={6}
-                  fontSize="lg"
-                  borderRadius="xl"
-                  borderColor="#1DB954"
-                  color="#white"
-                  _hover={{ bg: "#1DB954", color: "white" }}
-                  as="a"
-                  href="https://tidycal.com/benvspak/investment-consultation"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Schedule Consultation
-                </Button>
-              </HStack>
+              <Button
+                size="lg"
+                bg="#1DB954"
+                color="white"
+                leftIcon={<FaUsers />}
+                _hover={{ bg: "#1ed760" }}
+                px={8}
+                py={6}
+                fontSize="lg"
+                borderRadius="xl"
+                as="a"
+                href="https://tidycal.com/benvspak/investment-consultation"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Schedule Meeting
+              </Button>
 
-              <Text fontSize="sm" color={textMuted} textAlign="center" maxW="2xl">
-                Minimum investment: $10,000 • Accredited investors only •
-                Investment advisory services provided by Affect.fund
+              <Text fontSize="sm" color="gray.400" textAlign="center">
+                Minimum investment: $10,000 • Professional portfolio management
               </Text>
             </VStack>
           </CardBody>
@@ -1088,65 +810,31 @@ function HomePage() {
       {/* Footer */}
       <Box bg="#121212" py={8} borderTop="1px solid" borderColor="#2a2a2a">
         <Container maxW="7xl">
-          <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={8}>
-            <GridItem>
-              <VStack align="start" spacing={4}>
-                <Heading size="md" color="#1DB954">
-                  Affect.fund
-                </Heading>
-                <Text color={textMuted} fontSize="sm">
-                  Professional investment management with hand-selected portfolios for sophisticated investors.
-                </Text>
-              </VStack>
-            </GridItem>
-            <GridItem>
-              <VStack align="start" spacing={3}>
-                <Text fontWeight="bold" color="white">Legal</Text>
-                <Link as={RouterLink} to="/privacy-policy" color={textMuted} fontSize="sm" _hover={{ color: "#1DB954" }}>
-                  Privacy Policy
-                </Link>
-                <Link as={RouterLink} to="/terms-of-service" color={textMuted} fontSize="sm" _hover={{ color: "#1DB954" }}>
-                  Terms of Service
-                </Link>
-                <Link as={RouterLink} to="/risk-disclosures" color={textMuted} fontSize="sm" _hover={{ color: "#1DB954" }}>
-                  Risk Disclosures
-                </Link>
-              </VStack>
-            </GridItem>
-          </Grid>
-          <Divider my={8} borderColor="#2a2a2a" />
           <VStack spacing={4}>
-            <Text color={textMuted} textAlign="center" fontSize="sm">
+            <HStack spacing={6} fontSize="sm" color="gray.400">
+              <Link as={RouterLink} to="/privacy-policy" _hover={{ color: "#1DB954" }}>
+                Privacy Policy
+              </Link>
+              <Text>•</Text>
+              <Link as={RouterLink} to="/terms-of-service" _hover={{ color: "#1DB954" }}>
+                Terms of Service
+              </Link>
+              <Text>•</Text>
+              <Link as={RouterLink} to="/risk-disclosures" _hover={{ color: "#1DB954" }}>
+                Risk Disclosures
+              </Link>
+            </HStack>
+            <Text color="gray.400" textAlign="center" fontSize="sm">
               © 2025 Affect.fund. All rights reserved.
             </Text>
-            <Text fontSize="xs" color={textMuted} textAlign="center" maxW="2xl">
-              Investment advisory services provided by Affect.fund. This material is for informational purposes only
-              and does not constitute investment advice. Past performance does not guarantee future results.
+            <Text fontSize="xs" color="gray.500" textAlign="center" maxW="2xl">
+              Price data is updated daily and for informational purposes only. Not investment advice.
+              Past performance does not guarantee future results.
             </Text>
           </VStack>
         </Container>
       </Box>
 
-      {/* Modal for Full Prospectus */}
-      <Modal isOpen={isOpen} onClose={onClose} size="6xl">
-        <ModalOverlay />
-        <ModalContent bg="#1a1a1a" borderColor="#2a2a2a">
-          <ModalHeader color={textPrimary}>Full Investment Prospectus</ModalHeader>
-          <ModalCloseButton color={textMuted} />
-          <ModalBody pb={6}>
-            <VStack spacing={6} align="stretch">
-              <Text color={textSecondary}>
-                This is a comprehensive investment prospectus containing detailed information about
-                the Affect.fund Diversified Growth Fund, including complete holdings, risk factors,
-                fee structure, and regulatory disclosures.
-              </Text>
-              <Button variant="spotify" leftIcon={<FaDownload />}>
-                Download Full PDF
-              </Button>
-            </VStack>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
     </Box>
   )
 }
