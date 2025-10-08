@@ -6,6 +6,7 @@ import { getStockQuote } from './services/finnhubService.js'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
+const ASSET_PRICES_AT_START_PATH = path.join(__dirname, '../frontend/public/asset_prices_at_start.json')
 const CURRENT_PRICES_PATH = path.join(__dirname, '../frontend/public/current_asset_prices.json')
 const DELAY_BETWEEN_REQUESTS = 1100 // 1.1 seconds to stay under 60 requests/minute
 
@@ -29,10 +30,10 @@ async function fetchAndUpdateAssetPrices() {
     console.log('🚀 STARTING PRICE UPDATE')
     console.log('='.repeat(70))
     console.log(`⏰ Started at: ${new Date().toLocaleString()}`)
-    console.log(`📖 Reading current_asset_prices.json...`)
+    console.log(`📖 Reading asset_prices_at_start.json...`)
 
-    // Read the current assets file
-    const assetsData = JSON.parse(fs.readFileSync(CURRENT_PRICES_PATH, 'utf-8'))
+    // Read the asset prices at start file
+    const assetsData = JSON.parse(fs.readFileSync(ASSET_PRICES_AT_START_PATH, 'utf-8'))
 
     console.log(`\n📊 Found ${assetsData.length} assets to process`)
     console.log(`⏳ Estimated time: ~${Math.ceil(assetsData.length * DELAY_BETWEEN_REQUESTS / 1000 / 60)} minutes\n`)

@@ -34,17 +34,18 @@ import {
   FaSearch,
   FaFilter,
   FaDollarSign,
-  FaClock
+  FaClock,
+  FaGlobe
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
 
-function AssetsPage() {
+function PulsePage() {
   const [currentAssets, setCurrentAssets] = useState([])
   const [inceptionAssets, setInceptionAssets] = useState([])
   const [filteredAssets, setFilteredAssets] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [sortBy, setSortBy] = useState('performance-desc')
-  const [portfolioPerformance, setPortfolioPerformance] = useState(null)
+  const [marketPerformance, setMarketPerformance] = useState(null)
 
   useEffect(() => {
     // Load both current and inception prices
@@ -60,8 +61,8 @@ function AssetsPage() {
         const assetsWithPerformance = calculateAssetPerformance(current, inception)
         setFilteredAssets(assetsWithPerformance)
 
-        // Calculate overall portfolio performance
-        calculatePortfolioPerformance(current, inception)
+        // Calculate overall market performance
+        calculateMarketPerformance(current, inception)
       })
       .catch(error => console.error('Error loading assets:', error))
   }, [])
@@ -110,7 +111,7 @@ function AssetsPage() {
     })
   }
 
-  const calculatePortfolioPerformance = (current, inception) => {
+  const calculateMarketPerformance = (current, inception) => {
     // Filter assets that have both inception and current prices
     const validAssets = current.filter(currentAsset => {
       const inceptionAsset = inception.find(a => a.symbol === currentAsset.symbol)
@@ -118,43 +119,78 @@ function AssetsPage() {
     })
 
     if (validAssets.length === 0) {
-      setPortfolioPerformance(null)
+      setMarketPerformance(null)
       return
     }
 
-    // Calculate total inception value and current value
+    // Calculate aggregate market metrics
     let totalInceptionValue = 0
     let totalCurrentValue = 0
+    let totalMarketCap = 0
+    const performances = []
 
     validAssets.forEach(currentAsset => {
       const inceptionAsset = inception.find(a => a.symbol === currentAsset.symbol)
-      totalInceptionValue += inceptionAsset.priceDetails.currentPrice
-      totalCurrentValue += currentAsset.priceDetails.currentPrice
+      const inceptionPrice = inceptionAsset.priceDetails.currentPrice
+      const currentPrice = currentAsset.priceDetails.currentPrice
+      const changePercent = ((currentPrice - inceptionPrice) / inceptionPrice) * 100
+
+      totalInceptionValue += inceptionPrice
+      totalCurrentValue += currentPrice
+      performances.push(changePercent)
     })
 
-    const portfolioChange = totalCurrentValue - totalInceptionValue
-    const portfolioChangePercent = ((totalCurrentValue - totalInceptionValue) / totalInceptionValue) * 100
+    // Calculate market-wide statistics
+    const overallChange = totalCurrentValue - totalInceptionValue
+    const overallChangePercent = ((totalCurrentValue - totalInceptionValue) / totalInceptionValue) * 100
+
+    // Calculate median performance for market health indicator
+    const sortedPerformances = [...performances].sort((a, b) => a - b)
+    const medianPerformance = sortedPerformances[Math.floor(sortedPerformances.length / 2)]
+
+    // Calculate average performance
+    const averagePerformance = performances.reduce((sum, perf) => sum + perf, 0) / performances.length
 
     // Get the inception date from the first asset
     const firstInceptionDate = inception.find(a => a.priceDetails)?.priceDetails?.lastUpdated
     const lastUpdateDate = current.find(a => a.priceDetails)?.priceDetails?.lastUpdated
 
-    setPortfolioPerformance({
+    // Count gainers and losers
+    const gainers = validAssets.filter(a => {
+      const inceptionAsset = inception.find(i => i.symbol === a.symbol)
+      return a.priceDetails.currentPrice > inceptionAsset.priceDetails.currentPrice
+    }).length
+
+    const losers = validAssets.filter(a => {
+      const inceptionAsset = inception.find(i => i.symbol === a.symbol)
+      return a.priceDetails.currentPrice < inceptionAsset.priceDetails.currentPrice
+    }).length
+
+    // Calculate strongest and weakest performers
+    const assetsWithPerf = validAssets.map(asset => {
+      const inceptionAsset = inception.find(i => i.symbol === asset.symbol)
+      const changePercent = ((asset.priceDetails.currentPrice - inceptionAsset.priceDetails.currentPrice) / inceptionAsset.priceDetails.currentPrice) * 100
+      return { symbol: asset.symbol, company: asset.company, performance: changePercent }
+    })
+
+    const strongestPerformer = assetsWithPerf.reduce((max, asset) => asset.performance > max.performance ? asset : max)
+    const weakestPerformer = assetsWithPerf.reduce((min, asset) => asset.performance < min.performance ? asset : min)
+
+    setMarketPerformance({
       totalAssets: validAssets.length,
       inceptionValue: totalInceptionValue,
       currentValue: totalCurrentValue,
-      portfolioChange,
-      portfolioChangePercent,
+      overallChange,
+      overallChangePercent,
+      medianPerformance,
+      averagePerformance,
       inceptionDate: firstInceptionDate,
       lastUpdated: lastUpdateDate,
-      gainers: validAssets.filter(a => {
-        const inceptionAsset = inception.find(i => i.symbol === a.symbol)
-        return a.priceDetails.currentPrice > inceptionAsset.priceDetails.currentPrice
-      }).length,
-      losers: validAssets.filter(a => {
-        const inceptionAsset = inception.find(i => i.symbol === a.symbol)
-        return a.priceDetails.currentPrice < inceptionAsset.priceDetails.currentPrice
-      }).length
+      gainers,
+      losers,
+      winRate: (gainers / validAssets.length) * 100,
+      strongestPerformer,
+      weakestPerformer
     })
   }
 
@@ -238,18 +274,18 @@ function AssetsPage() {
               bgClip="text"
               fontWeight="bold"
             >
-              Portfolio Assets Dashboard
+              Market Pulse
             </Heading>
             <Text fontSize="xl" color="gray.300" maxW="3xl">
-              Tracking performance of {portfolioPerformance?.totalAssets || currentAssets.length} assets since inception
+              Real-time market performance across {marketPerformance?.totalAssets || currentAssets.length} tracked assets
             </Text>
           </VStack>
         </VStack>
       </Container>
 
-      {/* Portfolio Performance - Primary Focus */}
+      {/* Market Performance - Primary Focus */}
       <Container maxW="7xl" pb={8}>
-        {portfolioPerformance && (
+        {marketPerformance && (
           <Card
             bg="linear-gradient(135deg, #1a1a1a 0%, #0d4d2b 100%)"
             borderRadius="2xl"
@@ -261,69 +297,143 @@ function AssetsPage() {
               <VStack spacing={6} align="stretch">
                 {/* Main Performance Metric */}
                 <VStack spacing={2} textAlign="center">
-                  <Text fontSize="md" color="gray.300" fontWeight="medium">
-                    Portfolio Performance Since Inception
-                  </Text>
+                  <HStack justify="center" spacing={2} mb={1}>
+                    <Icon as={FaGlobe} color="#1DB954" boxSize={6} />
+                    <Text fontSize="lg" color="gray.300" fontWeight="bold">
+                      Overall Market Growth Since Inception
+                    </Text>
+                  </HStack>
                   <HStack justify="center" spacing={4}>
                     <Stat textAlign="center">
                       <StatNumber
                         fontSize="6xl"
-                        color={portfolioPerformance.portfolioChangePercent >= 0 ? 'green.400' : 'red.400'}
+                        color={marketPerformance.overallChangePercent >= 0 ? 'green.400' : 'red.400'}
                         fontWeight="bold"
                       >
-                        {portfolioPerformance.portfolioChangePercent >= 0 ? '+' : ''}
-                        {portfolioPerformance.portfolioChangePercent.toFixed(2)}%
+                        {marketPerformance.overallChangePercent >= 0 ? '+' : ''}
+                        {marketPerformance.overallChangePercent.toFixed(2)}%
                       </StatNumber>
                     </Stat>
                   </HStack>
                   <HStack spacing={2} justify="center">
                     <Icon
-                      as={portfolioPerformance.portfolioChangePercent >= 0 ? FaArrowUp : FaArrowDown}
-                      color={portfolioPerformance.portfolioChangePercent >= 0 ? 'green.400' : 'red.400'}
+                      as={marketPerformance.overallChangePercent >= 0 ? FaArrowUp : FaArrowDown}
+                      color={marketPerformance.overallChangePercent >= 0 ? 'green.400' : 'red.400'}
                       boxSize={5}
                     />
                     <Text
                       fontSize="2xl"
-                      color={portfolioPerformance.portfolioChangePercent >= 0 ? 'green.400' : 'red.400'}
+                      color={marketPerformance.overallChangePercent >= 0 ? 'green.400' : 'red.400'}
                       fontWeight="semibold"
                     >
-                      {portfolioPerformance.portfolioChangePercent >= 0 ? '+' : ''}
-                      {formatCurrency(portfolioPerformance.portfolioChange)}
+                      Aggregate Growth: {marketPerformance.overallChangePercent >= 0 ? '+' : ''}
+                      {formatCurrency(marketPerformance.overallChange)}
                     </Text>
                   </HStack>
                 </VStack>
 
                 <Divider borderColor="whiteAlpha.300" />
 
-                {/* Supporting Metrics */}
+                {/* Market Health Indicators */}
                 <SimpleGrid columns={{ base: 2, md: 4 }} spacing={6}>
                   <Stat textAlign="center">
-                    <StatLabel color="gray.400" fontSize="sm">Total Assets</StatLabel>
-                    <StatNumber color="white" fontSize="2xl">{portfolioPerformance.totalAssets}</StatNumber>
-                  </Stat>
-
-                  <Stat textAlign="center">
-                    <StatLabel color="gray.400" fontSize="sm">Gainers</StatLabel>
-                    <StatNumber color="green.400" fontSize="2xl">{portfolioPerformance.gainers}</StatNumber>
-                    <StatHelpText color="gray.500" fontSize="xs">
-                      {((portfolioPerformance.gainers / portfolioPerformance.totalAssets) * 100).toFixed(0)}% of portfolio
-                    </StatHelpText>
-                  </Stat>
-
-                  <Stat textAlign="center">
-                    <StatLabel color="gray.400" fontSize="sm">Losers</StatLabel>
-                    <StatNumber color="red.400" fontSize="2xl">{portfolioPerformance.losers}</StatNumber>
-                    <StatHelpText color="gray.500" fontSize="xs">
-                      {((portfolioPerformance.losers / portfolioPerformance.totalAssets) * 100).toFixed(0)}% of portfolio
-                    </StatHelpText>
-                  </Stat>
-
-                  <Stat textAlign="center">
-                    <StatLabel color="gray.400" fontSize="sm">Win Rate</StatLabel>
-                    <StatNumber color="#1DB954" fontSize="2xl">
-                      {((portfolioPerformance.gainers / portfolioPerformance.totalAssets) * 100).toFixed(1)}%
+                    <StatLabel color="gray.400" fontSize="sm">Average Performance</StatLabel>
+                    <StatNumber
+                      color={marketPerformance.averagePerformance >= 0 ? 'green.400' : 'red.400'}
+                      fontSize="2xl"
+                    >
+                      {marketPerformance.averagePerformance >= 0 ? '+' : ''}
+                      {marketPerformance.averagePerformance.toFixed(2)}%
                     </StatNumber>
+                    <StatHelpText color="gray.500" fontSize="xs">
+                      Mean across {marketPerformance.totalAssets} assets
+                    </StatHelpText>
                   </Stat>
+
+                  <Stat textAlign="center">
+                    <StatLabel color="gray.400" fontSize="sm">Median Performance</StatLabel>
+                    <StatNumber
+                      color={marketPerformance.medianPerformance >= 0 ? 'green.400' : 'red.400'}
+                      fontSize="2xl"
+                    >
+                      {marketPerformance.medianPerformance >= 0 ? '+' : ''}
+                      {marketPerformance.medianPerformance.toFixed(2)}%
+                    </StatNumber>
+                    <StatHelpText color="gray.500" fontSize="xs">
+                      Market midpoint
+                    </StatHelpText>
+                  </Stat>
+
+                  <Stat textAlign="center">
+                    <StatLabel color="gray.400" fontSize="sm">Market Breadth</StatLabel>
+                    <StatNumber color="#1DB954" fontSize="2xl">
+                      {marketPerformance.winRate.toFixed(1)}%
+                    </StatNumber>
+                    <StatHelpText color="gray.500" fontSize="xs">
+                      {marketPerformance.gainers} gainers / {marketPerformance.losers} losers
+                    </StatHelpText>
+                  </Stat>
+
+                  <Stat textAlign="center">
+                    <StatLabel color="gray.400" fontSize="sm">Total Assets</StatLabel>
+                    <StatNumber color="white" fontSize="2xl">{marketPerformance.totalAssets}</StatNumber>
+                    <StatHelpText color="gray.500" fontSize="xs">
+                      Tracked companies
+                    </StatHelpText>
+                  </Stat>
+                </SimpleGrid>
+
+                <Divider borderColor="whiteAlpha.300" />
+
+                {/* Top and Bottom Performers */}
+                <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
+                  <Box
+                    bg="rgba(72, 187, 120, 0.1)"
+                    p={4}
+                    borderRadius="lg"
+                    border="1px solid"
+                    borderColor="green.700"
+                  >
+                    <HStack spacing={2} mb={2}>
+                      <Icon as={FaArrowUp} color="green.400" boxSize={5} />
+                      <Text fontSize="sm" color="gray.300" fontWeight="bold">
+                        Top Performer
+                      </Text>
+                    </HStack>
+                    <Text fontSize="lg" color="white" fontWeight="semibold" noOfLines={1}>
+                      {marketPerformance.strongestPerformer.symbol}
+                    </Text>
+                    <Text fontSize="sm" color="gray.400" mb={2} noOfLines={1}>
+                      {marketPerformance.strongestPerformer.company}
+                    </Text>
+                    <Text fontSize="2xl" color="green.400" fontWeight="bold">
+                      +{marketPerformance.strongestPerformer.performance.toFixed(2)}%
+                    </Text>
+                  </Box>
+
+                  <Box
+                    bg="rgba(245, 101, 101, 0.1)"
+                    p={4}
+                    borderRadius="lg"
+                    border="1px solid"
+                    borderColor="red.700"
+                  >
+                    <HStack spacing={2} mb={2}>
+                      <Icon as={FaArrowDown} color="red.400" boxSize={5} />
+                      <Text fontSize="sm" color="gray.300" fontWeight="bold">
+                        Bottom Performer
+                      </Text>
+                    </HStack>
+                    <Text fontSize="lg" color="white" fontWeight="semibold" noOfLines={1}>
+                      {marketPerformance.weakestPerformer.symbol}
+                    </Text>
+                    <Text fontSize="sm" color="gray.400" mb={2} noOfLines={1}>
+                      {marketPerformance.weakestPerformer.company}
+                    </Text>
+                    <Text fontSize="2xl" color="red.400" fontWeight="bold">
+                      {marketPerformance.weakestPerformer.performance.toFixed(2)}%
+                    </Text>
+                  </Box>
                 </SimpleGrid>
 
                 <Divider borderColor="whiteAlpha.300" />
@@ -333,13 +443,13 @@ function AssetsPage() {
                   <HStack justify="center" spacing={2}>
                     <Icon as={FaClock} color="gray.500" boxSize={4} />
                     <Text fontSize="sm" color="gray.400">
-                      Inception: {formatDate(portfolioPerformance.inceptionDate)}
+                      Inception: {formatDate(marketPerformance.inceptionDate)}
                     </Text>
                   </HStack>
                   <HStack justify="center" spacing={2}>
                     <Icon as={FaClock} color="gray.500" boxSize={4} />
                     <Text fontSize="sm" color="gray.400">
-                      Last Updated: {formatDate(portfolioPerformance.lastUpdated)}
+                      Last Updated: {formatDate(marketPerformance.lastUpdated)}
                     </Text>
                   </HStack>
                 </SimpleGrid>
@@ -580,4 +690,4 @@ function AssetsPage() {
   )
 }
 
-export default AssetsPage
+export default PulsePage

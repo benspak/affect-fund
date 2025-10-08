@@ -80,7 +80,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import RiskDisclosures from './pages/RiskDisclosures'
-import AssetsPage from './pages/AssetsPage'
+import PulsePage from './pages/PulsePage'
 
 // Fund categories based on CSV analysis
 const fundCategories = [
@@ -328,9 +328,9 @@ function HomePage() {
                 color="#1DB954"
                 _hover={{ bg: "#1DB954", color: "white" }}
                 as={RouterLink}
-                to="/assets"
+                to="/pulse"
               >
-                View All Assets
+                Market Pulse
               </Button>
               <Button
                 variant="outline"
@@ -379,11 +379,11 @@ function HomePage() {
                 color="#1DB954"
                 _hover={{ bg: "#1DB954", color: "white" }}
                 as={RouterLink}
-                to="/assets"
+                to="/pulse"
                 onClick={onMobileMenuClose}
                 w="full"
               >
-                View All Assets
+                Market Pulse
               </Button>
               <Button
                 variant="outline"
@@ -844,7 +844,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/assets" element={<AssetsPage />} />
+        <Route path="/pulse" element={<PulsePage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/risk-disclosures" element={<RiskDisclosures />} />
