@@ -92,6 +92,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import RiskDisclosures from './pages/RiskDisclosures'
+import AssetsPage from './pages/AssetsPage'
 
 // Fund categories based on CSV analysis
 const fundCategories = [
@@ -303,6 +304,17 @@ function HomePage() {
               </Badge>
             </HStack>
             <HStack spacing={4}>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/assets"
+              >
+                View All Assets
+              </Button>
               <Button
                 variant="outline"
                 size="sm"
@@ -1067,6 +1079,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/assets" element={<AssetsPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/risk-disclosures" element={<RiskDisclosures />} />

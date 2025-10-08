@@ -5,6 +5,13 @@ import rateLimit from 'express-rate-limit'
 import dotenv from 'dotenv'
 import { startPriceMonitoring, getLatestPrices, getPriceBySymbol } from './jobs/priceMonitor.js'
 import { testFinnhubConnection } from './services/finnhubService.js'
+import { startScheduledPriceFetching } from './fetch-asset-prices.js'
+import {
+  getLatestPrices as getLatestPricesFromDB,
+  getPriceHistory,
+  getPriceStatistics,
+  getDatabaseStats
+} from './database/db.js'
 
 dotenv.config()
 
@@ -230,6 +237,111 @@ app.get('/api/prices/market/movers', (req, res) => {
   }
 })
 
+// Database API endpoints
+
+// Get all latest prices from database
+app.get('/api/db/prices/latest', (req, res) => {
+  try {
+    const prices = getLatestPricesFromDB()
+
+    res.json({
+      success: true,
+      count: prices.length,
+      data: prices
+    })
+  } catch (error) {
+    console.error('Error fetching latest prices from database:', error)
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch prices from database',
+      message: error.message
+    })
+  }
+})
+
+// Get price history for a specific symbol
+app.get('/api/db/prices/history/:symbol', (req, res) => {
+  try {
+    const { symbol } = req.params
+    const limit = parseInt(req.query.limit) || 30
+
+    const history = getPriceHistory(symbol.toUpperCase(), limit)
+
+    if (history.length === 0) {
+      return res.status(404).json({
+        success: false,
+        error: 'No history found',
+        message: `No price history available for ${symbol}`
+      })
+    }
+
+    res.json({
+      success: true,
+      symbol: symbol.toUpperCase(),
+      count: history.length,
+      data: history
+    })
+  } catch (error) {
+    console.error('Error fetching price history:', error)
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch price history',
+      message: error.message
+    })
+  }
+})
+
+// Get price statistics for a symbol
+app.get('/api/db/prices/stats/:symbol', (req, res) => {
+  try {
+    const { symbol } = req.params
+    const days = parseInt(req.query.days) || 30
+
+    const stats = getPriceStatistics(symbol.toUpperCase(), days)
+
+    if (!stats) {
+      return res.status(404).json({
+        success: false,
+        error: 'No statistics found',
+        message: `No statistics available for ${symbol}`
+      })
+    }
+
+    res.json({
+      success: true,
+      symbol: symbol.toUpperCase(),
+      period: `${days} days`,
+      data: stats
+    })
+  } catch (error) {
+    console.error('Error fetching price statistics:', error)
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch price statistics',
+      message: error.message
+    })
+  }
+})
+
+// Get database statistics
+app.get('/api/db/stats', (req, res) => {
+  try {
+    const stats = getDatabaseStats()
+
+    res.json({
+      success: true,
+      data: stats
+    })
+  } catch (error) {
+    console.error('Error fetching database stats:', error)
+    res.status(500).json({
+      success: false,
+      error: 'Failed to fetch database statistics',
+      message: error.message
+    })
+  }
+})
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack)
@@ -255,10 +367,15 @@ app.listen(PORT, async () => {
   if (isConnected) {
     console.log('✅ Finnhub API connection successful')
 
-    // Start price monitoring service
-    startPriceMonitoring()
+    // Start scheduled price fetching service (runs once per day at 9:00 AM)
+    // This service updates the JSON file and database
+    console.log('\n📅 Starting scheduled price fetching service...')
+    startScheduledPriceFetching()
+
+    // Also start the in-memory price monitoring for real-time API endpoints
+    // startPriceMonitoring()
   } else {
     console.error('❌ Finnhub API connection failed. Please check your FINNHUB_API_KEY in .env')
-    console.log('⚠️  Price monitoring service not started')
+    console.log('⚠️  Price services not started')
   }
 })
