@@ -214,6 +214,28 @@ npm run test:finnhub   # Test API connection
 - Respects Finnhub API rate limits (60 calls/minute)
 - Client-side data validation
 
+## 📧 Email Capture & Lead Generation
+
+The site includes a PDF download feature that captures emails via the Resend API.
+
+### Setup Required
+
+1. **Get Resend API Key**: https://resend.com/api-keys
+2. **Add to backend .env**:
+   ```env
+   RESEND_API_KEY=your_resend_api_key_here
+   ```
+3. **Configure DNS for API subdomain** (see [DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md))
+
+### Email Flow
+
+1. User visits `/download` page
+2. Submits email to download PDF report
+3. Backend sends notification to `benvspak@gmail.com`
+4. User gets instant PDF download
+
+See [EMAIL_CAPTURE_SETUP.md](EMAIL_CAPTURE_SETUP.md) for detailed setup.
+
 ## 📱 Deployment
 
 ### Render.com Setup
@@ -223,14 +245,27 @@ npm run test:finnhub   # Test API connection
    - Set build command: `cd frontend && npm install && npm run build`
    - Set publish directory: `frontend/dist`
    - Add `_redirects` file for client-side routing
+   - Environment variable: `VITE_API_URL=https://api.affect.fund/api`
 
-2. **Backend - Scheduled Price Updates** (Cron Job)
+2. **Backend API Service** (Web Service)
+   - Service name: `affect-fund-backend`
+   - Build command: `cd backend && npm install`
+   - Start command: `cd backend && npm start`
+   - Environment variables:
+     - `RESEND_API_KEY` (required for emails)
+     - `FINNHUB_API_KEY` (for price updates)
+     - `NODE_ENV=production`
+     - `PORT=10000`
+
+3. **DNS Configuration** (Required)
+   - Add CNAME record: `api.affect.fund` → `affect-fund-backend.onrender.com`
+   - See [DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md) for step-by-step instructions
+
+4. **Backend - Scheduled Price Updates** (Optional Cron Job)
    - Create a Render Cron Job service
    - Command: `cd backend && npm install && npm run fetch-prices`
    - Schedule: Daily at market close (e.g., `0 20 * * *` for 8 PM UTC)
    - Add environment variable: `FINNHUB_API_KEY`
-
-   **Note**: The backend runs as a scheduled script, not a web service. This is more efficient and cost-effective since the frontend reads from static JSON files.
 
 ### Alternative: Manual Updates
 
@@ -259,6 +294,13 @@ git push
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 📚 Documentation
+
+- **[CORS_FIX.md](CORS_FIX.md)** - Complete CORS setup and troubleshooting
+- **[DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md)** - Configure api.affect.fund subdomain
+- **[EMAIL_CAPTURE_SETUP.md](EMAIL_CAPTURE_SETUP.md)** - Email capture system setup
+- **[QUICK_FIX_SUMMARY.md](QUICK_FIX_SUMMARY.md)** - Quick reference for common fixes
 
 ## 📞 Support
 

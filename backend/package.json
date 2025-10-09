@@ -5,8 +5,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node index.js",
-    "server": "node server.js",
+    "start": "node server.js",
+    "test": "node index.js",
     "fetch-prices": "node fetch-asset-prices.js",
     "test:finnhub": "node test-finnhub.js"
   },

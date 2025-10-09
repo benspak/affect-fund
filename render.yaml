@@ -10,7 +10,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: PORT
-        value: 5001
+        value: 10000
       - fromGroup: affect-fund-secrets
 
   # Frontend Static Site
@@ -20,6 +20,9 @@ services:
     region: oregon
     buildCommand: cd frontend && npm install && npm run build
     staticPublishPath: ./frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://api.affect.fund/api
     headers:
       - path: /*
         name: Cache-Control
