@@ -49,8 +49,26 @@ const DownloadReport = () => {
     setIsLoading(true)
 
     try {
-      // Use environment variable for API URL, fallback to localhost for development
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001/api'
+      // Determine API URL based on environment
+      const getApiUrl = () => {
+        // First, try environment variable (set at build time)
+        if (import.meta.env.VITE_API_URL) {
+          return import.meta.env.VITE_API_URL
+        }
+
+        // Fallback: detect production vs development by hostname
+        const hostname = window.location.hostname
+        if (hostname === 'affect.fund' || hostname === 'www.affect.fund') {
+          return 'https://api.affect.fund/api'
+        }
+
+        // Default to localhost for local development
+        return 'http://localhost:5001/api'
+      }
+
+      const apiUrl = getApiUrl()
+      console.log('Using API URL:', apiUrl) // Debug log
+
       const response = await fetch(`${apiUrl}/submit-email`, {
         method: 'POST',
         headers: {

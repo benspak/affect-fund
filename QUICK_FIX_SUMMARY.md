@@ -1,16 +1,21 @@
-# 🚀 CORS Error - Quick Fix Summary
+# 🚀 CORS & API Connection - Quick Fix Summary
 
 ## ✅ What Was Fixed
 
+### Issue 1: CORS Error
 The CORS error occurred because your production frontend (`https://affect.fund`) was trying to hit `localhost:3001` instead of your production backend.
+
+### Issue 2: Environment Variable Not Working
+The frontend was still hitting localhost in production because Vite environment variables weren't available during the build process.
 
 ## 📝 Changes Made (All Automatic)
 
 1. **Backend CORS** - Added production domains to allowed origins
 2. **Backend Deployment** - Changed to run API server instead of test script
-3. **Frontend API Calls** - Now uses environment variables
+3. **Frontend API Calls** - Smart detection with environment variable + hostname fallback
 4. **Port Consistency** - Standardized to 5001 for local dev
-5. **Render Config** - Added frontend API URL environment variable
+5. **Render Config** - Inlined API URL in build command + hostname detection fallback
+6. **Debug Logging** - Added console log to verify API URL in use
 
 ## ⚡ Quick Deploy
 

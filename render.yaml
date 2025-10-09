@@ -18,11 +18,8 @@ services:
     name: affect-fund-frontend
     env: static
     region: oregon
-    buildCommand: cd frontend && npm install && npm run build
+    buildCommand: cd frontend && npm install && VITE_API_URL=https://api.affect.fund/api npm run build
     staticPublishPath: ./frontend/dist
-    envVars:
-      - key: VITE_API_URL
-        value: https://api.affect.fund/api
     headers:
       - path: /*
         name: Cache-Control

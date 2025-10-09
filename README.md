@@ -300,6 +300,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **[CORS_FIX.md](CORS_FIX.md)** - Complete CORS setup and troubleshooting
 - **[DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md)** - Configure api.affect.fund subdomain
 - **[EMAIL_CAPTURE_SETUP.md](EMAIL_CAPTURE_SETUP.md)** - Email capture system setup
+- **[FRONTEND_ENV_VAR_FIX.md](FRONTEND_ENV_VAR_FIX.md)** - Environment variable configuration
+- **[PRODUCTION_API_URL_UPDATE.md](PRODUCTION_API_URL_UPDATE.md)** - Production API URL setup
 - **[QUICK_FIX_SUMMARY.md](QUICK_FIX_SUMMARY.md)** - Quick reference for common fixes
 
 ## 📞 Support
