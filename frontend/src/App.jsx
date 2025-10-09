@@ -81,6 +81,11 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import RiskDisclosures from './pages/RiskDisclosures'
 import PulsePage from './pages/PulsePage'
+import NewsHub from './pages/NewsHub'
+import EntrepreneurNews from './pages/EntrepreneurNews'
+import CoinTelegraphNews from './pages/CoinTelegraphNews'
+import HackerNoonFinance from './pages/HackerNoonFinance'
+import LinkedInNews from './pages/LinkedInNews'
 
 // Fund categories based on CSV analysis
 const fundCategories = [
@@ -338,6 +343,17 @@ function HomePage() {
                 borderColor="#1DB954"
                 color="#1DB954"
                 _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/news"
+              >
+                News Hub
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
                 as="a"
                 href="https://tidycal.com/benvspak/investment-consultation"
                 target="_blank"
@@ -384,6 +400,19 @@ function HomePage() {
                 w="full"
               >
                 Market Pulse
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/news"
+                onClick={onMobileMenuClose}
+                w="full"
+              >
+                News Hub
               </Button>
               <Button
                 variant="outline"
@@ -845,6 +874,11 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pulse" element={<PulsePage />} />
+        <Route path="/news" element={<NewsHub />} />
+        <Route path="/news/entrepreneur" element={<EntrepreneurNews />} />
+        <Route path="/news/cointelegraph" element={<CoinTelegraphNews />} />
+        <Route path="/news/hackernoon-finance" element={<HackerNoonFinance />} />
+        <Route path="/news/linkedin" element={<LinkedInNews />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/risk-disclosures" element={<RiskDisclosures />} />
