@@ -35,7 +35,8 @@ import {
   FaFilter,
   FaDollarSign,
   FaClock,
-  FaGlobe
+  FaGlobe,
+  FaDownload
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
 
@@ -233,6 +234,26 @@ function PulsePage() {
       hour: '2-digit',
       minute: '2-digit'
     })
+  }
+
+  const handleDownloadJSON = () => {
+    // Create a blob from the current assets data
+    const dataStr = JSON.stringify(currentAssets, null, 2)
+    const dataBlob = new Blob([dataStr], { type: 'application/json' })
+
+    // Create download link
+    const url = URL.createObjectURL(dataBlob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `current_asset_prices_${new Date().toISOString().split('T')[0]}.json`
+
+    // Trigger download
+    document.body.appendChild(link)
+    link.click()
+
+    // Cleanup
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
   }
 
   return (
@@ -499,6 +520,19 @@ function PulsePage() {
             <option value="symbol-asc">Symbol (A-Z)</option>
             <option value="company-asc">Company (A-Z)</option>
           </Select>
+
+          <Button
+            leftIcon={<FaDownload />}
+            onClick={handleDownloadJSON}
+            bg="#1DB954"
+            color="white"
+            size="md"
+            _hover={{ bg: "#1ed760" }}
+            _active={{ bg: "#1aa34a" }}
+            isDisabled={currentAssets.length === 0}
+          >
+            Download Data
+          </Button>
 
           <Text color="gray.400" fontSize="sm" ml="auto">
             Showing {filteredAssets.length} of {currentAssets.length} assets
