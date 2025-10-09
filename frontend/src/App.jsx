@@ -445,33 +445,29 @@ function HomePage() {
               bgClip="text"
               fontWeight="bold"
             >
-              Affect.fund Diversified Growth Portfolio
+              Market Intelligence & Data Platform
             </Heading>
             <Text fontSize="xl" color="gray.300" maxW="4xl">
-              Professional portfolio management with daily performance tracking
+              Daily asset tracking and curated market insights powered by advanced data aggregation
             </Text>
             <Text fontSize="md" color="gray.400" maxW="3xl">
-              {portfolioStats.totalAssets || 229} hand-selected assets spanning technology, healthcare,
-              financial services, and digital assets - all professionally researched and actively monitored
+              Tracking {portfolioStats.totalAssets || 229} assets across global markets with daily price updates
+              and aggregating news from 4+ premium sources for actionable investment intelligence
             </Text>
           </VStack>
         </VStack>
       </Container>
 
-      {/* Portfolio Statistics */}
+      {/* Platform Capabilities */}
       <Container maxW="7xl" pb={8}>
         <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6}>
           <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
             <CardBody>
               <Stat>
-                <StatLabel color="gray.400">Total Assets</StatLabel>
-                <StatNumber color="#1DB954" fontSize="3xl">{portfolioStats.totalAssets || '...'}</StatNumber>
+                <StatLabel color="gray.400">Tracked Assets</StatLabel>
+                <StatNumber color="#1DB954" fontSize="3xl">{portfolioStats.totalAssets || 229}</StatNumber>
                 <StatHelpText color="gray.400">
-                  <HStack spacing={2}>
-                    <Text color="green.400">{portfolioStats.gainers || 0} gainers</Text>
-                    <Text>•</Text>
-                    <Text color="red.400">{portfolioStats.losers || 0} losers</Text>
-                  </HStack>
+                  Daily price updates
                 </StatHelpText>
               </Stat>
             </CardBody>
@@ -480,69 +476,34 @@ function HomePage() {
           <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
             <CardBody>
               <Stat>
-                <StatLabel color="gray.400">Portfolio Performance</StatLabel>
-                <StatNumber color={portfolioStats.avgChange >= 0 ? 'green.400' : 'red.400'} fontSize="3xl">
-                  {portfolioStats.avgChange ?
-                    `${portfolioStats.avgChange >= 0 ? '+' : ''}${portfolioStats.avgChange.toFixed(2)}%`
-                    : '...'
-                  }
-                </StatNumber>
+                <StatLabel color="gray.400">Market Coverage</StatLabel>
+                <StatNumber color="#1DB954" fontSize="3xl">8</StatNumber>
                 <StatHelpText color="gray.400">
-                  {portfolioStats.avgChange >= 0 ? (
-                    <HStack spacing={1}>
-                      <StatArrow type="increase" />
-                      <Text>Daily average change</Text>
-                    </HStack>
-                  ) : (
-                    <HStack spacing={1}>
-                      <StatArrow type="decrease" />
-                      <Text>Daily average change</Text>
-                    </HStack>
-                  )}
+                  Major sectors tracked
                 </StatHelpText>
               </Stat>
             </CardBody>
           </Card>
 
-          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="green.500">
+          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
             <CardBody>
               <Stat>
-                <StatLabel color="gray.400">Top Performer</StatLabel>
-                <StatNumber color="green.400" fontSize="2xl">
-                  {portfolioStats.topGainer?.symbol || '...'}
-                </StatNumber>
+                <StatLabel color="gray.400">News Sources</StatLabel>
+                <StatNumber color="#1DB954" fontSize="3xl">4+</StatNumber>
                 <StatHelpText color="gray.400">
-                  <HStack spacing={1}>
-                    <Icon as={FaArrowUp} color="green.400" />
-                    <Text color="green.400">
-                      {portfolioStats.topGainer ?
-                        `+${portfolioStats.topGainer.priceDetails.percentChange.toFixed(2)}%`
-                        : '...'
-                      }
-                    </Text>
-                  </HStack>
+                  Curated intelligence feeds
                 </StatHelpText>
               </Stat>
             </CardBody>
           </Card>
 
-          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="red.500">
+          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
             <CardBody>
               <Stat>
-                <StatLabel color="gray.400">Biggest Decline</StatLabel>
-                <StatNumber color="red.400" fontSize="2xl">
-                  {portfolioStats.topLoser?.symbol || '...'}
-                </StatNumber>
+                <StatLabel color="gray.400">Update Frequency</StatLabel>
+                <StatNumber color="#1DB954" fontSize="3xl">Daily</StatNumber>
                 <StatHelpText color="gray.400">
-                  <HStack spacing={1}>
-                    <Icon as={FaArrowDown} color="red.400" />
-                    <Text color="red.400">
-                      {portfolioStats.topLoser ?
-                        `${portfolioStats.topLoser.priceDetails.percentChange.toFixed(2)}%`
-                        : '...'
-                      }
-                    </Text>
-                  </HStack>
+                  Fresh market data
                 </StatHelpText>
               </Stat>
             </CardBody>
@@ -552,165 +513,334 @@ function HomePage() {
 
       <Divider borderColor="#2a2a2a" />
 
-      {/* Investment Details */}
+      {/* Tracked Assets Overview */}
       <Container maxW="7xl" py={12}>
         <VStack spacing={8}>
-          <Heading size="xl" color="white" textAlign="center">
-            Investment Details
-          </Heading>
+          <VStack spacing={3} textAlign="center">
+            <Heading size="xl" color="white">
+              Comprehensive Asset Tracking
+            </Heading>
+            <Text fontSize="md" color="gray.400" maxW="3xl">
+              Daily monitoring of {portfolioStats.totalAssets || 229} assets spanning 8 major market sectors
+            </Text>
+          </VStack>
 
-          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a" w="full">
-            <CardBody>
-              <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6}>
-                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaCalendarAlt} color="#1DB954" boxSize={8} />
-                  <Text color="gray.400" fontSize="sm" textAlign="center">Inception Date</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">
-                    {fundDetails.inceptionDate}
+          <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6} w="full">
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#1DB954">
+              <CardBody>
+                <VStack spacing={3}>
+                  <Icon as={FaRobot} boxSize={10} color="#1DB954" />
+                  <Text fontWeight="bold" color="white" fontSize="lg">Tech & AI</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="#1DB954">35%</Text>
+                  <Text fontSize="sm" color="gray.400" textAlign="center">
+                    Leading technology companies driving AI revolution
                   </Text>
                 </VStack>
+              </CardBody>
+            </Card>
 
-                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaDollarSign} color="#1DB954" boxSize={8} />
-                  <Text color="gray.400" fontSize="sm" textAlign="center">Minimum Investment</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">
-                    {fundDetails.minimumInvestment}
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <VStack spacing={3}>
+                  <Icon as={FaCogs} boxSize={10} color="blue.400" />
+                  <Text fontWeight="bold" color="white" fontSize="lg">Semiconductors</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="blue.400">15%</Text>
+                  <Text fontSize="sm" color="gray.400" textAlign="center">
+                    Critical semiconductor supply chain
                   </Text>
                 </VStack>
+              </CardBody>
+            </Card>
 
-                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaCogs} color="#1DB954" boxSize={8} />
-                  <Text color="gray.400" fontSize="sm" textAlign="center">Management Fee</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">
-                    {fundDetails.managementFee}
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <VStack spacing={3}>
+                  <Icon as={FaBitcoin} boxSize={10} color="orange.400" />
+                  <Text fontWeight="bold" color="white" fontSize="lg">Crypto & Digital</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="orange.400">8%</Text>
+                  <Text fontSize="sm" color="gray.400" textAlign="center">
+                    Digital assets and blockchain infrastructure
                   </Text>
-                  <Text color="gray.500" fontSize="xs" textAlign="center">+ {fundDetails.performanceFee} performance fee</Text>
                 </VStack>
-              </SimpleGrid>
-            </CardBody>
-          </Card>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <VStack spacing={3}>
+                  <Icon as={FaHeartbeat} boxSize={10} color="purple.400" />
+                  <Text fontWeight="bold" color="white" fontSize="lg">Healthcare</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="purple.400">12%</Text>
+                  <Text fontSize="sm" color="gray.400" textAlign="center">
+                    Innovation in medicine and biotechnology
+                  </Text>
+                </VStack>
+              </CardBody>
+            </Card>
+          </SimpleGrid>
+
+          <Button
+            size="lg"
+            bg="#1DB954"
+            color="white"
+            rightIcon={<FaExternalLinkAlt />}
+            _hover={{ bg: "#1ed760" }}
+            as={RouterLink}
+            to="/pulse"
+          >
+            View All Tracked Assets
+          </Button>
         </VStack>
       </Container>
 
       <Divider borderColor="#2a2a2a" />
 
-      {/* Portfolio Composition */}
+      {/* Scraped Data & Intelligence */}
       <Container maxW="7xl" py={12}>
         <VStack spacing={8}>
           <VStack spacing={3} textAlign="center">
             <Heading size="xl" color="white">
-              Portfolio Composition
+              Curated Market Intelligence
             </Heading>
             <Text fontSize="md" color="gray.400" maxW="3xl">
-              Diversified across 8 major sectors with {portfolioStats.totalAssets || 229} holdings
+              Aggregated news and insights from premium sources, filtered for relevance and actionability
             </Text>
           </VStack>
 
-          {/* Portfolio Allocation Chart */}
-          <Card bg={cardBg} borderRadius="xl" borderColor={borderColor} w="full">
-            <CardHeader>
-              <Heading size="md" color={textPrimary}>Asset Allocation</Heading>
-            </CardHeader>
-            <CardBody>
-              <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6}>
-                {fundCategories.map((category, index) => {
-                  // Map category IDs to valid Chakra UI colorSchemes
-                  const colorSchemeMap = {
-                    'tech-ai': 'green',
-                    'semiconductors': 'blue',
-                    'healthcare': 'purple',
-                    'financials': 'orange',
-                    'crypto': 'yellow',
-                    'consumer': 'teal',
-                    'energy': 'cyan',
-                    'international': 'pink'
-                  }
-
-                  return (
-                    <Box key={index}>
-                      <VStack spacing={3}>
-                        <Icon as={category.icon} boxSize={8} color={category.color} />
-                        <Text fontWeight="bold" color="white" textAlign="center">
-                          {category.name}
-                        </Text>
-                        <Text fontSize="2xl" fontWeight="bold" color={category.color}>
-                          {category.percentage}%
-                        </Text>
-                        <Progress
-                          value={category.percentage}
-                          colorScheme={colorSchemeMap[category.id] || 'green'}
-                          size="lg"
-                          w="full"
-                          borderRadius="md"
-                        />
-                        <Text fontSize="sm" color={textMuted} textAlign="center">
-                          {category.description}
-                        </Text>
-                      </VStack>
-                    </Box>
-                  )
-                })}
-              </SimpleGrid>
-            </CardBody>
-          </Card>
-
-          {/* Detailed Holdings */}
-          <Tabs variant="soft-rounded" colorScheme="green" w="full">
-            <TabList flexWrap="wrap" justify="center">
-              {fundCategories.map((category, index) => (
-                <Tab key={index}>
-                  <HStack spacing={2}>
-                    <Icon as={category.icon} />
-                    <Text>{category.name}</Text>
+          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6} w="full">
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardHeader>
+                <HStack spacing={3}>
+                  <Icon as={FaChartLine} boxSize={6} color="#1DB954" />
+                  <Heading size="md" color="white">Entrepreneur Magazine</Heading>
+                </HStack>
+              </CardHeader>
+              <CardBody>
+                <VStack align="start" spacing={3}>
+                  <Text color="gray.300" fontSize="sm">
+                    Latest entrepreneurship insights, startup stories, and business strategies
+                  </Text>
+                  <HStack spacing={4}>
+                    <Badge colorScheme="green" fontSize="sm">266+ Articles</Badge>
+                    <Badge colorScheme="blue" fontSize="sm">Daily Updates</Badge>
                   </HStack>
-                </Tab>
-              ))}
-            </TabList>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    borderColor="#1DB954"
+                    color="#1DB954"
+                    _hover={{ bg: "#1DB954", color: "white" }}
+                    as={RouterLink}
+                    to="/news/entrepreneur"
+                    w="full"
+                  >
+                    Read Articles
+                  </Button>
+                </VStack>
+              </CardBody>
+            </Card>
 
-            <TabPanels>
-              {fundCategories.map((category, index) => (
-                <TabPanel key={index} px={0}>
-                  <Card bg={cardBg} borderRadius="xl" borderColor={borderColor}>
-                    <CardHeader>
-                      <Flex align="center" gap={3}>
-                        <Icon as={category.icon} boxSize={6} color={category.color} />
-                        <VStack align="start" spacing={1}>
-                          <Heading size="md" color={textPrimary}>
-                            {category.name}
-                          </Heading>
-                          <Text fontSize="sm" color={textMuted}>
-                            {category.description} • {category.percentage}% allocation
-                          </Text>
-                        </VStack>
-                      </Flex>
-                    </CardHeader>
-                    <CardBody overflowX="auto">
-                      <Table variant="simple" colorScheme="gray">
-                        <Thead>
-                          <Tr>
-                            <Th color={textMuted}>Symbol</Th>
-                            <Th color={textMuted} display={{ base: "none", sm: "table-cell" }}>Company</Th>
-                            <Th color={textMuted}>Weight</Th>
-                            <Th color={textMuted} display={{ base: "none", md: "table-cell" }}>Investment Thesis</Th>
-                          </Tr>
-                        </Thead>
-                        <Tbody>
-                          {category.keyHoldings.map((holding, holdingIndex) => (
-                            <Tr key={holdingIndex}>
-                              <Td color={textPrimary} fontWeight="bold">{holding.symbol}</Td>
-                              <Td color={textSecondary} display={{ base: "none", sm: "table-cell" }}>{holding.name}</Td>
-                              <Td color={category.color} fontWeight="medium">{holding.weight}</Td>
-                              <Td color={textMuted} fontSize="sm" display={{ base: "none", md: "table-cell" }}>{holding.note}</Td>
-                            </Tr>
-                          ))}
-                        </Tbody>
-                      </Table>
-                    </CardBody>
-                  </Card>
-                </TabPanel>
-              ))}
-            </TabPanels>
-          </Tabs>
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardHeader>
+                <HStack spacing={3}>
+                  <Icon as={FaBitcoin} boxSize={6} color="orange.400" />
+                  <Heading size="md" color="white">CoinTelegraph</Heading>
+                </HStack>
+              </CardHeader>
+              <CardBody>
+                <VStack align="start" spacing={3}>
+                  <Text color="gray.300" fontSize="sm">
+                    Cryptocurrency, blockchain news, and Web3 market developments
+                  </Text>
+                  <HStack spacing={4}>
+                    <Badge colorScheme="orange" fontSize="sm">315+ Articles</Badge>
+                    <Badge colorScheme="blue" fontSize="sm">Daily Updates</Badge>
+                  </HStack>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    borderColor="#1DB954"
+                    color="#1DB954"
+                    _hover={{ bg: "#1DB954", color: "white" }}
+                    as={RouterLink}
+                    to="/news/cointelegraph"
+                    w="full"
+                  >
+                    Read Articles
+                  </Button>
+                </VStack>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardHeader>
+                <HStack spacing={3}>
+                  <Icon as={FaChartPie} boxSize={6} color="purple.400" />
+                  <Heading size="md" color="white">HackerNoon Finance</Heading>
+                </HStack>
+              </CardHeader>
+              <CardBody>
+                <VStack align="start" spacing={3}>
+                  <Text color="gray.300" fontSize="sm">
+                    Fintech insights, financial technology trends, and startup funding stories
+                  </Text>
+                  <HStack spacing={4}>
+                    <Badge colorScheme="purple" fontSize="sm">234+ Articles</Badge>
+                    <Badge colorScheme="blue" fontSize="sm">Curated</Badge>
+                  </HStack>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    borderColor="#1DB954"
+                    color="#1DB954"
+                    _hover={{ bg: "#1DB954", color: "white" }}
+                    as={RouterLink}
+                    to="/news/hackernoon-finance"
+                    w="full"
+                  >
+                    Read Articles
+                  </Button>
+                </VStack>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardHeader>
+                <HStack spacing={3}>
+                  <Icon as={FaUsers} boxSize={6} color="blue.400" />
+                  <Heading size="md" color="white">LinkedIn News</Heading>
+                </HStack>
+              </CardHeader>
+              <CardBody>
+                <VStack align="start" spacing={3}>
+                  <Text color="gray.300" fontSize="sm">
+                    Business and technology news curated from LinkedIn industry insights
+                  </Text>
+                  <HStack spacing={4}>
+                    <Badge colorScheme="blue" fontSize="sm">1,436+ Articles</Badge>
+                    <Badge colorScheme="green" fontSize="sm">Daily Updates</Badge>
+                  </HStack>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    borderColor="#1DB954"
+                    color="#1DB954"
+                    _hover={{ bg: "#1DB954", color: "white" }}
+                    as={RouterLink}
+                    to="/news/linkedin"
+                    w="full"
+                  >
+                    Read Articles
+                  </Button>
+                </VStack>
+              </CardBody>
+            </Card>
+          </SimpleGrid>
+
+          <Button
+            size="lg"
+            bg="#1DB954"
+            color="white"
+            rightIcon={<FaExternalLinkAlt />}
+            _hover={{ bg: "#1ed760" }}
+            as={RouterLink}
+            to="/news"
+          >
+            Explore All News Sources
+          </Button>
+        </VStack>
+      </Container>
+
+      <Divider borderColor="#2a2a2a" />
+
+      {/* Today's Market Snapshot */}
+      <Container maxW="7xl" py={12}>
+        <VStack spacing={8}>
+          <VStack spacing={3} textAlign="center">
+            <Heading size="xl" color="white">
+              Today's Market Snapshot
+            </Heading>
+            <Text fontSize="md" color="gray.400" maxW="3xl">
+              Daily performance metrics from our tracked asset universe
+            </Text>
+          </VStack>
+
+          <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6} w="full">
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="green.500">
+              <CardBody>
+                <Stat>
+                  <StatLabel color="gray.400">Top Performer</StatLabel>
+                  <StatNumber color="green.400" fontSize="2xl">
+                    {portfolioStats.topGainer?.symbol || '...'}
+                  </StatNumber>
+                  <StatHelpText color="gray.400">
+                    <HStack spacing={1}>
+                      <Icon as={FaArrowUp} color="green.400" />
+                      <Text color="green.400">
+                        {portfolioStats.topGainer ?
+                          `+${portfolioStats.topGainer.priceDetails.percentChange.toFixed(2)}%`
+                          : '...'
+                        }
+                      </Text>
+                    </HStack>
+                  </StatHelpText>
+                </Stat>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="red.500">
+              <CardBody>
+                <Stat>
+                  <StatLabel color="gray.400">Biggest Decline</StatLabel>
+                  <StatNumber color="red.400" fontSize="2xl">
+                    {portfolioStats.topLoser?.symbol || '...'}
+                  </StatNumber>
+                  <StatHelpText color="gray.400">
+                    <HStack spacing={1}>
+                      <Icon as={FaArrowDown} color="red.400" />
+                      <Text color="red.400">
+                        {portfolioStats.topLoser ?
+                          `${portfolioStats.topLoser.priceDetails.percentChange.toFixed(2)}%`
+                          : '...'
+                        }
+                      </Text>
+                    </HStack>
+                  </StatHelpText>
+                </Stat>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <Stat>
+                  <StatLabel color="gray.400">Market Breadth</StatLabel>
+                  <StatNumber color="#1DB954" fontSize="2xl">
+                    {portfolioStats.gainers || 0}/{portfolioStats.losers || 0}
+                  </StatNumber>
+                  <StatHelpText color="gray.400">
+                    Gainers vs Losers
+                  </StatHelpText>
+                </Stat>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <Stat>
+                  <StatLabel color="gray.400">Average Change</StatLabel>
+                  <StatNumber color={portfolioStats.avgChange >= 0 ? 'green.400' : 'red.400'} fontSize="2xl">
+                    {portfolioStats.avgChange ?
+                      `${portfolioStats.avgChange >= 0 ? '+' : ''}${portfolioStats.avgChange.toFixed(2)}%`
+                      : '...'
+                    }
+                  </StatNumber>
+                  <StatHelpText color="gray.400">
+                    Across all assets
+                  </StatHelpText>
+                </Stat>
+              </CardBody>
+            </Card>
+          </SimpleGrid>
         </VStack>
       </Container>
 
