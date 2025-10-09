@@ -86,6 +86,7 @@ import EntrepreneurNews from './pages/EntrepreneurNews'
 import CoinTelegraphNews from './pages/CoinTelegraphNews'
 import HackerNoonFinance from './pages/HackerNoonFinance'
 import LinkedInNews from './pages/LinkedInNews'
+import DownloadReport from './pages/DownloadReport'
 
 // Fund categories based on CSV analysis
 const fundCategories = [
@@ -1009,6 +1010,7 @@ function App() {
         <Route path="/news/cointelegraph" element={<CoinTelegraphNews />} />
         <Route path="/news/hackernoon-finance" element={<HackerNoonFinance />} />
         <Route path="/news/linkedin" element={<LinkedInNews />} />
+        <Route path="/download-report" element={<DownloadReport />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/risk-disclosures" element={<RiskDisclosures />} />
