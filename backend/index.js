@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 
 /**
- * Affect.fund Backend - Simplified Script Runner
+ * Affect.fund Backend - Connection Test
  *
- * This is a lightweight script that handles price fetching without an Express server.
+ * This script tests the Finnhub API connection on startup.
  * The frontend reads directly from static JSON files, so no API endpoints are needed.
  *
  * Usage:
- *   npm start              - Run price fetch once
- *   npm run fetch-prices   - Manual price fetch
+ *   npm start              - Test API connection
+ *   npm run fetch-prices   - Manually fetch and update asset prices
+ *   npm run server         - Start Express API server (for email submissions)
  */
 
 import dotenv from 'dotenv'
 import { testFinnhubConnection } from './services/finnhubService.js'
-import { fetchAndUpdateAssetPrices } from './fetch-asset-prices.js'
 
 dotenv.config()
 
@@ -35,12 +35,9 @@ async function main() {
   }
 
   console.log('✅ Finnhub API connection successful')
+  console.log('\n💡 To fetch asset prices, run: npm run fetch-prices')
 
-  // Run price fetch
-  console.log('\n💡 Starting price fetch...')
-  await fetchAndUpdateAssetPrices()
-
-  console.log('\n✅ Backend process complete')
+  console.log('\n✅ Backend ready')
   console.log('='.repeat(70) + '\n')
 
   process.exit(0)
