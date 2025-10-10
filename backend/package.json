@@ -8,6 +8,8 @@
     "start": "node server.js",
     "test": "node index.js",
     "fetch-prices": "node fetch-asset-prices.js",
+    "update-portfolio": "node update-portfolio-prices.js",
+    "portfolio-info": "node portfolio-info.js",
     "test:finnhub": "node test-finnhub.js"
   },
   "dependencies": {

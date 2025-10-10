@@ -87,6 +87,7 @@ import CoinTelegraphNews from './pages/CoinTelegraphNews'
 import HackerNoonFinance from './pages/HackerNoonFinance'
 import LinkedInNews from './pages/LinkedInNews'
 import DownloadReport from './pages/DownloadReport'
+import PortfolioPerformance from './pages/PortfolioPerformance'
 
 // Fund categories based on CSV analysis
 const fundCategories = [
@@ -345,6 +346,17 @@ function HomePage() {
                 color="#1DB954"
                 _hover={{ bg: "#1DB954", color: "white" }}
                 as={RouterLink}
+                to="/portfolio"
+              >
+                Portfolio
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
                 to="/news"
               >
                 News Hub
@@ -401,6 +413,19 @@ function HomePage() {
                 w="full"
               >
                 Market Pulse
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/portfolio"
+                onClick={onMobileMenuClose}
+                w="full"
+              >
+                Portfolio
               </Button>
               <Button
                 variant="outline"
@@ -754,99 +779,6 @@ function HomePage() {
 
       <Divider borderColor="#2a2a2a" />
 
-      {/* Today's Market Snapshot */}
-      <Container maxW="7xl" py={12}>
-        <VStack spacing={8}>
-          <VStack spacing={3} textAlign="center">
-            <Heading size="xl" color="white">
-              Today's Market Snapshot
-            </Heading>
-            <Text fontSize="md" color="gray.400" maxW="3xl">
-              Daily performance metrics from our tracked asset universe
-            </Text>
-          </VStack>
-
-          <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6} w="full">
-            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="green.500">
-              <CardBody>
-                <Stat>
-                  <StatLabel color="gray.400">Top Performer</StatLabel>
-                  <StatNumber color="green.400" fontSize="2xl">
-                    {portfolioStats.topGainer?.symbol || '...'}
-                  </StatNumber>
-                  <StatHelpText color="gray.400">
-                    <HStack spacing={1}>
-                      <Icon as={FaArrowUp} color="green.400" />
-                      <Text color="green.400">
-                        {portfolioStats.topGainer ?
-                          `+${portfolioStats.topGainer.priceDetails.percentChange.toFixed(2)}%`
-                          : '...'
-                        }
-                      </Text>
-                    </HStack>
-                  </StatHelpText>
-                </Stat>
-              </CardBody>
-            </Card>
-
-            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="red.500">
-              <CardBody>
-                <Stat>
-                  <StatLabel color="gray.400">Biggest Decline</StatLabel>
-                  <StatNumber color="red.400" fontSize="2xl">
-                    {portfolioStats.topLoser?.symbol || '...'}
-                  </StatNumber>
-                  <StatHelpText color="gray.400">
-                    <HStack spacing={1}>
-                      <Icon as={FaArrowDown} color="red.400" />
-                      <Text color="red.400">
-                        {portfolioStats.topLoser ?
-                          `${portfolioStats.topLoser.priceDetails.percentChange.toFixed(2)}%`
-                          : '...'
-                        }
-                      </Text>
-                    </HStack>
-                  </StatHelpText>
-                </Stat>
-              </CardBody>
-            </Card>
-
-            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
-              <CardBody>
-                <Stat>
-                  <StatLabel color="gray.400">Market Breadth</StatLabel>
-                  <StatNumber color="#1DB954" fontSize="2xl">
-                    {portfolioStats.gainers || 0}/{portfolioStats.losers || 0}
-                  </StatNumber>
-                  <StatHelpText color="gray.400">
-                    Gainers vs Losers
-                  </StatHelpText>
-                </Stat>
-              </CardBody>
-            </Card>
-
-            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
-              <CardBody>
-                <Stat>
-                  <StatLabel color="gray.400">Average Change</StatLabel>
-                  <StatNumber color={portfolioStats.avgChange >= 0 ? 'green.400' : 'red.400'} fontSize="2xl">
-                    {portfolioStats.avgChange ?
-                      `${portfolioStats.avgChange >= 0 ? '+' : ''}${portfolioStats.avgChange.toFixed(2)}%`
-                      : '...'
-                    }
-                  </StatNumber>
-                  <StatHelpText color="gray.400">
-                    Across all assets
-                  </StatHelpText>
-                </Stat>
-              </CardBody>
-            </Card>
-          </SimpleGrid>
-        </VStack>
-      </Container>
-
-      <Divider borderColor="#2a2a2a" />
-
       {/* Investment Strategy */}
       <Container maxW="7xl" py={12}>
         <VStack spacing={8}>
@@ -1005,6 +937,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pulse" element={<PulsePage />} />
+        <Route path="/portfolio" element={<PortfolioPerformance />} />
         <Route path="/news" element={<NewsHub />} />
         <Route path="/news/entrepreneur" element={<EntrepreneurNews />} />
         <Route path="/news/cointelegraph" element={<CoinTelegraphNews />} />

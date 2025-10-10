@@ -1,0 +1,738 @@
+import React, { useState, useEffect } from 'react'
+import {
+  Box,
+  Container,
+  Heading,
+  Text,
+  Button,
+  VStack,
+  HStack,
+  Grid,
+  Card,
+  CardBody,
+  CardHeader,
+  Badge,
+  Divider,
+  Icon,
+  SimpleGrid,
+  Flex,
+  Stat,
+  StatLabel,
+  StatNumber,
+  StatHelpText,
+  StatArrow,
+  Input,
+  InputGroup,
+  InputLeftElement,
+  Select,
+  Tooltip
+} from '@chakra-ui/react'
+import {
+  FaChartLine,
+  FaArrowUp,
+  FaArrowDown,
+  FaSearch,
+  FaFilter,
+  FaDollarSign,
+  FaClock,
+  FaGlobe,
+  FaDownload
+} from 'react-icons/fa'
+import { Link as RouterLink } from 'react-router-dom'
+
+function PortfolioPerformance() {
+  const [currentAssets, setCurrentAssets] = useState([])
+  const [inceptionAssets, setInceptionAssets] = useState([])
+  const [filteredAssets, setFilteredAssets] = useState([])
+  const [searchTerm, setSearchTerm] = useState('')
+  const [sortBy, setSortBy] = useState('performance-desc')
+  const [portfolioPerformance, setPortfolioPerformance] = useState(null)
+
+  useEffect(() => {
+    // Load both portfolio prices
+    Promise.all([
+      fetch('/portfolio_current_prices.json').then(res => res.json()),
+      fetch('/portfolio_prices_at_start.json').then(res => res.json())
+    ])
+      .then(([current, inception]) => {
+        setCurrentAssets(current)
+        setInceptionAssets(inception)
+
+        // Calculate individual asset performance
+        const assetsWithPerformance = calculateAssetPerformance(current, inception)
+        setFilteredAssets(assetsWithPerformance)
+
+        // Calculate overall portfolio performance
+        calculatePortfolioPerformance(current, inception)
+      })
+      .catch(error => console.error('Error loading portfolio data:', error))
+  }, [])
+
+  useEffect(() => {
+    // Filter and sort assets
+    let filtered = calculateAssetPerformance(currentAssets, inceptionAssets)
+
+    filtered = filtered.filter(asset =>
+      asset.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      asset.symbol.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      asset.notes.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+
+    // Sort assets
+    filtered = sortAssets(filtered, sortBy)
+    setFilteredAssets(filtered)
+  }, [searchTerm, sortBy, currentAssets, inceptionAssets])
+
+  const calculateAssetPerformance = (current, inception) => {
+    return current.map(currentAsset => {
+      const inceptionAsset = inception.find(a => a.symbol === currentAsset.symbol)
+
+      if (currentAsset.priceDetails && inceptionAsset && inceptionAsset.priceDetails) {
+        const inceptionPrice = inceptionAsset.priceDetails.currentPrice
+        const currentPrice = currentAsset.priceDetails.currentPrice
+        const totalChange = currentPrice - inceptionPrice
+        const totalChangePercent = ((currentPrice - inceptionPrice) / inceptionPrice) * 100
+
+        return {
+          ...currentAsset,
+          inceptionPrice,
+          totalChange,
+          totalChangePercent,
+          inceptionDate: inceptionAsset.priceDetails.lastUpdated
+        }
+      }
+
+      return {
+        ...currentAsset,
+        inceptionPrice: null,
+        totalChange: null,
+        totalChangePercent: null,
+        inceptionDate: null
+      }
+    })
+  }
+
+  const calculatePortfolioPerformance = (current, inception) => {
+    // Filter assets that have both inception and current prices
+    const validAssets = current.filter(currentAsset => {
+      const inceptionAsset = inception.find(a => a.symbol === currentAsset.symbol)
+      return currentAsset.priceDetails && inceptionAsset && inceptionAsset.priceDetails
+    })
+
+    if (validAssets.length === 0) {
+      setPortfolioPerformance(null)
+      return
+    }
+
+    // Calculate aggregate portfolio metrics
+    let totalInceptionValue = 0
+    let totalCurrentValue = 0
+    const performances = []
+
+    validAssets.forEach(currentAsset => {
+      const inceptionAsset = inception.find(a => a.symbol === currentAsset.symbol)
+      const inceptionPrice = inceptionAsset.priceDetails.currentPrice
+      const currentPrice = currentAsset.priceDetails.currentPrice
+      const changePercent = ((currentPrice - inceptionPrice) / inceptionPrice) * 100
+
+      totalInceptionValue += inceptionPrice
+      totalCurrentValue += currentPrice
+      performances.push(changePercent)
+    })
+
+    // Calculate portfolio-wide statistics
+    const overallChange = totalCurrentValue - totalInceptionValue
+    const overallChangePercent = ((totalCurrentValue - totalInceptionValue) / totalInceptionValue) * 100
+
+    // Calculate median performance for portfolio health indicator
+    const sortedPerformances = [...performances].sort((a, b) => a - b)
+    const medianPerformance = sortedPerformances[Math.floor(sortedPerformances.length / 2)]
+
+    // Calculate average performance
+    const averagePerformance = performances.reduce((sum, perf) => sum + perf, 0) / performances.length
+
+    // Get the inception date from the first asset
+    const firstInceptionDate = inception.find(a => a.priceDetails)?.priceDetails?.lastUpdated
+    const lastUpdateDate = current.find(a => a.priceDetails)?.priceDetails?.lastUpdated
+
+    // Count gainers and losers
+    const gainers = validAssets.filter(a => {
+      const inceptionAsset = inception.find(i => i.symbol === a.symbol)
+      return a.priceDetails.currentPrice > inceptionAsset.priceDetails.currentPrice
+    }).length
+
+    const losers = validAssets.filter(a => {
+      const inceptionAsset = inception.find(i => i.symbol === a.symbol)
+      return a.priceDetails.currentPrice < inceptionAsset.priceDetails.currentPrice
+    }).length
+
+    // Calculate strongest and weakest performers
+    const assetsWithPerf = validAssets.map(asset => {
+      const inceptionAsset = inception.find(i => i.symbol === asset.symbol)
+      const changePercent = ((asset.priceDetails.currentPrice - inceptionAsset.priceDetails.currentPrice) / inceptionAsset.priceDetails.currentPrice) * 100
+      return { symbol: asset.symbol, company: asset.company, performance: changePercent }
+    })
+
+    const strongestPerformer = assetsWithPerf.reduce((max, asset) => asset.performance > max.performance ? asset : max)
+    const weakestPerformer = assetsWithPerf.reduce((min, asset) => asset.performance < min.performance ? asset : min)
+
+    setPortfolioPerformance({
+      totalAssets: validAssets.length,
+      inceptionValue: totalInceptionValue,
+      currentValue: totalCurrentValue,
+      overallChange,
+      overallChangePercent,
+      medianPerformance,
+      averagePerformance,
+      inceptionDate: firstInceptionDate,
+      lastUpdated: lastUpdateDate,
+      gainers,
+      losers,
+      winRate: (gainers / validAssets.length) * 100,
+      strongestPerformer,
+      weakestPerformer
+    })
+  }
+
+  const sortAssets = (assetsArray, sortMethod) => {
+    const sorted = [...assetsArray]
+
+    switch(sortMethod) {
+      case 'performance-desc':
+        return sorted.sort((a, b) => (b.totalChangePercent || 0) - (a.totalChangePercent || 0))
+      case 'performance-asc':
+        return sorted.sort((a, b) => (a.totalChangePercent || 0) - (b.totalChangePercent || 0))
+      case 'price-desc':
+        return sorted.sort((a, b) => (b.priceDetails?.currentPrice || 0) - (a.priceDetails?.currentPrice || 0))
+      case 'price-asc':
+        return sorted.sort((a, b) => (a.priceDetails?.currentPrice || 0) - (b.priceDetails?.currentPrice || 0))
+      case 'symbol-asc':
+        return sorted.sort((a, b) => a.symbol.localeCompare(b.symbol))
+      case 'company-asc':
+        return sorted.sort((a, b) => a.company.localeCompare(b.company))
+      default:
+        return sorted
+    }
+  }
+
+  const formatCurrency = (value) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(value)
+  }
+
+  const formatDate = (dateString) => {
+    if (!dateString) return 'N/A'
+    return new Date(dateString).toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+  }
+
+  const handleDownloadJSON = () => {
+    // Create a comprehensive report with performance data
+    const reportData = filteredAssets.map(asset => ({
+      company: asset.company,
+      symbol: asset.symbol,
+      notes: asset.notes,
+      inceptionPrice: asset.inceptionPrice,
+      currentPrice: asset.priceDetails?.currentPrice,
+      totalChange: asset.totalChange,
+      totalChangePercent: asset.totalChangePercent,
+      inceptionDate: asset.inceptionDate,
+      lastUpdated: asset.priceDetails?.lastUpdated
+    }))
+
+    const dataStr = JSON.stringify(reportData, null, 2)
+    const dataBlob = new Blob([dataStr], { type: 'application/json' })
+
+    // Create download link
+    const url = URL.createObjectURL(dataBlob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `portfolio_performance_${new Date().toISOString().split('T')[0]}.json`
+
+    // Trigger download
+    document.body.appendChild(link)
+    link.click()
+
+    // Cleanup
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
+
+  return (
+    <Box minH="100vh" bg="#191414">
+      {/* Header */}
+      <Box bg="#121212" borderBottom="1px solid" borderColor="#2a2a2a" py={4}>
+        <Container maxW="7xl">
+          <Flex justify="space-between" align="center">
+            <HStack spacing={4}>
+              <Heading size="lg" color="#1DB954" as={RouterLink} to="/" cursor="pointer">
+                Affect.fund
+              </Heading>
+            </HStack>
+            <HStack spacing={4}>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/"
+              >
+                Back to Home
+              </Button>
+            </HStack>
+          </Flex>
+        </Container>
+      </Box>
+
+      {/* Hero Section */}
+      <Container maxW="7xl" py={12}>
+        <VStack spacing={6} textAlign="center">
+          <VStack spacing={4}>
+            <Heading
+              as="h1"
+              size="3xl"
+              bgGradient="linear(to-r, #1DB954, #1ed760)"
+              bgClip="text"
+              fontWeight="bold"
+            >
+              Portfolio Performance
+            </Heading>
+            <Text fontSize="xl" color="gray.300" maxW="3xl">
+              Track performance since inception across {portfolioPerformance?.totalAssets || currentAssets.length} portfolio holdings
+            </Text>
+          </VStack>
+        </VStack>
+      </Container>
+
+      {/* Portfolio Performance - Primary Focus */}
+      <Container maxW="7xl" pb={8}>
+        {portfolioPerformance && (
+          <Card
+            bg="linear-gradient(135deg, #1a1a1a 0%, #0d4d2b 100%)"
+            borderRadius="2xl"
+            border="2px solid"
+            borderColor="#1DB954"
+            boxShadow="0 8px 32px rgba(29, 185, 84, 0.3)"
+          >
+            <CardBody p={8}>
+              <VStack spacing={6} align="stretch">
+                {/* Main Performance Metric */}
+                <VStack spacing={2} textAlign="center">
+                  <HStack justify="center" spacing={2} mb={1}>
+                    <Icon as={FaGlobe} color="#1DB954" boxSize={6} />
+                    <Text fontSize="lg" color="gray.300" fontWeight="bold">
+                      Overall Portfolio Growth Since Inception
+                    </Text>
+                  </HStack>
+                  <HStack justify="center" spacing={4}>
+                    <Stat textAlign="center">
+                      <StatNumber
+                        fontSize="6xl"
+                        color={portfolioPerformance.overallChangePercent >= 0 ? 'green.400' : 'red.400'}
+                        fontWeight="bold"
+                      >
+                        {portfolioPerformance.overallChangePercent >= 0 ? '+' : ''}
+                        {portfolioPerformance.overallChangePercent.toFixed(2)}%
+                      </StatNumber>
+                    </Stat>
+                  </HStack>
+                  <HStack spacing={2} justify="center">
+                    <Icon
+                      as={portfolioPerformance.overallChangePercent >= 0 ? FaArrowUp : FaArrowDown}
+                      color={portfolioPerformance.overallChangePercent >= 0 ? 'green.400' : 'red.400'}
+                      boxSize={5}
+                    />
+                    <Text
+                      fontSize="2xl"
+                      color={portfolioPerformance.overallChangePercent >= 0 ? 'green.400' : 'red.400'}
+                      fontWeight="semibold"
+                    >
+                      Aggregate Growth: {portfolioPerformance.overallChangePercent >= 0 ? '+' : ''}
+                      {formatCurrency(portfolioPerformance.overallChange)}
+                    </Text>
+                  </HStack>
+                </VStack>
+
+                <Divider borderColor="whiteAlpha.300" />
+
+                {/* Portfolio Health Indicators */}
+                <SimpleGrid columns={{ base: 2, md: 4 }} spacing={6}>
+                  <Stat textAlign="center">
+                    <StatLabel color="gray.400" fontSize="sm">Average Performance</StatLabel>
+                    <StatNumber
+                      color={portfolioPerformance.averagePerformance >= 0 ? 'green.400' : 'red.400'}
+                      fontSize="2xl"
+                    >
+                      {portfolioPerformance.averagePerformance >= 0 ? '+' : ''}
+                      {portfolioPerformance.averagePerformance.toFixed(2)}%
+                    </StatNumber>
+                    <StatHelpText color="gray.500" fontSize="xs">
+                      Mean across {portfolioPerformance.totalAssets} holdings
+                    </StatHelpText>
+                  </Stat>
+
+                  <Stat textAlign="center">
+                    <StatLabel color="gray.400" fontSize="sm">Median Performance</StatLabel>
+                    <StatNumber
+                      color={portfolioPerformance.medianPerformance >= 0 ? 'green.400' : 'red.400'}
+                      fontSize="2xl"
+                    >
+                      {portfolioPerformance.medianPerformance >= 0 ? '+' : ''}
+                      {portfolioPerformance.medianPerformance.toFixed(2)}%
+                    </StatNumber>
+                    <StatHelpText color="gray.500" fontSize="xs">
+                      Portfolio midpoint
+                    </StatHelpText>
+                  </Stat>
+
+                  <Stat textAlign="center">
+                    <StatLabel color="gray.400" fontSize="sm">Win Rate</StatLabel>
+                    <StatNumber color="#1DB954" fontSize="2xl">
+                      {portfolioPerformance.winRate.toFixed(1)}%
+                    </StatNumber>
+                    <StatHelpText color="gray.500" fontSize="xs">
+                      {portfolioPerformance.gainers} gainers / {portfolioPerformance.losers} losers
+                    </StatHelpText>
+                  </Stat>
+
+                  <Stat textAlign="center">
+                    <StatLabel color="gray.400" fontSize="sm">Total Holdings</StatLabel>
+                    <StatNumber color="white" fontSize="2xl">{portfolioPerformance.totalAssets}</StatNumber>
+                    <StatHelpText color="gray.500" fontSize="xs">
+                      Tracked positions
+                    </StatHelpText>
+                  </Stat>
+                </SimpleGrid>
+
+                <Divider borderColor="whiteAlpha.300" />
+
+                {/* Top and Bottom Performers */}
+                <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
+                  <Box
+                    bg="rgba(72, 187, 120, 0.1)"
+                    p={4}
+                    borderRadius="lg"
+                    border="1px solid"
+                    borderColor="green.700"
+                  >
+                    <HStack spacing={2} mb={2}>
+                      <Icon as={FaArrowUp} color="green.400" boxSize={5} />
+                      <Text fontSize="sm" color="gray.300" fontWeight="bold">
+                        Top Performer
+                      </Text>
+                    </HStack>
+                    <Text fontSize="lg" color="white" fontWeight="semibold" noOfLines={1}>
+                      {portfolioPerformance.strongestPerformer.symbol}
+                    </Text>
+                    <Text fontSize="sm" color="gray.400" mb={2} noOfLines={1}>
+                      {portfolioPerformance.strongestPerformer.company}
+                    </Text>
+                    <Text fontSize="2xl" color="green.400" fontWeight="bold">
+                      +{portfolioPerformance.strongestPerformer.performance.toFixed(2)}%
+                    </Text>
+                  </Box>
+
+                  <Box
+                    bg="rgba(245, 101, 101, 0.1)"
+                    p={4}
+                    borderRadius="lg"
+                    border="1px solid"
+                    borderColor="red.700"
+                  >
+                    <HStack spacing={2} mb={2}>
+                      <Icon as={FaArrowDown} color="red.400" boxSize={5} />
+                      <Text fontSize="sm" color="gray.300" fontWeight="bold">
+                        Bottom Performer
+                      </Text>
+                    </HStack>
+                    <Text fontSize="lg" color="white" fontWeight="semibold" noOfLines={1}>
+                      {portfolioPerformance.weakestPerformer.symbol}
+                    </Text>
+                    <Text fontSize="sm" color="gray.400" mb={2} noOfLines={1}>
+                      {portfolioPerformance.weakestPerformer.company}
+                    </Text>
+                    <Text fontSize="2xl" color="red.400" fontWeight="bold">
+                      {portfolioPerformance.weakestPerformer.performance.toFixed(2)}%
+                    </Text>
+                  </Box>
+                </SimpleGrid>
+
+                <Divider borderColor="whiteAlpha.300" />
+
+                {/* Dates */}
+                <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
+                  <HStack justify="center" spacing={2}>
+                    <Icon as={FaClock} color="gray.500" boxSize={4} />
+                    <Text fontSize="sm" color="gray.400">
+                      Inception: {formatDate(portfolioPerformance.inceptionDate)}
+                    </Text>
+                  </HStack>
+                  <HStack justify="center" spacing={2}>
+                    <Icon as={FaClock} color="gray.500" boxSize={4} />
+                    <Text fontSize="sm" color="gray.400">
+                      Last Updated: {formatDate(portfolioPerformance.lastUpdated)}
+                    </Text>
+                  </HStack>
+                </SimpleGrid>
+              </VStack>
+            </CardBody>
+          </Card>
+        )}
+      </Container>
+
+      <Divider borderColor="#2a2a2a" />
+
+      {/* Filters and Search */}
+      <Container maxW="7xl" py={8}>
+        <HStack spacing={4} flexWrap="wrap">
+          <InputGroup maxW="400px">
+            <InputLeftElement pointerEvents="none">
+              <Icon as={FaSearch} color="gray.400" />
+            </InputLeftElement>
+            <Input
+              placeholder="Search by company, symbol, or notes..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              bg="#1a1a1a"
+              borderColor="#2a2a2a"
+              color="white"
+              _placeholder={{ color: 'gray.400' }}
+              _hover={{ borderColor: '#1DB954' }}
+              _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
+            />
+          </InputGroup>
+
+          <Select
+            maxW="250px"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            bg="#1a1a1a"
+            borderColor="#2a2a2a"
+            color="white"
+            icon={<FaFilter />}
+            _hover={{ borderColor: '#1DB954' }}
+            _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
+          >
+            <option value="performance-desc">Best Performance</option>
+            <option value="performance-asc">Worst Performance</option>
+            <option value="price-desc">Highest Price</option>
+            <option value="price-asc">Lowest Price</option>
+            <option value="symbol-asc">Symbol (A-Z)</option>
+            <option value="company-asc">Company (A-Z)</option>
+          </Select>
+
+          <Button
+            leftIcon={<FaDownload />}
+            onClick={handleDownloadJSON}
+            bg="#1DB954"
+            color="white"
+            size="md"
+            _hover={{ bg: "#1ed760" }}
+            _active={{ bg: "#1aa34a" }}
+            isDisabled={currentAssets.length === 0}
+          >
+            Download Report
+          </Button>
+
+          <Text color="gray.400" fontSize="sm" ml="auto">
+            Showing {filteredAssets.length} of {currentAssets.length} holdings
+          </Text>
+        </HStack>
+      </Container>
+
+      {/* Holdings Grid */}
+      <Container maxW="7xl" pb={20}>
+        <Grid
+          templateColumns={{
+            base: "1fr",
+            md: "repeat(2, 1fr)",
+            lg: "repeat(3, 1fr)"
+          }}
+          gap={6}
+        >
+          {filteredAssets.map((asset, index) => (
+            <Card
+              key={index}
+              bg="#1a1a1a"
+              borderRadius="xl"
+              border="1px solid"
+              borderColor={
+                asset.totalChangePercent > 0 ? 'green.700' :
+                asset.totalChangePercent < 0 ? 'red.700' :
+                '#2a2a2a'
+              }
+              _hover={{
+                transform: 'translateY(-4px)',
+                boxShadow: '0 8px 24px rgba(29, 185, 84, 0.2)',
+                borderColor: '#1DB954'
+              }}
+              transition="all 0.3s"
+            >
+              <CardHeader>
+                <Flex justify="space-between" align="start">
+                  <VStack align="start" spacing={1} flex="1">
+                    <Tooltip label={asset.company} placement="top">
+                      <Heading size="md" color="white" noOfLines={1}>
+                        {asset.symbol}
+                      </Heading>
+                    </Tooltip>
+                    <Text fontSize="sm" color="gray.400" noOfLines={1}>
+                      {asset.company}
+                    </Text>
+                  </VStack>
+                  {asset.totalChangePercent !== null && (
+                    <Badge
+                      colorScheme={asset.totalChangePercent >= 0 ? 'green' : 'red'}
+                      variant="solid"
+                      px={3}
+                      py={1}
+                      borderRadius="full"
+                      fontSize="sm"
+                    >
+                      {asset.totalChangePercent >= 0 ? '+' : ''}
+                      {asset.totalChangePercent.toFixed(2)}%
+                    </Badge>
+                  )}
+                </Flex>
+              </CardHeader>
+              <CardBody pt={2}>
+                <VStack spacing={4} align="stretch">
+                  {/* Performance Since Inception */}
+                  {asset.totalChangePercent !== null && (
+                    <Box
+                      bg={asset.totalChangePercent >= 0 ? 'rgba(72, 187, 120, 0.1)' : 'rgba(245, 101, 101, 0.1)'}
+                      p={3}
+                      borderRadius="md"
+                    >
+                      <Text fontSize="xs" color="gray.400" mb={1}>Performance Since Inception</Text>
+                      <HStack justify="space-between">
+                        <HStack spacing={1}>
+                          <Icon
+                            as={asset.totalChangePercent >= 0 ? FaArrowUp : FaArrowDown}
+                            color={asset.totalChangePercent >= 0 ? 'green.400' : 'red.400'}
+                            boxSize={4}
+                          />
+                          <Text
+                            fontSize="xl"
+                            fontWeight="bold"
+                            color={asset.totalChangePercent >= 0 ? 'green.400' : 'red.400'}
+                          >
+                            {formatCurrency(asset.totalChange)}
+                          </Text>
+                        </HStack>
+                      </HStack>
+                    </Box>
+                  )}
+
+                  {/* Current Price */}
+                  {asset.priceDetails && (
+                    <Box>
+                      <Flex justify="space-between" align="center" mb={2}>
+                        <HStack spacing={2}>
+                          <Icon as={FaDollarSign} color="#1DB954" boxSize={4} />
+                          <Text fontSize="sm" color="gray.400">Current Price</Text>
+                        </HStack>
+                        <Text fontSize="2xl" fontWeight="bold" color="white">
+                          {formatCurrency(asset.priceDetails.currentPrice)}
+                        </Text>
+                      </Flex>
+                      {asset.inceptionPrice && (
+                        <Flex justify="space-between" fontSize="sm" color="gray.500">
+                          <Text>Inception Price:</Text>
+                          <Text>{formatCurrency(asset.inceptionPrice)}</Text>
+                        </Flex>
+                      )}
+                    </Box>
+                  )}
+
+                  <Divider borderColor="#2a2a2a" />
+
+                  {/* Price Range */}
+                  {asset.priceDetails && (
+                    <SimpleGrid columns={2} spacing={3}>
+                      <Box>
+                        <Text fontSize="xs" color="gray.500" mb={1}>High</Text>
+                        <Text fontSize="sm" fontWeight="medium" color="green.400">
+                          {formatCurrency(asset.priceDetails.highPrice)}
+                        </Text>
+                      </Box>
+                      <Box>
+                        <Text fontSize="xs" color="gray.500" mb={1}>Low</Text>
+                        <Text fontSize="sm" fontWeight="medium" color="red.400">
+                          {formatCurrency(asset.priceDetails.lowPrice)}
+                        </Text>
+                      </Box>
+                      <Box>
+                        <Text fontSize="xs" color="gray.500" mb={1}>Open</Text>
+                        <Text fontSize="sm" color="gray.300">
+                          {formatCurrency(asset.priceDetails.openPrice)}
+                        </Text>
+                      </Box>
+                      <Box>
+                        <Text fontSize="xs" color="gray.500" mb={1}>Prev Close</Text>
+                        <Text fontSize="sm" color="gray.300">
+                          {formatCurrency(asset.priceDetails.previousClose)}
+                        </Text>
+                      </Box>
+                    </SimpleGrid>
+                  )}
+
+                  <Divider borderColor="#2a2a2a" />
+
+                  {/* Investment Notes */}
+                  <Box>
+                    <HStack spacing={2} mb={2}>
+                      <Icon as={FaChartLine} color="#1DB954" boxSize={3} />
+                      <Text fontSize="xs" color="gray.500" fontWeight="medium">Investment Thesis</Text>
+                    </HStack>
+                    <Text fontSize="xs" color="gray.400" noOfLines={2}>
+                      {asset.notes}
+                    </Text>
+                  </Box>
+
+                  {/* Last Updated */}
+                  {asset.priceDetails && (
+                    <HStack spacing={2} pt={2}>
+                      <Icon as={FaClock} color="gray.500" boxSize={3} />
+                      <Text fontSize="xs" color="gray.500">
+                        Updated: {formatDate(asset.priceDetails.lastUpdated)}
+                      </Text>
+                    </HStack>
+                  )}
+                </VStack>
+              </CardBody>
+            </Card>
+          ))}
+        </Grid>
+      </Container>
+
+      {/* Footer */}
+      <Box bg="#121212" py={8} borderTop="1px solid" borderColor="#2a2a2a">
+        <Container maxW="7xl">
+          <VStack spacing={4}>
+            <Text color="gray.400" textAlign="center" fontSize="sm">
+              © 2025 Affect.fund. All rights reserved.
+            </Text>
+            <Text fontSize="xs" color="gray.500" textAlign="center" maxW="2xl">
+              Price data is updated daily and for informational purposes only. Not investment advice.
+              Past performance does not guarantee future results.
+            </Text>
+          </VStack>
+        </Container>
+      </Box>
+    </Box>
+  )
+}
+
+export default PortfolioPerformance

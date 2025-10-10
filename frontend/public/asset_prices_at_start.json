@@ -2700,51 +2700,6 @@
     }
   },
   {
-    "company": "Bitcoin",
-    "symbol": "BTC",
-    "notes": "Digital gold; dominant store of value and institutional adoption leader.",
-    "priceDetails": {
-      "currentPrice": 54.14,
-      "change": 0.26,
-      "percentChange": 0.4826,
-      "highPrice": 54.41,
-      "lowPrice": 53.9,
-      "openPrice": 54.41,
-      "previousClose": 53.88,
-      "lastUpdated": "2025-10-08T13:53:22.684Z"
-    }
-  },
-  {
-    "company": "Ethereum",
-    "symbol": "ETH",
-    "notes": "Smart contract platform; backbone of DeFi, NFTs, and on-chain innovation.",
-    "priceDetails": {
-      "currentPrice": 42.05,
-      "change": -0.13,
-      "percentChange": -0.3082,
-      "highPrice": 42.25,
-      "lowPrice": 41.8101,
-      "openPrice": 42.25,
-      "previousClose": 42.18,
-      "lastUpdated": "2025-10-08T13:53:23.927Z"
-    }
-  },
-  {
-    "company": "Solana",
-    "symbol": "SOL",
-    "notes": "High-speed L1 blockchain; strong developer ecosystem and meme/DeFi resurgence.",
-    "priceDetails": {
-      "currentPrice": 1.8645,
-      "change": -0.0255,
-      "percentChange": -1.3492,
-      "highPrice": 1.88,
-      "lowPrice": 1.8645,
-      "openPrice": 1.88,
-      "previousClose": 1.89,
-      "lastUpdated": "2025-10-08T13:53:25.157Z"
-    }
-  },
-  {
     "company": "Pagaya Technologies",
     "symbol": "PGY",
     "notes": "AI-driven lending platform; improves credit access via alternative data models.",
@@ -4969,5 +4924,37 @@
     "symbol": "SSNLF",
     "notes": "Semiconductor and consumer electronics giant; memory chip leader with diverse product portfolio.",
     "priceDetails": null
+  },
+  {
+    "company": "Injective Protocol",
+    "symbol": "INJ",
+    "notes": "Decentralized derivatives platform; institutional-grade DeFi.",
+    "priceDetails": null,
+    "addedFrom": "High_Growth_Assets_25yr_Projection.csv",
+    "addedAt": "2025-10-10T01:57:17.989196Z"
+  },
+  {
+    "company": "CRISPR Therapeutics",
+    "symbol": "CRSP",
+    "notes": "Pioneer in gene editing with clinical-stage success.",
+    "priceDetails": null,
+    "addedFrom": "High_Growth_Assets_25yr_Projection.csv",
+    "addedAt": "2025-10-10T01:57:17.989483Z"
+  },
+  {
+    "company": "Block, Inc.",
+    "symbol": "SQ",
+    "notes": "AI-powered fintech ecosystem integrating payments, bitcoin, and lending.",
+    "priceDetails": null,
+    "addedFrom": "High_Growth_Assets_25yr_Projection.csv",
+    "addedAt": "2025-10-10T01:57:17.989533Z"
+  },
+  {
+    "company": "SoFi Technologies",
+    "symbol": "SOFI",
+    "notes": "Full-service AI-driven digital bank.",
+    "priceDetails": null,
+    "addedFrom": "High_Growth_Assets_25yr_Projection.csv",
+    "addedAt": "2025-10-10T01:57:17.989667Z"
   }
 ]
