@@ -385,11 +385,11 @@ function PortfolioPerformance() {
       </Box>
 
       {/* Breaking News Banner */}
-      <Box bg="linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)" borderBottom="2px solid" borderColor="red.700">
+      <Box bg="linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%)" borderBottom="2px solid" borderColor="blue.700">
         <Container maxW="7xl" py={3}>
           <HStack spacing={3} justify="center" flexWrap="wrap">
-            <Badge bg="white" color="red.600" px={3} py={1} borderRadius="full" fontWeight="bold" fontSize="xs">
-              BREAKING NEWS
+            <Badge bg="white" color="blue.600" px={3} py={1} borderRadius="full" fontWeight="bold" fontSize="xs">
+              MARKET NEWS
             </Badge>
             <Text color="white" fontSize={{ base: 'sm', md: 'md' }} fontWeight="medium" textAlign="center">
               <a

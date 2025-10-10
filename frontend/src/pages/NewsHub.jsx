@@ -153,8 +153,8 @@ const NewsHub = () => {
 
       {/* Breaking News Banner */}
       <div style={{
-        background: 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)',
-        borderBottom: '2px solid #991b1b',
+        background: 'linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%)',
+        borderBottom: '2px solid #1d4ed8',
         padding: '0.75rem 0'
       }}>
         <div style={{
@@ -169,13 +169,13 @@ const NewsHub = () => {
         }}>
           <span style={{
             backgroundColor: 'white',
-            color: '#dc2626',
+            color: '#1e40af',
             padding: '0.25rem 0.75rem',
             borderRadius: '9999px',
             fontWeight: 'bold',
             fontSize: '0.75rem'
           }}>
-            BREAKING NEWS
+            MARKET NEWS
           </span>
           <p style={{
             color: 'white',
