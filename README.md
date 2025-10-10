@@ -4,41 +4,114 @@ A professional investment fund providing hand-selected, expert-curated stock and
 
 ## 🚀 Features
 
-- **Expert-Curated Picks**: 35+ carefully selected stocks and ETFs across 7 strategic categories
+- **Expert-Curated Picks**: 249 carefully selected stocks, ETFs, and crypto assets across 12+ strategic categories
 - **AI-Enhanced Analysis**: Leveraging OpenAI API for market insights and recommendations
 - **Modern Tech Stack**: Built with React, Node.js, and Chakra UI for optimal performance
-- **Real-time Data**: Live market data integration for informed decision making
+- **Real-time Data**: Daily market data updates via Finnhub API for informed decision making
 - **Responsive Design**: Optimized for desktop and mobile devices
+- **Comprehensive Coverage**: Tech giants, semiconductors, crypto ETFs, healthcare, utilities, water resources, uranium, and more
 
-## 📊 Investment Categories
+## 📊 Comprehensive Asset Tracking - 249 Assets
 
-### 🏛 Core Equity Bedrock
-- VTI, VOO, IVV, SCHD, USMV
-- Foundational equity positions for long-term growth
+### 🏛 Core Equity Foundation (5 assets)
+- **VTI, VOO, IVV** - Broad market ETFs
+- **SCHD, USMV** - Dividend and low volatility strategies
+- Foundation for long-term portfolio stability
 
-### 💻 AI Compute, Chips & Cloud Infrastructure
-- SOXX, SMH, NVDA, AVGO, MU, EQIX, DLR
-- The backbone of AI revolution and digital transformation
+### 💻 Technology & AI Leaders (40+ assets)
+- **Mega-cap Tech**: AAPL, MSFT, GOOGL, GOOG, META, AMZN
+- **AI Infrastructure**: NVDA, AMD, INTC, ORCL
+- **Cloud & SaaS**: CRM, SNOW, NOW, DDOG, NET, MDB
+- **Semiconductors**: SOXX, SMH, XSD, TSM, AVGO, QCOM, ON, MPWR, AMAT
 
-### 💊 Healthcare & Biopharma
-- XLV, LLY, NVO
-- Innovation in medicine and pharmaceutical breakthroughs
+### 🔌 Data Centers & Infrastructure (5 assets)
+- **EQIX, DLR** - Critical AI and cloud infrastructure
+- **PAVE, XLU** - Infrastructure buildout and utilities
+- Power the digital transformation
 
-### ⚙️ Industrial Reshoring & Manufacturing
-- XLI
-- American manufacturing renaissance and supply chain resilience
+### 💊 Healthcare & Biotech (25+ assets)
+- **Innovation Leaders**: LLY, NVO - Obesity/diabetes breakthrough drugs
+- **Pharma Giants**: JNJ, PFE, AMGN, GILD, VRTX
+- **MedTech**: MDT, ZBH, EW, VEEV
+- **Healthcare ETFs**: XLV - Broad sector exposure
+- **Gene Editing**: CRSP - CRISPR therapeutics
 
-### 🪙 Gold & Real Assets
-- GLD, IAU
-- Inflation hedge and store of value
+### 💰 Financials & Banking (20+ assets)
+- **Banking Giants**: JPM, BAC, WFC, C, GS
+- **Payments**: V, MA, PYPL, FI, FOUR, AXP
+- **Fintech Innovation**: SOFI, SQ, COIN, PGY
+- **Financial ETFs**: XLF, CBOE
+- Digital transformation of money
 
-### ₿ Crypto Core & Tokenization Tailwinds
-- IBIT, FBTC, ARKB, EETH, ETHA
-- Digital assets and blockchain infrastructure
+### ₿ Crypto & Blockchain (15+ assets)
+- **Bitcoin ETFs**: IBIT, FBTC, BITB, BTCO, EZBC, ARKB, HODL, BRRR, BITO
+- **Ethereum ETFs**: ETHE, ETHA, EETH
+- **Crypto Infrastructure**: COIN (Coinbase), GBTC
+- **Blockchain ETFs**: IBAT, ARKF
+- Gateway to digital asset ecosystem
 
-### 💵 Financials & Market Infrastructure
-- XLF, JPM, GS
-- Banking and financial services sector
+### 🪙 Gold & Precious Metals (10+ assets)
+- **Gold ETFs**: GLD, IAU - Inflation protection
+- **Mining Giants**: BHP, RIO, VALE, FCX, AA
+- **Specialty Metals**: SBSW (PGMs), MP (rare earths), AVLNF (rare earths)
+- Store of value and industrial demand
+
+### ⚡ Energy & Nuclear (15+ assets)
+- **Oil Majors**: XOM, CVX, SHEL, BP
+- **Uranium Leaders**: CCJ, UEC, DNN, URG
+- **Uranium ETFs**: URA, URNM
+- **Alternative Energy**: NEE, ENPH, FCEL
+- Energy transition and nuclear revival
+
+### 💧 Water Resources (15+ assets)
+- **Water Technology**: XYL (Xylem) - Treatment and infrastructure
+- **Water Utilities**: AWK, AWR, WTRG, CWT, MSEX, PCYO
+- **Water ETFs**: PHO, FIW, CGW, TBLU
+- **Specialty**: CDZI (water rights), GWRS, ARTNA
+- Critical resource with long-term scarcity trends
+
+### 🏭 Industrials & Materials (20+ assets)
+- **Industrial ETFs**: XLI
+- **Aerospace & Defense**: BA, LMT, GD, RTX
+- **Logistics**: UPS, ODFL
+- **Materials**: ALB, SQM (lithium), TROX, NEXA, MTRN
+- **Battery Tech**: LIT ETF
+- Manufacturing renaissance and supply chain
+
+### 🛒 Consumer & Retail (25+ assets)
+- **Consumer Staples**: PG, KO, PEP, GIS, CPB, KHC, SJM
+- **Retail Giants**: WMT, COST, TGT, LOW, HD
+- **Value Retail**: DG, DLTR, ROST
+- **Food & Beverage**: TSN, BUD, DEO, STZ, ABEV, NSRGY (Nestlé)
+- **Restaurants**: MCD, YUM
+- Defensive positions with pricing power
+
+### 🎮 Media, Gaming & Entertainment (10+ assets)
+- **Streaming**: NFLX, SPOT, ROKU
+- **Gaming**: TTWO, U (Unity), SONY
+- **Social**: SNAP, PINS, MTCH
+- **Legacy Media**: DIS, CMCSA
+- Digital entertainment transformation
+
+### 🏥 Managed Care & Insurance (5+ assets)
+- **UNH, CVS, CNC** - Healthcare system infrastructure
+- **WBA** - Retail pharmacy
+- Steady cash flows and demographic tailwinds
+
+### 🏗 Diversified Conglomerates (10+ assets)
+- **Berkshire-Adjacent**: BX (Blackstone)
+- **Global Giants**: LVMUY (LVMH luxury), TM (Toyota), SSNLF (Samsung)
+- **Industrial Tech**: ROP, MSCI, RELX, MCO, SPGI
+- Quality businesses with economic moats
+
+### 🚀 Innovation & Growth Themes (20+ assets)
+- **ARK ETFs**: ARKK, ARKG, ARKX, ARKW, ARKQ - Disruptive innovation
+- **Quantum Computing**: QBTS (D-Wave)
+- **Robotics & Automation**: ROK, TRMB
+- **3D Printing**: PRNT ETF
+- **Space**: ARKX
+- **Freelance Economy**: UPWK, FVRR
+- Future-focused high-growth opportunities
 
 ## 🛠 Tech Stack
 
@@ -167,7 +240,7 @@ This will:
 - Read symbols from `current_asset_prices.json`
 - Fetch current prices from Finnhub API (respects 60 calls/min rate limit)
 - Update the file with new data
-- Takes ~3-4 minutes for 230+ assets
+- Takes ~4-5 minutes for 249 assets
 
 ### Available Commands
 
@@ -192,12 +265,14 @@ npm run test:finnhub   # Test API connection
 3. Run `npm run fetch-prices` to populate price data
 4. Update `asset_prices_at_start.json` if setting inception price
 
-## 📈 Performance Metrics
+## 📈 Portfolio Overview
 
-- **Average Annual Returns**: +24.7%
-- **Risk-Adjusted Performance**: 95%
-- **Assets Under Management**: $2.1B
-- **Expert-Curated Picks**: 150+
+- **Total Assets Tracked**: 249 stocks, ETFs, and crypto assets
+- **Market Sectors Covered**: 12+ strategic categories
+- **Update Frequency**: Daily price updates via Finnhub API
+- **Geographic Exposure**: Global (US, Asia, Europe, Latin America)
+- **Asset Classes**: Equities, ETFs, Crypto ETFs, REITs, ADRs
+- **Investment Themes**: AI/Tech, Healthcare, Energy Transition, Water Scarcity, Nuclear Revival, Digital Assets
 
 ## 🎯 Target Market
 

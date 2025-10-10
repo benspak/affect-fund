@@ -547,7 +547,7 @@ function HomePage() {
               Comprehensive Asset Tracking
             </Heading>
             <Text fontSize="md" color="gray.400" maxW="3xl">
-              Daily monitoring of {portfolioStats.totalAssets || 229} assets spanning 8 major market sectors
+              Daily monitoring of {portfolioStats.totalAssets || 249} assets spanning 12+ strategic market sectors
             </Text>
           </VStack>
 
@@ -557,9 +557,9 @@ function HomePage() {
                 <VStack spacing={3}>
                   <Icon as={FaRobot} boxSize={10} color="#1DB954" />
                   <Text fontWeight="bold" color="white" fontSize="lg">Tech & AI</Text>
-                  <Text fontSize="3xl" fontWeight="bold" color="#1DB954">35%</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="#1DB954">40+</Text>
                   <Text fontSize="sm" color="gray.400" textAlign="center">
-                    Leading technology companies driving AI revolution
+                    NVDA, MSFT, GOOGL, META, AMZN, and AI infrastructure
                   </Text>
                 </VStack>
               </CardBody>
@@ -570,9 +570,9 @@ function HomePage() {
                 <VStack spacing={3}>
                   <Icon as={FaCogs} boxSize={10} color="blue.400" />
                   <Text fontWeight="bold" color="white" fontSize="lg">Semiconductors</Text>
-                  <Text fontSize="3xl" fontWeight="bold" color="blue.400">15%</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="blue.400">25+</Text>
                   <Text fontSize="sm" color="gray.400" textAlign="center">
-                    Critical semiconductor supply chain
+                    SOXX, SMH, TSM, AVGO - Critical chip supply chain
                   </Text>
                 </VStack>
               </CardBody>
@@ -583,9 +583,9 @@ function HomePage() {
                 <VStack spacing={3}>
                   <Icon as={FaBitcoin} boxSize={10} color="orange.400" />
                   <Text fontWeight="bold" color="white" fontSize="lg">Crypto & Digital</Text>
-                  <Text fontSize="3xl" fontWeight="bold" color="orange.400">8%</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="orange.400">15+</Text>
                   <Text fontSize="sm" color="gray.400" textAlign="center">
-                    Digital assets and blockchain infrastructure
+                    IBIT, FBTC, ETHA, COIN - Bitcoin & Ethereum ETFs
                   </Text>
                 </VStack>
               </CardBody>
@@ -596,9 +596,61 @@ function HomePage() {
                 <VStack spacing={3}>
                   <Icon as={FaHeartbeat} boxSize={10} color="purple.400" />
                   <Text fontWeight="bold" color="white" fontSize="lg">Healthcare</Text>
-                  <Text fontSize="3xl" fontWeight="bold" color="purple.400">12%</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="purple.400">25+</Text>
                   <Text fontSize="sm" color="gray.400" textAlign="center">
-                    Innovation in medicine and biotechnology
+                    LLY, NVO, CRSP - Pharma, biotech & gene editing
+                  </Text>
+                </VStack>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <VStack spacing={3}>
+                  <Icon as={FaDollarSign} boxSize={10} color="green.400" />
+                  <Text fontWeight="bold" color="white" fontSize="lg">Financials</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="green.400">20+</Text>
+                  <Text fontSize="sm" color="gray.400" textAlign="center">
+                    JPM, V, MA, SOFI - Banking & fintech innovation
+                  </Text>
+                </VStack>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <VStack spacing={3}>
+                  <Icon as={FaShieldAlt} boxSize={10} color="yellow.400" />
+                  <Text fontWeight="bold" color="white" fontSize="lg">Energy & Nuclear</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="yellow.400">15+</Text>
+                  <Text fontSize="sm" color="gray.400" textAlign="center">
+                    CCJ, URA, XOM, CVX - Uranium & oil majors
+                  </Text>
+                </VStack>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <VStack spacing={3}>
+                  <Icon as={FaShoppingCart} boxSize={10} color="pink.400" />
+                  <Text fontWeight="bold" color="white" fontSize="lg">Consumer & Retail</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="pink.400">25+</Text>
+                  <Text fontSize="sm" color="gray.400" textAlign="center">
+                    COST, WMT, KO, PEP - Defensive consumer staples
+                  </Text>
+                </VStack>
+              </CardBody>
+            </Card>
+
+            <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#2a2a2a">
+              <CardBody>
+                <VStack spacing={3}>
+                  <Icon as={FaBolt} boxSize={10} color="cyan.400" />
+                  <Text fontWeight="bold" color="white" fontSize="lg">Water Resources</Text>
+                  <Text fontSize="3xl" fontWeight="bold" color="cyan.400">15+</Text>
+                  <Text fontSize="sm" color="gray.400" textAlign="center">
+                    XYL, AWK, PHO - Critical water infrastructure
                   </Text>
                 </VStack>
               </CardBody>

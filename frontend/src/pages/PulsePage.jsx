@@ -36,9 +36,279 @@ import {
   FaDollarSign,
   FaClock,
   FaGlobe,
-  FaDownload
+  FaDownload,
+  FaRobot,
+  FaCogs,
+  FaBitcoin,
+  FaHeartbeat,
+  FaBolt,
+  FaShieldAlt,
+  FaShoppingCart,
+  FaIndustry,
+  FaWater,
+  FaTrophy,
+  FaBuilding,
+  FaRocket
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
+
+// Category mapping for all assets
+const getCategoryInfo = (symbol) => {
+  const categoryMap = {
+    // Core Equity Foundation
+    'VTI': { name: 'Core Equity', icon: FaBuilding, color: 'blue.400' },
+    'VOO': { name: 'Core Equity', icon: FaBuilding, color: 'blue.400' },
+    'IVV': { name: 'Core Equity', icon: FaBuilding, color: 'blue.400' },
+    'SCHD': { name: 'Core Equity', icon: FaBuilding, color: 'blue.400' },
+    'USMV': { name: 'Core Equity', icon: FaBuilding, color: 'blue.400' },
+
+    // Technology & AI
+    'AAPL': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'MSFT': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'GOOGL': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'GOOG': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'META': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'AMZN': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'NVDA': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'AMD': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'INTC': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'ORCL': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'CRM': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'SNOW': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'NOW': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'DDOG': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'NET': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'MDB': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'PLTR': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'SHOP': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'DBX': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'OKTA': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'ZM': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'ADBE': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'INFY': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'SE': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'SPOT': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'TWLO': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'WDAY': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'HUBS': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'UPWK': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'FVRR': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'MNDY': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'TEAM': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'DOCU': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'BOX': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'EPAM': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'PATH': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'APP': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'U': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'PINS': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+    'MTCH': { name: 'Tech & AI', icon: FaRobot, color: '#1DB954' },
+
+    // Semiconductors
+    'TSM': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'ASML': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'AVGO': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'QCOM': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'ON': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'MPWR': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'AMAT': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'MU': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'SOXX': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'SMH': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'XSD': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'TXN': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'SWKS': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'UMC': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'HIMX': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'AXTI': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'SLAB': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'QUIK': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+    'NVT': { name: 'Semiconductors', icon: FaCogs, color: 'blue.400' },
+
+    // Crypto & Blockchain
+    'IBIT': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'FBTC': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'BITB': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'BTCO': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'EZBC': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'ARKB': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'HODL': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'BRRR': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'BITO': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'GBTC': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'ETHE': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'ETHA': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'EETH': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'COIN': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'IBAT': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+    'ARKF': { name: 'Crypto & Blockchain', icon: FaBitcoin, color: 'orange.400' },
+
+    // Healthcare & Biotech
+    'LLY': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'NVO': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'JNJ': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'PFE': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'AMGN': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'GILD': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'VRTX': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'MDT': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'ZBH': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'EW': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'VEEV': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'XLV': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'CRSP': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'UNH': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'CVS': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'WBA': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'CNC': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'TDOC': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'MRNA': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'RHHBF': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+    'GSK': { name: 'Healthcare', icon: FaHeartbeat, color: 'purple.400' },
+
+    // Financials & Banking
+    'JPM': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'BAC': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'WFC': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'C': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'GS': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'V': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'MA': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'PYPL': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'FI': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'FOUR': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'AXP': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'SOFI': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'SQ': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'XYZ': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'XLF': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'CBOE': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'COF': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'JKHY': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'PGY': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'BX': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'BLK': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'TREE': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+    'ZIP': { name: 'Financials', icon: FaDollarSign, color: 'green.400' },
+
+    // Energy & Nuclear
+    'XOM': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'CVX': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'SHEL': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'BP': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'CCJ': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'UEC': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'DNN': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'URG': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'URA': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'URNM': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'NEE': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'ENPH': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'FCEL': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+    'DVN': { name: 'Energy & Nuclear', icon: FaShieldAlt, color: 'yellow.400' },
+
+    // Water Resources
+    'XYL': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'AWK': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'AWR': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'WTRG': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'CWT': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'MSEX': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'PCYO': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'PHO': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'FIW': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'CGW': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'TBLU': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'CDZI': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'GWRS': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+    'ARTNA': { name: 'Water Resources', icon: FaWater, color: 'cyan.400' },
+
+    // Consumer & Retail
+    'WMT': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'COST': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'TGT': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'LOW': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'HD': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'DG': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'DLTR': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'ROST': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'PG': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'KO': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'PEP': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'GIS': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'CPB': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'KHC': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'SJM': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'TSN': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'BUD': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'DEO': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'STZ': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'ABEV': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'MCD': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'YUM': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'ACI': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'KR': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'CL': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'CLX': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'COTY': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'UL': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'NSRGY': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'PM': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'BTI': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+    'IMBBY': { name: 'Consumer & Retail', icon: FaShoppingCart, color: 'pink.400' },
+
+    // Industrials & Infrastructure
+    'XLI': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'BA': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'LMT': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'GD': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'RTX': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'UPS': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'ODFL': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'EQIX': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'DLR': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'PAVE': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'WM': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'ROK': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'TRMB': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'BIPC': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'DUK': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'XLU': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'WMB': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+    'PNR': { name: 'Industrials', icon: FaIndustry, color: 'gray.400' },
+
+    // Innovation & Growth
+    'ARKK': { name: 'Innovation', icon: FaRocket, color: 'red.400' },
+    'ARKG': { name: 'Innovation', icon: FaRocket, color: 'red.400' },
+    'ARKX': { name: 'Innovation', icon: FaRocket, color: 'red.400' },
+    'ARKW': { name: 'Innovation', icon: FaRocket, color: 'red.400' },
+    'ARKQ': { name: 'Innovation', icon: FaRocket, color: 'red.400' },
+    'QBTS': { name: 'Innovation', icon: FaRocket, color: 'red.400' },
+    'PRNT': { name: 'Innovation', icon: FaRocket, color: 'red.400' },
+
+    // Metals & Materials
+    'GLD': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'IAU': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'BHP': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'RIO': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'VALE': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'FCX': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'AA': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'SBSW': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'MP': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'AVLNF': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'ALB': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'SQM': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'LIT': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'NEXA': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'TROX': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'MTRN': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'BG': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+    'GLNCY': { name: 'Metals & Materials', icon: FaTrophy, color: 'yellow.500' },
+  }
+
+  return categoryMap[symbol] || { name: 'Other', icon: FaBuilding, color: 'gray.400' }
+}
 
 function PulsePage() {
   const [currentAssets, setCurrentAssets] = useState([])
@@ -46,6 +316,7 @@ function PulsePage() {
   const [filteredAssets, setFilteredAssets] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [sortBy, setSortBy] = useState('performance-desc')
+  const [categoryFilter, setCategoryFilter] = useState('all')
   const [marketPerformance, setMarketPerformance] = useState(null)
 
   useEffect(() => {
@@ -72,16 +343,25 @@ function PulsePage() {
     // Filter and sort assets
     let filtered = calculateAssetPerformance(currentAssets, inceptionAssets)
 
+    // Apply search filter
     filtered = filtered.filter(asset =>
       asset.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
       asset.symbol.toLowerCase().includes(searchTerm.toLowerCase()) ||
       asset.notes.toLowerCase().includes(searchTerm.toLowerCase())
     )
 
+    // Apply category filter
+    if (categoryFilter !== 'all') {
+      filtered = filtered.filter(asset => {
+        const categoryInfo = getCategoryInfo(asset.symbol)
+        return categoryInfo.name === categoryFilter
+      })
+    }
+
     // Sort assets
     filtered = sortAssets(filtered, sortBy)
     setFilteredAssets(filtered)
-  }, [searchTerm, sortBy, currentAssets, inceptionAssets])
+  }, [searchTerm, sortBy, categoryFilter, currentAssets, inceptionAssets])
 
   const calculateAssetPerformance = (current, inception) => {
     return current.map(currentAsset => {
@@ -484,60 +764,88 @@ function PulsePage() {
 
       {/* Filters and Search */}
       <Container maxW="7xl" py={8}>
-        <HStack spacing={4} flexWrap="wrap">
-          <InputGroup maxW="400px">
-            <InputLeftElement pointerEvents="none">
-              <Icon as={FaSearch} color="gray.400" />
-            </InputLeftElement>
-            <Input
-              placeholder="Search by company, symbol, or notes..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+        <VStack spacing={4} align="stretch">
+          <HStack spacing={4} flexWrap="wrap">
+            <InputGroup maxW="400px">
+              <InputLeftElement pointerEvents="none">
+                <Icon as={FaSearch} color="gray.400" />
+              </InputLeftElement>
+              <Input
+                placeholder="Search by company, symbol, or notes..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                bg="#1a1a1a"
+                borderColor="#2a2a2a"
+                color="white"
+                _placeholder={{ color: 'gray.400' }}
+                _hover={{ borderColor: '#1DB954' }}
+                _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
+              />
+            </InputGroup>
+
+            <Select
+              maxW="250px"
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
               bg="#1a1a1a"
               borderColor="#2a2a2a"
               color="white"
-              _placeholder={{ color: 'gray.400' }}
               _hover={{ borderColor: '#1DB954' }}
               _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
-            />
-          </InputGroup>
+            >
+              <option value="all">All Categories</option>
+              <option value="Tech & AI">Tech & AI</option>
+              <option value="Semiconductors">Semiconductors</option>
+              <option value="Crypto & Blockchain">Crypto & Blockchain</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Financials">Financials</option>
+              <option value="Energy & Nuclear">Energy & Nuclear</option>
+              <option value="Water Resources">Water Resources</option>
+              <option value="Consumer & Retail">Consumer & Retail</option>
+              <option value="Industrials">Industrials</option>
+              <option value="Innovation">Innovation</option>
+              <option value="Metals & Materials">Metals & Materials</option>
+              <option value="Core Equity">Core Equity</option>
+              <option value="Other">Other</option>
+            </Select>
 
-          <Select
-            maxW="250px"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            bg="#1a1a1a"
-            borderColor="#2a2a2a"
-            color="white"
-            icon={<FaFilter />}
-            _hover={{ borderColor: '#1DB954' }}
-            _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
-          >
-            <option value="performance-desc">Best Performance</option>
-            <option value="performance-asc">Worst Performance</option>
-            <option value="price-desc">Highest Price</option>
-            <option value="price-asc">Lowest Price</option>
-            <option value="symbol-asc">Symbol (A-Z)</option>
-            <option value="company-asc">Company (A-Z)</option>
-          </Select>
+            <Select
+              maxW="250px"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              bg="#1a1a1a"
+              borderColor="#2a2a2a"
+              color="white"
+              icon={<FaFilter />}
+              _hover={{ borderColor: '#1DB954' }}
+              _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
+            >
+              <option value="performance-desc">Best Performance</option>
+              <option value="performance-asc">Worst Performance</option>
+              <option value="price-desc">Highest Price</option>
+              <option value="price-asc">Lowest Price</option>
+              <option value="symbol-asc">Symbol (A-Z)</option>
+              <option value="company-asc">Company (A-Z)</option>
+            </Select>
 
-          <Button
-            leftIcon={<FaDownload />}
-            onClick={handleDownloadJSON}
-            bg="#1DB954"
-            color="white"
-            size="md"
-            _hover={{ bg: "#1ed760" }}
-            _active={{ bg: "#1aa34a" }}
-            isDisabled={currentAssets.length === 0}
-          >
-            Download Data
-          </Button>
+            <Button
+              leftIcon={<FaDownload />}
+              onClick={handleDownloadJSON}
+              bg="#1DB954"
+              color="white"
+              size="md"
+              _hover={{ bg: "#1ed760" }}
+              _active={{ bg: "#1aa34a" }}
+              isDisabled={currentAssets.length === 0}
+            >
+              Download Data
+            </Button>
 
-          <Text color="gray.400" fontSize="sm" ml="auto">
-            Showing {filteredAssets.length} of {currentAssets.length} assets
-          </Text>
-        </HStack>
+            <Text color="gray.400" fontSize="sm" ml="auto">
+              Showing {filteredAssets.length} of {currentAssets.length} assets
+            </Text>
+          </HStack>
+        </VStack>
       </Container>
 
       {/* Assets Grid */}
@@ -569,31 +877,54 @@ function PulsePage() {
               transition="all 0.3s"
             >
               <CardHeader>
-                <Flex justify="space-between" align="start">
-                  <VStack align="start" spacing={1} flex="1">
-                    <Tooltip label={asset.company} placement="top">
-                      <Heading size="md" color="white" noOfLines={1}>
-                        {asset.symbol}
-                      </Heading>
-                    </Tooltip>
-                    <Text fontSize="sm" color="gray.400" noOfLines={1}>
-                      {asset.company}
-                    </Text>
-                  </VStack>
-                  {asset.totalChangePercent !== null && (
+                <VStack align="stretch" spacing={3}>
+                  <Flex justify="space-between" align="start">
+                    <VStack align="start" spacing={1} flex="1">
+                      <Tooltip label={asset.company} placement="top">
+                        <Heading size="md" color="white" noOfLines={1}>
+                          {asset.symbol}
+                        </Heading>
+                      </Tooltip>
+                      <Text fontSize="sm" color="gray.400" noOfLines={1}>
+                        {asset.company}
+                      </Text>
+                    </VStack>
+                    {asset.totalChangePercent !== null && (
+                      <Badge
+                        colorScheme={asset.totalChangePercent >= 0 ? 'green' : 'red'}
+                        variant="solid"
+                        px={3}
+                        py={1}
+                        borderRadius="full"
+                        fontSize="sm"
+                      >
+                        {asset.totalChangePercent >= 0 ? '+' : ''}
+                        {asset.totalChangePercent.toFixed(2)}%
+                      </Badge>
+                    )}
+                  </Flex>
+                  {/* Category Badge */}
+                  <HStack spacing={2}>
+                    <Icon
+                      as={getCategoryInfo(asset.symbol).icon}
+                      boxSize={4}
+                      color={getCategoryInfo(asset.symbol).color}
+                    />
                     <Badge
-                      colorScheme={asset.totalChangePercent >= 0 ? 'green' : 'red'}
-                      variant="solid"
-                      px={3}
+                      bg="rgba(29, 185, 84, 0.1)"
+                      color={getCategoryInfo(asset.symbol).color}
+                      px={2}
                       py={1}
-                      borderRadius="full"
-                      fontSize="sm"
+                      borderRadius="md"
+                      fontSize="xs"
+                      fontWeight="medium"
+                      border="1px solid"
+                      borderColor={getCategoryInfo(asset.symbol).color}
                     >
-                      {asset.totalChangePercent >= 0 ? '+' : ''}
-                      {asset.totalChangePercent.toFixed(2)}%
+                      {getCategoryInfo(asset.symbol).name}
                     </Badge>
-                  )}
-                </Flex>
+                  </HStack>
+                </VStack>
               </CardHeader>
               <CardBody pt={2}>
                 <VStack spacing={4} align="stretch">
