@@ -4966,5 +4966,35 @@
       "previousClose": 28.02,
       "lastUpdated": "2025-10-10T04:29:45.603Z"
     }
+  },
+  {
+    "company": "Coinbase Global Inc.",
+    "symbol": "COIN",
+    "notes": "Leading US crypto exchange; gateway to digital asset ecosystem.",
+    "priceDetails": {
+      "currentPrice": 387,
+      "change": -0.27,
+      "percentChange": -0.0697,
+      "highPrice": 392.155,
+      "lowPrice": 381.8,
+      "openPrice": 384.26,
+      "previousClose": 387.27,
+      "lastUpdated": "2025-10-10T05:47:41.707Z"
+    }
+  },
+  {
+    "company": "BlackRock Inc.",
+    "symbol": "BLK",
+    "notes": "World's largest asset manager; leader in ETFs and institutional investment infrastructure.",
+    "priceDetails": {
+      "currentPrice": 1167.43,
+      "change": 2.43,
+      "percentChange": 0.2086,
+      "highPrice": 1177.5,
+      "lowPrice": 1157.115,
+      "openPrice": 1170.63,
+      "previousClose": 1165,
+      "lastUpdated": "2025-10-10T05:47:47.864Z"
+    }
   }
 ]

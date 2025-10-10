@@ -36,7 +36,14 @@ import {
   FaDollarSign,
   FaClock,
   FaGlobe,
-  FaDownload
+  FaDownload,
+  FaMicrochip,
+  FaBolt,
+  FaHeartbeat,
+  FaUniversity,
+  FaLaptopCode,
+  FaChartPie,
+  FaAtom
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
 
@@ -47,6 +54,7 @@ function PortfolioPerformance() {
   const [searchTerm, setSearchTerm] = useState('')
   const [sortBy, setSortBy] = useState('performance-desc')
   const [portfolioPerformance, setPortfolioPerformance] = useState(null)
+  const [viewMode, setViewMode] = useState('sectors') // 'list' or 'sectors'
 
   useEffect(() => {
     // Load both portfolio prices
@@ -192,6 +200,87 @@ function PortfolioPerformance() {
       strongestPerformer,
       weakestPerformer
     })
+  }
+
+  const categorizeAssetBySector = (asset) => {
+    const symbol = asset.symbol.toUpperCase()
+    const notes = asset.notes.toLowerCase()
+
+    // Semiconductors
+    if (['NVDA', 'AMD', 'ASML', 'TSM', 'AVGO', 'SOXX', 'SMH', 'XSD'].includes(symbol)) {
+      return 'Semiconductors & AI Hardware'
+    }
+
+    // Energy & Resources
+    if (['CCJ', 'URG', 'BHP', 'RIO', 'LIT', 'HTHIY', 'NEE', 'URA', 'XOM'].includes(symbol) ||
+        notes.includes('uranium') || notes.includes('mining') || notes.includes('energy') ||
+        notes.includes('battery') || notes.includes('lithium')) {
+      return 'Energy & Resources'
+    }
+
+    // Healthcare & Biotech
+    if (['LLY', 'NVO', 'VRTX', 'CRSP', 'UNH', 'PFE'].includes(symbol) ||
+        notes.includes('therapeutics') || notes.includes('pharma') || notes.includes('healthcare') ||
+        notes.includes('biotech') || notes.includes('gene')) {
+      return 'Healthcare & Biotech'
+    }
+
+    // Fintech & Payments
+    if (['XYZ', 'PYPL', 'PGY', 'SOFI', 'ARKF', 'COIN'].includes(symbol) ||
+        notes.includes('fintech') || notes.includes('payment') || notes.includes('lending') ||
+        notes.includes('bank') || notes.includes('crypto exchange')) {
+      return 'Fintech & Payments'
+    }
+
+    // Tech & Cloud
+    if (['MSFT', 'META', 'AMZN', 'MDB', 'TEAM', 'DOCU', 'EPAM', 'BABA', 'PLTR'].includes(symbol) ||
+        notes.includes('cloud') || notes.includes('software') || notes.includes('ai research') ||
+        notes.includes('database') || notes.includes('collaboration') || notes.includes('e-commerce')) {
+      return 'Technology & Cloud'
+    }
+
+    // Investment & Finance
+    if (['SFTBY', 'BLK', 'SPYD', 'RDVY'].includes(symbol) ||
+        notes.includes('asset manager') || notes.includes('dividend') || notes.includes('etf') ||
+        notes.includes('vision fund')) {
+      return 'Investment & Finance'
+    }
+
+    // Emerging Tech
+    if (['EETH', 'QBTS'].includes(symbol) ||
+        notes.includes('quantum') || notes.includes('ethereum') || notes.includes('blockchain')) {
+      return 'Emerging Technologies'
+    }
+
+    return 'Other'
+  }
+
+  const getSectorIcon = (sectorName) => {
+    switch(sectorName) {
+      case 'Semiconductors & AI Hardware': return FaMicrochip
+      case 'Energy & Resources': return FaBolt
+      case 'Healthcare & Biotech': return FaHeartbeat
+      case 'Fintech & Payments': return FaUniversity
+      case 'Technology & Cloud': return FaLaptopCode
+      case 'Investment & Finance': return FaChartPie
+      case 'Emerging Technologies': return FaAtom
+      default: return FaChartLine
+    }
+  }
+
+  const groupAssetsBySector = (assets) => {
+    const sectors = {}
+
+    assets.forEach(asset => {
+      const sector = categorizeAssetBySector(asset)
+      if (!sectors[sector]) {
+        sectors[sector] = []
+      }
+      sectors[sector].push(asset)
+    })
+
+    // Sort sectors by total value
+    return Object.entries(sectors).sort((a, b) => b[1].length - a[1].length)
   }
 
   const sortAssets = (assetsArray, sortMethod) => {
@@ -495,73 +584,312 @@ function PortfolioPerformance() {
 
       {/* Filters and Search */}
       <Container maxW="7xl" py={8}>
-        <HStack spacing={4} flexWrap="wrap">
-          <InputGroup maxW="400px">
-            <InputLeftElement pointerEvents="none">
-              <Icon as={FaSearch} color="gray.400" />
-            </InputLeftElement>
-            <Input
-              placeholder="Search by company, symbol, or notes..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+        <VStack spacing={4} align="stretch">
+          <HStack spacing={4} flexWrap="wrap">
+            <InputGroup maxW="400px">
+              <InputLeftElement pointerEvents="none">
+                <Icon as={FaSearch} color="gray.400" />
+              </InputLeftElement>
+              <Input
+                placeholder="Search by company, symbol, or notes..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                bg="#1a1a1a"
+                borderColor="#2a2a2a"
+                color="white"
+                _placeholder={{ color: 'gray.400' }}
+                _hover={{ borderColor: '#1DB954' }}
+                _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
+              />
+            </InputGroup>
+
+            <Select
+              maxW="250px"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
               bg="#1a1a1a"
               borderColor="#2a2a2a"
               color="white"
-              _placeholder={{ color: 'gray.400' }}
+              icon={<FaFilter />}
               _hover={{ borderColor: '#1DB954' }}
               _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
-            />
-          </InputGroup>
+            >
+              <option value="performance-desc">Best Performance</option>
+              <option value="performance-asc">Worst Performance</option>
+              <option value="price-desc">Highest Price</option>
+              <option value="price-asc">Lowest Price</option>
+              <option value="symbol-asc">Symbol (A-Z)</option>
+              <option value="company-asc">Company (A-Z)</option>
+            </Select>
 
-          <Select
-            maxW="250px"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            bg="#1a1a1a"
-            borderColor="#2a2a2a"
-            color="white"
-            icon={<FaFilter />}
-            _hover={{ borderColor: '#1DB954' }}
-            _focus={{ borderColor: '#1DB954', boxShadow: '0 0 0 1px #1DB954' }}
-          >
-            <option value="performance-desc">Best Performance</option>
-            <option value="performance-asc">Worst Performance</option>
-            <option value="price-desc">Highest Price</option>
-            <option value="price-asc">Lowest Price</option>
-            <option value="symbol-asc">Symbol (A-Z)</option>
-            <option value="company-asc">Company (A-Z)</option>
-          </Select>
+            <Button
+              leftIcon={<FaDownload />}
+              onClick={handleDownloadJSON}
+              bg="#1DB954"
+              color="white"
+              size="md"
+              _hover={{ bg: "#1ed760" }}
+              _active={{ bg: "#1aa34a" }}
+              isDisabled={currentAssets.length === 0}
+            >
+              Download Report
+            </Button>
 
-          <Button
-            leftIcon={<FaDownload />}
-            onClick={handleDownloadJSON}
-            bg="#1DB954"
-            color="white"
-            size="md"
-            _hover={{ bg: "#1ed760" }}
-            _active={{ bg: "#1aa34a" }}
-            isDisabled={currentAssets.length === 0}
-          >
-            Download Report
-          </Button>
+            <Text color="gray.400" fontSize="sm" ml="auto">
+              Showing {filteredAssets.length} of {currentAssets.length} holdings
+            </Text>
+          </HStack>
 
-          <Text color="gray.400" fontSize="sm" ml="auto">
-            Showing {filteredAssets.length} of {currentAssets.length} holdings
-          </Text>
-        </HStack>
+          {/* View Mode Toggle */}
+          <HStack spacing={2}>
+            <Text color="gray.400" fontSize="sm">View:</Text>
+            <Button
+              size="sm"
+              bg={viewMode === 'sectors' ? '#1DB954' : '#1a1a1a'}
+              color={viewMode === 'sectors' ? 'white' : 'gray.400'}
+              borderColor="#2a2a2a"
+              border="1px solid"
+              _hover={{ bg: viewMode === 'sectors' ? '#1ed760' : '#2a2a2a' }}
+              onClick={() => setViewMode('sectors')}
+            >
+              By Sector
+            </Button>
+            <Button
+              size="sm"
+              bg={viewMode === 'list' ? '#1DB954' : '#1a1a1a'}
+              color={viewMode === 'list' ? 'white' : 'gray.400'}
+              borderColor="#2a2a2a"
+              border="1px solid"
+              _hover={{ bg: viewMode === 'list' ? '#1ed760' : '#2a2a2a' }}
+              onClick={() => setViewMode('list')}
+            >
+              All Holdings
+            </Button>
+          </HStack>
+        </VStack>
       </Container>
 
       {/* Holdings Grid */}
       <Container maxW="7xl" pb={20}>
-        <Grid
-          templateColumns={{
-            base: "1fr",
-            md: "repeat(2, 1fr)",
-            lg: "repeat(3, 1fr)"
-          }}
-          gap={6}
-        >
-          {filteredAssets.map((asset, index) => (
+        {viewMode === 'sectors' ? (
+          <VStack spacing={12} align="stretch">
+            {groupAssetsBySector(filteredAssets).map(([sectorName, sectorAssets]) => {
+              const sectorPerformance = sectorAssets.reduce((sum, asset) => sum + (asset.totalChangePercent || 0), 0) / sectorAssets.length
+              const SectorIcon = getSectorIcon(sectorName)
+
+              return (
+                <Box key={sectorName}>
+                  {/* Sector Header */}
+                  <Card
+                    bg="linear-gradient(135deg, #1a1a1a 0%, #0d3d2b 100%)"
+                    borderRadius="xl"
+                    border="2px solid"
+                    borderColor="#1DB954"
+                    mb={6}
+                    p={6}
+                  >
+                    <Flex justify="space-between" align="center" flexWrap="wrap" gap={4}>
+                      <HStack spacing={4}>
+                        <Icon as={SectorIcon} color="#1DB954" boxSize={8} />
+                        <VStack align="start" spacing={0}>
+                          <Heading size="lg" color="white">
+                            {sectorName}
+                          </Heading>
+                          <Text color="gray.400" fontSize="sm">
+                            {sectorAssets.length} {sectorAssets.length === 1 ? 'holding' : 'holdings'}
+                          </Text>
+                        </VStack>
+                      </HStack>
+                      <VStack align="end" spacing={0}>
+                        <Text color="gray.400" fontSize="sm">Avg. Performance</Text>
+                        <Text
+                          fontSize="3xl"
+                          fontWeight="bold"
+                          color={sectorPerformance >= 0 ? 'green.400' : 'red.400'}
+                        >
+                          {sectorPerformance >= 0 ? '+' : ''}{sectorPerformance.toFixed(2)}%
+                        </Text>
+                      </VStack>
+                    </Flex>
+                  </Card>
+
+                  {/* Sector Holdings */}
+                  <Grid
+                    templateColumns={{
+                      base: "1fr",
+                      md: "repeat(2, 1fr)",
+                      lg: "repeat(3, 1fr)"
+                    }}
+                    gap={6}
+                  >
+                    {sectorAssets.map((asset, index) => (
+                      <Card
+                        key={index}
+                        bg="#1a1a1a"
+                        borderRadius="xl"
+                        border="1px solid"
+                        borderColor={
+                          asset.totalChangePercent > 0 ? 'green.700' :
+                          asset.totalChangePercent < 0 ? 'red.700' :
+                          '#2a2a2a'
+                        }
+                        _hover={{
+                          transform: 'translateY(-4px)',
+                          boxShadow: '0 8px 24px rgba(29, 185, 84, 0.2)',
+                          borderColor: '#1DB954'
+                        }}
+                        transition="all 0.3s"
+                      >
+                        <CardHeader>
+                          <Flex justify="space-between" align="start">
+                            <VStack align="start" spacing={1} flex="1">
+                              <Tooltip label={asset.company} placement="top">
+                                <Heading size="md" color="white" noOfLines={1}>
+                                  {asset.symbol}
+                                </Heading>
+                              </Tooltip>
+                              <Text fontSize="sm" color="gray.400" noOfLines={1}>
+                                {asset.company}
+                              </Text>
+                            </VStack>
+                            {asset.totalChangePercent !== null && (
+                              <Badge
+                                colorScheme={asset.totalChangePercent >= 0 ? 'green' : 'red'}
+                                variant="solid"
+                                px={3}
+                                py={1}
+                                borderRadius="full"
+                                fontSize="sm"
+                              >
+                                {asset.totalChangePercent >= 0 ? '+' : ''}
+                                {asset.totalChangePercent.toFixed(2)}%
+                              </Badge>
+                            )}
+                          </Flex>
+                        </CardHeader>
+                        <CardBody pt={2}>
+                          <VStack spacing={4} align="stretch">
+                            {/* Performance Since Inception */}
+                            {asset.totalChangePercent !== null && (
+                              <Box
+                                bg={asset.totalChangePercent >= 0 ? 'rgba(72, 187, 120, 0.1)' : 'rgba(245, 101, 101, 0.1)'}
+                                p={3}
+                                borderRadius="md"
+                              >
+                                <Text fontSize="xs" color="gray.400" mb={1}>Performance Since Inception</Text>
+                                <HStack justify="space-between">
+                                  <HStack spacing={1}>
+                                    <Icon
+                                      as={asset.totalChangePercent >= 0 ? FaArrowUp : FaArrowDown}
+                                      color={asset.totalChangePercent >= 0 ? 'green.400' : 'red.400'}
+                                      boxSize={4}
+                                    />
+                                    <Text
+                                      fontSize="xl"
+                                      fontWeight="bold"
+                                      color={asset.totalChangePercent >= 0 ? 'green.400' : 'red.400'}
+                                    >
+                                      {formatCurrency(asset.totalChange)}
+                                    </Text>
+                                  </HStack>
+                                </HStack>
+                              </Box>
+                            )}
+
+                            {/* Current Price */}
+                            {asset.priceDetails && (
+                              <Box>
+                                <Flex justify="space-between" align="center" mb={2}>
+                                  <HStack spacing={2}>
+                                    <Icon as={FaDollarSign} color="#1DB954" boxSize={4} />
+                                    <Text fontSize="sm" color="gray.400">Current Price</Text>
+                                  </HStack>
+                                  <Text fontSize="2xl" fontWeight="bold" color="white">
+                                    {formatCurrency(asset.priceDetails.currentPrice)}
+                                  </Text>
+                                </Flex>
+                                {asset.inceptionPrice && (
+                                  <Flex justify="space-between" fontSize="sm" color="gray.500">
+                                    <Text>Inception Price:</Text>
+                                    <Text>{formatCurrency(asset.inceptionPrice)}</Text>
+                                  </Flex>
+                                )}
+                              </Box>
+                            )}
+
+                            <Divider borderColor="#2a2a2a" />
+
+                            {/* Price Range */}
+                            {asset.priceDetails && (
+                              <SimpleGrid columns={2} spacing={3}>
+                                <Box>
+                                  <Text fontSize="xs" color="gray.500" mb={1}>High</Text>
+                                  <Text fontSize="sm" fontWeight="medium" color="green.400">
+                                    {formatCurrency(asset.priceDetails.highPrice)}
+                                  </Text>
+                                </Box>
+                                <Box>
+                                  <Text fontSize="xs" color="gray.500" mb={1}>Low</Text>
+                                  <Text fontSize="sm" fontWeight="medium" color="red.400">
+                                    {formatCurrency(asset.priceDetails.lowPrice)}
+                                  </Text>
+                                </Box>
+                                <Box>
+                                  <Text fontSize="xs" color="gray.500" mb={1}>Open</Text>
+                                  <Text fontSize="sm" color="gray.300">
+                                    {formatCurrency(asset.priceDetails.openPrice)}
+                                  </Text>
+                                </Box>
+                                <Box>
+                                  <Text fontSize="xs" color="gray.500" mb={1}>Prev Close</Text>
+                                  <Text fontSize="sm" color="gray.300">
+                                    {formatCurrency(asset.priceDetails.previousClose)}
+                                  </Text>
+                                </Box>
+                              </SimpleGrid>
+                            )}
+
+                            <Divider borderColor="#2a2a2a" />
+
+                            {/* Investment Notes */}
+                            <Box>
+                              <HStack spacing={2} mb={2}>
+                                <Icon as={FaChartLine} color="#1DB954" boxSize={3} />
+                                <Text fontSize="xs" color="gray.500" fontWeight="medium">Investment Thesis</Text>
+                              </HStack>
+                              <Text fontSize="xs" color="gray.400" noOfLines={2}>
+                                {asset.notes}
+                              </Text>
+                            </Box>
+
+                            {/* Last Updated */}
+                            {asset.priceDetails && (
+                              <HStack spacing={2} pt={2}>
+                                <Icon as={FaClock} color="gray.500" boxSize={3} />
+                                <Text fontSize="xs" color="gray.500">
+                                  Updated: {formatDate(asset.priceDetails.lastUpdated)}
+                                </Text>
+                              </HStack>
+                            )}
+                          </VStack>
+                        </CardBody>
+                      </Card>
+                    ))}
+                  </Grid>
+                </Box>
+              )
+            })}
+          </VStack>
+        ) : (
+          <Grid
+            templateColumns={{
+              base: "1fr",
+              md: "repeat(2, 1fr)",
+              lg: "repeat(3, 1fr)"
+            }}
+            gap={6}
+          >
+            {filteredAssets.map((asset, index) => (
             <Card
               key={index}
               bg="#1a1a1a"
@@ -714,7 +1042,8 @@ function PortfolioPerformance() {
               </CardBody>
             </Card>
           ))}
-        </Grid>
+          </Grid>
+        )}
       </Container>
 
       {/* Footer */}
