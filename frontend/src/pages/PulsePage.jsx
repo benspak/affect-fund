@@ -564,6 +564,27 @@ function PulsePage() {
         </Container>
       </Box>
 
+      {/* Breaking News Banner */}
+      <Box bg="linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)" borderBottom="2px solid" borderColor="red.700">
+        <Container maxW="7xl" py={3}>
+          <HStack spacing={3} justify="center" flexWrap="wrap">
+            <Badge bg="white" color="red.600" px={3} py={1} borderRadius="full" fontWeight="bold" fontSize="xs">
+              BREAKING NEWS
+            </Badge>
+            <Text color="white" fontSize={{ base: 'sm', md: 'md' }} fontWeight="medium" textAlign="center">
+              <a
+                href="https://finance.yahoo.com/news/live/stock-market-today-dow-sinks-500-points-sp-500-nasdaq-plummet-as-trump-threatens-massive-increase-on-china-tariffs-164432249.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'white', textDecoration: 'underline' }}
+              >
+                Dow sinks 500 points, S&P 500, Nasdaq plummet as Trump threatens 'massive increase' on China tariffs
+              </a>
+            </Text>
+          </HStack>
+        </Container>
+      </Box>
+
       {/* Hero Section */}
       <Container maxW="7xl" py={12}>
         <VStack spacing={6} textAlign="center">

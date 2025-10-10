@@ -151,6 +151,51 @@ const NewsHub = () => {
         </div>
       </header>
 
+      {/* Breaking News Banner */}
+      <div style={{
+        background: 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)',
+        borderBottom: '2px solid #991b1b',
+        padding: '0.75rem 0'
+      }}>
+        <div style={{
+          maxWidth: '1280px',
+          margin: '0 auto',
+          padding: '0 1rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '0.75rem',
+          flexWrap: 'wrap'
+        }}>
+          <span style={{
+            backgroundColor: 'white',
+            color: '#dc2626',
+            padding: '0.25rem 0.75rem',
+            borderRadius: '9999px',
+            fontWeight: 'bold',
+            fontSize: '0.75rem'
+          }}>
+            BREAKING NEWS
+          </span>
+          <p style={{
+            color: 'white',
+            fontSize: '0.875rem',
+            fontWeight: '500',
+            textAlign: 'center',
+            margin: 0
+          }}>
+            <a
+              href="https://finance.yahoo.com/news/live/stock-market-today-dow-sinks-500-points-sp-500-nasdaq-plummet-as-trump-threatens-massive-increase-on-china-tariffs-164432249.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'white', textDecoration: 'underline' }}
+            >
+              Dow sinks 500 points, S&P 500, Nasdaq plummet as Trump threatens 'massive increase' on China tariffs
+            </a>
+          </p>
+        </div>
+      </div>
+
       {/* Main Content */}
       <main>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '2rem 1rem' }}>
