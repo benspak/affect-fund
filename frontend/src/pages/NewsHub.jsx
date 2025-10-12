@@ -93,6 +93,15 @@ const NewsHub = () => {
       articleCount: 234
     },
     {
+      title: 'Yahoo Finance Top Gainers',
+      description: 'Real-time tracking of the biggest stock market winners and momentum plays.',
+      href: '/news/yahoo-gainers',
+      icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+      color: 'from-green-500 to-green-600',
+      available: true,
+      articleCount: 19
+    },
+    {
       title: 'Startup News',
       description: 'Entrepreneurship, funding rounds, startup launches, and founder success stories.',
       href: '/news/startups',

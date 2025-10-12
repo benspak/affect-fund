@@ -86,6 +86,7 @@ import EntrepreneurNews from './pages/EntrepreneurNews'
 import CoinTelegraphNews from './pages/CoinTelegraphNews'
 import HackerNoonFinance from './pages/HackerNoonFinance'
 import LinkedInNews from './pages/LinkedInNews'
+import YahooGainers from './pages/YahooGainers'
 import DownloadReport from './pages/DownloadReport'
 import PortfolioPerformance from './pages/PortfolioPerformance'
 
@@ -995,6 +996,7 @@ function App() {
         <Route path="/news/cointelegraph" element={<CoinTelegraphNews />} />
         <Route path="/news/hackernoon-finance" element={<HackerNoonFinance />} />
         <Route path="/news/linkedin" element={<LinkedInNews />} />
+        <Route path="/news/yahoo-gainers" element={<YahooGainers />} />
         <Route path="/download-report" element={<DownloadReport />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
