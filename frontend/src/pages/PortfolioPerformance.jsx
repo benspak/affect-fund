@@ -396,12 +396,12 @@ function PortfolioPerformance() {
             </Badge>
             <Text color="white" fontSize={{ base: 'sm', md: 'md' }} fontWeight="medium" textAlign="center">
               <a
-                href="https://finance.yahoo.com/news/live/stock-market-today-dow-sinks-500-points-sp-500-nasdaq-plummet-as-trump-threatens-massive-increase-on-china-tariffs-164432249.html"
+                href="https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-set-to-rally-as-trade-fears-ease-gold-silver-at-records"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: 'white', textDecoration: 'underline' }}
               >
-                Dow sinks 500 points, S&P 500, Nasdaq plummet as Trump threatens 'massive increase' on China tariffs
+                Stock Market Today: Dow rises over 500 points, S&P 500 and Nasdaq rebound from Friday selloff as Trump softens rhetoric around China; gold and silver head for new highs
               </a>
             </Text>
           </HStack>

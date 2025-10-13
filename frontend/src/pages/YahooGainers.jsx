@@ -26,24 +26,59 @@ import {
   StatHelpText,
   StatArrow,
   SimpleGrid,
-  Icon
+  Icon,
+  Tabs,
+  TabList,
+  TabPanels,
+  Tab,
+  TabPanel,
+  Divider
 } from '@chakra-ui/react';
 import { FaArrowLeft, FaDownload, FaCopy, FaExternalLinkAlt, FaCalendar, FaChartLine, FaTrophy, FaFire } from 'react-icons/fa';
 
 const YahooGainers = () => {
-  const [gainersData, setGainersData] = useState(null);
+  const [allGainersData, setAllGainersData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchGainersData = async () => {
+    const fetchAllGainersData = async () => {
       try {
-        const response = await fetch('/gainers/yahoo-gainers-2025-10-12.json');
-        if (!response.ok) {
-          throw new Error('Failed to fetch Yahoo Gainers data');
+        // List of known gainer files - in production, you might fetch this list dynamically
+        const knownFiles = [
+          'yahoo-gainers-2025-10-13.json',
+          'yahoo-gainers-2025-10-12.json'
+        ];
+
+        const fetchPromises = knownFiles.map(async (filename) => {
+          try {
+            const response = await fetch(`/gainers/${filename}`);
+            if (!response.ok) {
+              console.warn(`Failed to fetch ${filename}`);
+              return null;
+            }
+            const data = await response.json();
+            // Extract date from filename
+            const dateMatch = filename.match(/yahoo-gainers-(\d{4}-\d{2}-\d{2})/);
+            const date = dateMatch ? dateMatch[1] : null;
+            return { ...data, date, filename };
+          } catch (err) {
+            console.warn(`Error fetching ${filename}:`, err);
+            return null;
+          }
+        });
+
+        const results = await Promise.all(fetchPromises);
+        const validData = results.filter(data => data !== null);
+
+        // Sort by date (newest first)
+        validData.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        if (validData.length === 0) {
+          throw new Error('No gainers data available');
         }
-        const data = await response.json();
-        setGainersData(data);
+
+        setAllGainersData(validData);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -51,7 +86,7 @@ const YahooGainers = () => {
       }
     };
 
-    fetchGainersData();
+    fetchAllGainersData();
   }, []);
 
   const formatDate = (dateString) => {
@@ -65,14 +100,14 @@ const YahooGainers = () => {
     });
   };
 
-  const downloadJSON = () => {
+  const downloadJSON = (gainersData) => {
     if (!gainersData) return;
     const dataStr = JSON.stringify(gainersData, null, 2);
     const dataBlob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(dataBlob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `yahoo-gainers-${new Date().toISOString().split('T')[0]}.json`;
+    link.download = gainersData.filename || `yahoo-gainers-${gainersData.date}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -82,6 +117,15 @@ const YahooGainers = () => {
   const copyPrompt = () => {
     const prompt = `Analyze the Yahoo Finance top gainers data. Identify which stocks show strong momentum and potential for continued growth. Look for patterns in sectors, market caps, and performance metrics. Provide investment insights and recommendations based on the data.`;
     navigator.clipboard.writeText(prompt);
+  };
+
+  const formatTabDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric'
+    });
   };
 
   if (loading) {
@@ -114,15 +158,187 @@ const YahooGainers = () => {
     );
   }
 
-  if (!gainersData) return null;
+  if (!allGainersData || allGainersData.length === 0) return null;
 
-  // Calculate some statistics
-  const avgChangePercent = gainersData.stocks.reduce((sum, stock) => sum + stock.changePercent.raw, 0) / gainersData.stocks.length;
-  const topGainer = gainersData.stocks[0];
-  const avgMarketCap = gainersData.stocks.reduce((sum, stock) => {
-    const cap = parseFloat(stock.marketCap.display.replace(/[^0-9.]/g, ''));
-    return sum + cap;
-  }, 0) / gainersData.stocks.length;
+  // Component to render a single day's data
+  const DayDataPanel = ({ gainersData }) => {
+    // Calculate some statistics
+    const avgChangePercent = gainersData.stocks.reduce((sum, stock) => sum + stock.changePercent.raw, 0) / gainersData.stocks.length;
+    const topGainer = gainersData.stocks[0];
+
+    return (
+      <VStack spacing={6} align="stretch">
+        {/* Statistics Cards */}
+        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6}>
+          <Card bg="#1a1a1a" borderColor="#2a2a2a">
+            <CardBody>
+              <Stat>
+                <StatLabel color="gray.400">Top Performer</StatLabel>
+                <StatNumber color="#10b981" fontSize="xl">
+                  {topGainer.symbol}
+                </StatNumber>
+                <StatHelpText color="gray.400">
+                  <StatArrow type="increase" />
+                  {topGainer.changePercent.display} gain
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+
+          <Card bg="#1a1a1a" borderColor="#2a2a2a">
+            <CardBody>
+              <Stat>
+                <StatLabel color="gray.400">Average Gain</StatLabel>
+                <StatNumber color="#10b981" fontSize="xl">
+                  +{avgChangePercent.toFixed(2)}%
+                </StatNumber>
+                <StatHelpText color="gray.400">
+                  Across all gainers
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+
+          <Card bg="#1a1a1a" borderColor="#2a2a2a">
+            <CardBody>
+              <Stat>
+                <StatLabel color="gray.400">Total Gainers</StatLabel>
+                <StatNumber color="#1DB954" fontSize="xl">
+                  {gainersData.totalStocks}
+                </StatNumber>
+                <StatHelpText color="gray.400">
+                  <HStack spacing={2}>
+                    <Icon as={FaCalendar} />
+                    <Text>{formatDate(gainersData.timestamp)}</Text>
+                  </HStack>
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+        </SimpleGrid>
+
+        {/* Gainers Table */}
+        <Card bg="#1a1a1a" borderColor="#2a2a2a">
+          <CardBody>
+            <VStack spacing={4} align="stretch">
+              <HStack justify="space-between" align="center">
+                <Heading size="md" color="white">
+                  <HStack>
+                    <Icon as={FaTrophy} color="#10b981" />
+                    <Text>Top Gainers Breakdown</Text>
+                  </HStack>
+                </Heading>
+                <Button
+                  leftIcon={<FaDownload />}
+                  onClick={() => downloadJSON(gainersData)}
+                  bg="#1DB954"
+                  color="white"
+                  size="sm"
+                  _hover={{ bg: '#1ed760' }}
+                >
+                  Download JSON
+                </Button>
+              </HStack>
+
+              <Box overflowX="auto">
+                <Table variant="simple" size="sm">
+                  <Thead>
+                    <Tr>
+                      <Th color="gray.400" borderColor="#2a2a2a">Rank</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a">Symbol</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a">Company</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a" isNumeric>Price</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a" isNumeric>Change</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a" isNumeric>% Change</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a">Market Cap</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a">52W Change</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a" isNumeric>P/E Ratio</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a">Volume</Th>
+                      <Th color="gray.400" borderColor="#2a2a2a">Link</Th>
+                    </Tr>
+                  </Thead>
+                  <Tbody>
+                    {gainersData.stocks.map((stock, index) => (
+                      <Tr
+                        key={stock.symbol}
+                        _hover={{ bg: '#121212' }}
+                        transition="all 0.2s"
+                      >
+                        <Td borderColor="#2a2a2a">
+                          <Badge colorScheme={index === 0 ? 'yellow' : index === 1 ? 'gray' : 'orange'}>
+                            #{index + 1}
+                          </Badge>
+                        </Td>
+                        <Td borderColor="#2a2a2a">
+                          <Text fontWeight="bold" color="#1DB954" fontSize="md">
+                            {stock.symbol}
+                          </Text>
+                        </Td>
+                        <Td borderColor="#2a2a2a">
+                          <Text color="gray.300" fontSize="sm" maxW="200px" isTruncated>
+                            {stock.name}
+                          </Text>
+                        </Td>
+                        <Td borderColor="#2a2a2a" isNumeric>
+                          <Text color="white" fontWeight="medium">
+                            ${stock.price.display}
+                          </Text>
+                        </Td>
+                        <Td borderColor="#2a2a2a" isNumeric>
+                          <Text color="#10b981">
+                            {stock.change.display}
+                          </Text>
+                        </Td>
+                        <Td borderColor="#2a2a2a" isNumeric>
+                          <Badge colorScheme="green" fontSize="sm">
+                            {stock.changePercent.display}
+                          </Badge>
+                        </Td>
+                        <Td borderColor="#2a2a2a">
+                          <Text color="gray.300" fontSize="sm">
+                            {stock.marketCap.display}
+                          </Text>
+                        </Td>
+                        <Td borderColor="#2a2a2a">
+                          <Badge
+                            colorScheme={stock.fiftyTwoWeekChange.display.includes('-') ? 'red' : 'green'}
+                            fontSize="xs"
+                          >
+                            {stock.fiftyTwoWeekChange.display}
+                          </Badge>
+                        </Td>
+                        <Td borderColor="#2a2a2a" isNumeric>
+                          <Text color="gray.400" fontSize="sm">
+                            {stock.peRatio}
+                          </Text>
+                        </Td>
+                        <Td borderColor="#2a2a2a">
+                          <Text color="gray.400" fontSize="sm">
+                            {stock.volume.display}
+                          </Text>
+                        </Td>
+                        <Td borderColor="#2a2a2a">
+                          <Link
+                            href={`https://finance.yahoo.com/quote/${stock.symbol}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            color="#1DB954"
+                            _hover={{ color: '#1ed760' }}
+                          >
+                            <Icon as={FaExternalLinkAlt} />
+                          </Link>
+                        </Td>
+                      </Tr>
+                    ))}
+                  </Tbody>
+                </Table>
+              </Box>
+            </VStack>
+          </CardBody>
+        </Card>
+      </VStack>
+    );
+  };
 
   return (
     <Box minH="100vh" bg="#191414">
@@ -170,73 +386,17 @@ const YahooGainers = () => {
               <Badge colorScheme="green" fontSize="sm" px={3} py={1}>
                 <HStack spacing={2}>
                   <Icon as={FaFire} />
-                  <Text>{gainersData.totalStocks} top gainers</Text>
+                  <Text>{allGainersData.length} trading days tracked</Text>
                 </HStack>
               </Badge>
               <Badge colorScheme="gray" fontSize="sm" px={3} py={1}>
                 <HStack spacing={2}>
                   <Icon as={FaCalendar} />
-                  <Text>Updated: {formatDate(gainersData.timestamp)}</Text>
+                  <Text>Latest: {formatTabDate(allGainersData[0].date)}</Text>
                 </HStack>
               </Badge>
-              <Button
-                leftIcon={<FaDownload />}
-                onClick={downloadJSON}
-                bg="#1DB954"
-                color="white"
-                size="sm"
-                _hover={{ bg: '#1ed760' }}
-              >
-                Download JSON
-              </Button>
             </HStack>
           </VStack>
-
-          {/* Statistics Cards */}
-          <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6}>
-            <Card bg="#1a1a1a" borderColor="#2a2a2a">
-              <CardBody>
-                <Stat>
-                  <StatLabel color="gray.400">Top Performer</StatLabel>
-                  <StatNumber color="#10b981" fontSize="xl">
-                    {topGainer.symbol}
-                  </StatNumber>
-                  <StatHelpText color="gray.400">
-                    <StatArrow type="increase" />
-                    {topGainer.changePercent.display} gain
-                  </StatHelpText>
-                </Stat>
-              </CardBody>
-            </Card>
-
-            <Card bg="#1a1a1a" borderColor="#2a2a2a">
-              <CardBody>
-                <Stat>
-                  <StatLabel color="gray.400">Average Gain</StatLabel>
-                  <StatNumber color="#10b981" fontSize="xl">
-                    +{avgChangePercent.toFixed(2)}%
-                  </StatNumber>
-                  <StatHelpText color="gray.400">
-                    Across all gainers
-                  </StatHelpText>
-                </Stat>
-              </CardBody>
-            </Card>
-
-            <Card bg="#1a1a1a" borderColor="#2a2a2a">
-              <CardBody>
-                <Stat>
-                  <StatLabel color="gray.400">Data Source</StatLabel>
-                  <StatNumber color="#1DB954" fontSize="lg">
-                    Yahoo Finance
-                  </StatNumber>
-                  <StatHelpText color="gray.400">
-                    Real-time market data
-                  </StatHelpText>
-                </Stat>
-              </CardBody>
-            </Card>
-          </SimpleGrid>
 
           {/* AI Prompt Section */}
           <Card bg="rgba(16, 185, 129, 0.05)" borderColor="rgba(16, 185, 129, 0.3)">
@@ -288,119 +448,52 @@ const YahooGainers = () => {
             </CardBody>
           </Card>
 
-          {/* Gainers Table */}
-          <Card bg="#1a1a1a" borderColor="#2a2a2a">
-            <CardBody>
-              <VStack spacing={4} align="stretch">
-                <Heading size="md" color="white">
-                  <HStack>
-                    <Icon as={FaTrophy} color="#10b981" />
-                    <Text>Top Gainers Breakdown</Text>
-                  </HStack>
-                </Heading>
+          {/* Tabs for different days */}
+          <Tabs variant="soft-rounded" colorScheme="green">
+            <TabList flexWrap="wrap" gap={2} mb={6} justifyContent="center">
+              {allGainersData.map((data, index) => (
+                <Tab
+                  key={data.date}
+                  color="gray.400"
+                  _selected={{
+                    color: 'white',
+                    bg: '#1DB954',
+                    fontWeight: 'bold'
+                  }}
+                  _hover={{
+                    bg: index === 0 ? '#1DB954' : 'rgba(29, 185, 84, 0.2)',
+                    color: 'white'
+                  }}
+                  px={6}
+                  py={3}
+                  fontSize="sm"
+                >
+                  <VStack spacing={0}>
+                    <Text>{formatTabDate(data.date)}</Text>
+                    {index === 0 && (
+                      <Badge colorScheme="yellow" fontSize="xs" mt={1}>
+                        Latest
+                      </Badge>
+                    )}
+                  </VStack>
+                </Tab>
+              ))}
+            </TabList>
 
-                <Box overflowX="auto">
-                  <Table variant="simple" size="sm">
-                    <Thead>
-                      <Tr>
-                        <Th color="gray.400" borderColor="#2a2a2a">Rank</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a">Symbol</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a">Company</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a" isNumeric>Price</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a" isNumeric>Change</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a" isNumeric>% Change</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a">Market Cap</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a">52W Change</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a" isNumeric>P/E Ratio</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a">Volume</Th>
-                        <Th color="gray.400" borderColor="#2a2a2a">Link</Th>
-                      </Tr>
-                    </Thead>
-                    <Tbody>
-                      {gainersData.stocks.map((stock, index) => (
-                        <Tr
-                          key={stock.symbol}
-                          _hover={{ bg: '#121212' }}
-                          transition="all 0.2s"
-                        >
-                          <Td borderColor="#2a2a2a">
-                            <Badge colorScheme={index === 0 ? 'yellow' : index === 1 ? 'gray' : 'orange'}>
-                              #{index + 1}
-                            </Badge>
-                          </Td>
-                          <Td borderColor="#2a2a2a">
-                            <Text fontWeight="bold" color="#1DB954" fontSize="md">
-                              {stock.symbol}
-                            </Text>
-                          </Td>
-                          <Td borderColor="#2a2a2a">
-                            <Text color="gray.300" fontSize="sm" maxW="200px" isTruncated>
-                              {stock.name}
-                            </Text>
-                          </Td>
-                          <Td borderColor="#2a2a2a" isNumeric>
-                            <Text color="white" fontWeight="medium">
-                              ${stock.price.display}
-                            </Text>
-                          </Td>
-                          <Td borderColor="#2a2a2a" isNumeric>
-                            <Text color="#10b981">
-                              {stock.change.display}
-                            </Text>
-                          </Td>
-                          <Td borderColor="#2a2a2a" isNumeric>
-                            <Badge colorScheme="green" fontSize="sm">
-                              {stock.changePercent.display}
-                            </Badge>
-                          </Td>
-                          <Td borderColor="#2a2a2a">
-                            <Text color="gray.300" fontSize="sm">
-                              {stock.marketCap.display}
-                            </Text>
-                          </Td>
-                          <Td borderColor="#2a2a2a">
-                            <Badge
-                              colorScheme={stock.fiftyTwoWeekChange.display.includes('-') ? 'red' : 'green'}
-                              fontSize="xs"
-                            >
-                              {stock.fiftyTwoWeekChange.display}
-                            </Badge>
-                          </Td>
-                          <Td borderColor="#2a2a2a" isNumeric>
-                            <Text color="gray.400" fontSize="sm">
-                              {stock.peRatio}
-                            </Text>
-                          </Td>
-                          <Td borderColor="#2a2a2a">
-                            <Text color="gray.400" fontSize="sm">
-                              {stock.volume.display}
-                            </Text>
-                          </Td>
-                          <Td borderColor="#2a2a2a">
-                            <Link
-                              href={`https://finance.yahoo.com/quote/${stock.symbol}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              color="#1DB954"
-                              _hover={{ color: '#1ed760' }}
-                            >
-                              <Icon as={FaExternalLinkAlt} />
-                            </Link>
-                          </Td>
-                        </Tr>
-                      ))}
-                    </Tbody>
-                  </Table>
-                </Box>
-              </VStack>
-            </CardBody>
-          </Card>
+            <TabPanels>
+              {allGainersData.map((data) => (
+                <TabPanel key={data.date} px={0}>
+                  <DayDataPanel gainersData={data} />
+                </TabPanel>
+              ))}
+            </TabPanels>
+          </Tabs>
 
           {/* Footer */}
           <Box textAlign="center" pt={8} borderTop="1px solid" borderColor="#2a2a2a">
             <Text fontSize="sm" color="gray.500" mb={2}>
               Data sourced from Yahoo Finance • <Link
-                href={gainersData.url}
+                href={allGainersData[0].url}
                 target="_blank"
                 rel="noopener noreferrer"
                 color="#1DB954"
