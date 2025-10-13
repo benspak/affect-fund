@@ -212,16 +212,18 @@ function PortfolioPerformance() {
     }
 
     // Energy & Resources
-    if (['CCJ', 'URG', 'BHP', 'RIO', 'LIT', 'HTHIY', 'NEE', 'URA', 'XOM'].includes(symbol) ||
+    if (['CCJ', 'URG', 'BHP', 'RIO', 'LIT', 'HTHIY', 'NEE', 'URA', 'XOM', 'OKLO', 'MP', 'USAR', 'PPTA'].includes(symbol) ||
         notes.includes('uranium') || notes.includes('mining') || notes.includes('energy') ||
-        notes.includes('battery') || notes.includes('lithium')) {
+        notes.includes('battery') || notes.includes('lithium') || notes.includes('nuclear') ||
+        notes.includes('rare earth') || notes.includes('antimony')) {
       return 'Energy & Resources'
     }
 
     // Healthcare & Biotech
-    if (['LLY', 'NVO', 'VRTX', 'CRSP', 'UNH', 'PFE'].includes(symbol) ||
+    if (['LLY', 'NVO', 'VRTX', 'CRSP', 'UNH', 'PFE', 'PTGX', 'ABVX', 'NAMS', 'MLYS'].includes(symbol) ||
         notes.includes('therapeutics') || notes.includes('pharma') || notes.includes('healthcare') ||
-        notes.includes('biotech') || notes.includes('gene')) {
+        notes.includes('biotech') || notes.includes('gene') || notes.includes('clinical') ||
+        notes.includes('cardiovascular') || notes.includes('hypertension') || notes.includes('cholesterol')) {
       return 'Healthcare & Biotech'
     }
 
@@ -233,9 +235,10 @@ function PortfolioPerformance() {
     }
 
     // Tech & Cloud
-    if (['MSFT', 'META', 'AMZN', 'MDB', 'TEAM', 'DOCU', 'EPAM', 'BABA', 'PLTR'].includes(symbol) ||
+    if (['MSFT', 'META', 'AMZN', 'MDB', 'TEAM', 'DOCU', 'EPAM', 'BABA', 'PLTR', 'APLD', 'ESTC'].includes(symbol) ||
         notes.includes('cloud') || notes.includes('software') || notes.includes('ai research') ||
-        notes.includes('database') || notes.includes('collaboration') || notes.includes('e-commerce')) {
+        notes.includes('database') || notes.includes('collaboration') || notes.includes('e-commerce') ||
+        notes.includes('data center') || notes.includes('elasticsearch') || notes.includes('ai/ml')) {
       return 'Technology & Cloud'
     }
 

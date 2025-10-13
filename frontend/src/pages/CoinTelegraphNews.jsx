@@ -23,6 +23,8 @@ const CoinTelegraphNews = () => {
   const [newsData, setNewsData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const articlesPerPage = 25; // Show 25 articles per page
 
   useEffect(() => {
     const fetchNewsData = async () => {
@@ -103,6 +105,17 @@ const CoinTelegraphNews = () => {
 
   if (!newsData) return null;
 
+  // Calculate pagination
+  const totalPages = Math.ceil(newsData.articles.length / articlesPerPage);
+  const startIndex = (currentPage - 1) * articlesPerPage;
+  const endIndex = startIndex + articlesPerPage;
+  const currentArticles = newsData.articles.slice(startIndex, endIndex);
+
+  const handlePageChange = (newPage) => {
+    setCurrentPage(newPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <Box minH="100vh" bg="#191414">
       <Container maxW="7xl" py={8}>
@@ -147,7 +160,10 @@ const CoinTelegraphNews = () => {
 
             <HStack spacing={4} flexWrap="wrap" justify="center">
               <Badge colorScheme="orange" fontSize="sm" px={3} py={1}>
-                {newsData.metadata.totalArticles} articles loaded
+                {newsData.metadata.totalArticles} total articles
+              </Badge>
+              <Badge colorScheme="green" fontSize="sm" px={3} py={1}>
+                Page {currentPage} of {totalPages}
               </Badge>
               <Badge colorScheme="gray" fontSize="sm" px={3} py={1}>
                 Last updated: {formatDate(newsData.metadata.exportedAt)}
@@ -215,9 +231,9 @@ const CoinTelegraphNews = () => {
             </CardBody>
           </Card>
 
-          {/* News Articles */}
+          {/* News Articles - Paginated */}
           <VStack spacing={4} align="stretch">
-            {newsData.articles.map((article, index) => (
+            {currentArticles.map((article, index) => (
               <Card
                 key={article.id}
                 bg="#1a1a1a"
@@ -313,6 +329,90 @@ const CoinTelegraphNews = () => {
               </Card>
             ))}
           </VStack>
+
+          {/* Pagination Controls */}
+          <Card bg="#1a1a1a" borderColor="#2a2a2a">
+            <CardBody>
+              <HStack justify="space-between" align="center" flexWrap="wrap" gap={4}>
+                <Text color="gray.400" fontSize="sm">
+                  Showing {startIndex + 1}-{Math.min(endIndex, newsData.articles.length)} of {newsData.articles.length} articles
+                </Text>
+                <HStack spacing={2}>
+                  <Button
+                    size="sm"
+                    onClick={() => handlePageChange(1)}
+                    isDisabled={currentPage === 1}
+                    bg="#1a1a1a"
+                    borderColor="#2a2a2a"
+                    color="gray.300"
+                    _hover={{ bg: '#2a2a2a' }}
+                  >
+                    First
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    isDisabled={currentPage === 1}
+                    bg="#1a1a1a"
+                    borderColor="#2a2a2a"
+                    color="gray.300"
+                    _hover={{ bg: '#2a2a2a' }}
+                  >
+                    Previous
+                  </Button>
+                  <HStack spacing={1}>
+                    {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                      let pageNum;
+                      if (totalPages <= 5) {
+                        pageNum = i + 1;
+                      } else if (currentPage <= 3) {
+                        pageNum = i + 1;
+                      } else if (currentPage >= totalPages - 2) {
+                        pageNum = totalPages - 4 + i;
+                      } else {
+                        pageNum = currentPage - 2 + i;
+                      }
+                      return (
+                        <Button
+                          key={pageNum}
+                          size="sm"
+                          onClick={() => handlePageChange(pageNum)}
+                          bg={currentPage === pageNum ? '#1DB954' : '#1a1a1a'}
+                          color={currentPage === pageNum ? 'white' : 'gray.300'}
+                          borderColor={currentPage === pageNum ? '#1DB954' : '#2a2a2a'}
+                          _hover={{ bg: currentPage === pageNum ? '#1ed760' : '#2a2a2a' }}
+                        >
+                          {pageNum}
+                        </Button>
+                      );
+                    })}
+                  </HStack>
+                  <Button
+                    size="sm"
+                    onClick={() => handlePageChange(currentPage + 1)}
+                    isDisabled={currentPage === totalPages}
+                    bg="#1a1a1a"
+                    borderColor="#2a2a2a"
+                    color="gray.300"
+                    _hover={{ bg: '#2a2a2a' }}
+                  >
+                    Next
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={() => handlePageChange(totalPages)}
+                    isDisabled={currentPage === totalPages}
+                    bg="#1a1a1a"
+                    borderColor="#2a2a2a"
+                    color="gray.300"
+                    _hover={{ bg: '#2a2a2a' }}
+                  >
+                    Last
+                  </Button>
+                </HStack>
+              </HStack>
+            </CardBody>
+          </Card>
 
           {/* Footer */}
           <Box textAlign="center" pt={8} borderTop="1px solid" borderColor="#2a2a2a">

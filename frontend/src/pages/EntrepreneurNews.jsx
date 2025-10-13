@@ -26,6 +26,8 @@ const EntrepreneurNews = () => {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const articlesPerPage = 24; // Show 24 articles per page (3 columns x 8 rows)
 
   useEffect(() => {
     fetch('/entrepreneur-articles.json')
@@ -51,6 +53,22 @@ const EntrepreneurNews = () => {
                          article.author.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+
+  // Calculate pagination
+  const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
+  const startIndex = (currentPage - 1) * articlesPerPage;
+  const endIndex = startIndex + articlesPerPage;
+  const currentArticles = filteredArticles.slice(startIndex, endIndex);
+
+  const handlePageChange = (newPage) => {
+    setCurrentPage(newPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Reset to page 1 when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedCategory]);
 
   const downloadJSON = () => {
     const dataStr = JSON.stringify(articles, null, 2);
@@ -117,7 +135,10 @@ const EntrepreneurNews = () => {
 
             <HStack spacing={4}>
               <Badge colorScheme="red" fontSize="sm" px={3} py={1}>
-                {articles.length} articles loaded
+                {articles.length} total articles
+              </Badge>
+              <Badge colorScheme="green" fontSize="sm" px={3} py={1}>
+                Page {currentPage} of {totalPages}
               </Badge>
               <Button
                 leftIcon={<FaDownload />}
@@ -219,13 +240,13 @@ const EntrepreneurNews = () => {
             </CardBody>
           </Card>
 
-          {/* Articles Grid */}
-          {filteredArticles.length > 0 ? (
+          {/* Articles Grid - Paginated */}
+          {currentArticles.length > 0 ? (
             <Grid
               templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }}
               gap={6}
             >
-              {filteredArticles.map((article) => (
+              {currentArticles.map((article) => (
                 <Card
                   key={article.id}
                   as="a"
@@ -289,6 +310,92 @@ const EntrepreneurNews = () => {
                 <Text color="gray.400">Try adjusting your search or filter criteria</Text>
               </VStack>
             </Center>
+          )}
+
+          {/* Pagination Controls */}
+          {filteredArticles.length > 0 && (
+            <Card bg="#1a1a1a" borderColor="#2a2a2a">
+              <CardBody>
+                <HStack justify="space-between" align="center" flexWrap="wrap" gap={4}>
+                  <Text color="gray.400" fontSize="sm">
+                    Showing {startIndex + 1}-{Math.min(endIndex, filteredArticles.length)} of {filteredArticles.length} articles
+                  </Text>
+                  <HStack spacing={2}>
+                    <Button
+                      size="sm"
+                      onClick={() => handlePageChange(1)}
+                      isDisabled={currentPage === 1}
+                      bg="#1a1a1a"
+                      borderColor="#2a2a2a"
+                      color="gray.300"
+                      _hover={{ bg: '#2a2a2a' }}
+                    >
+                      First
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={() => handlePageChange(currentPage - 1)}
+                      isDisabled={currentPage === 1}
+                      bg="#1a1a1a"
+                      borderColor="#2a2a2a"
+                      color="gray.300"
+                      _hover={{ bg: '#2a2a2a' }}
+                    >
+                      Previous
+                    </Button>
+                    <HStack spacing={1}>
+                      {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                        let pageNum;
+                        if (totalPages <= 5) {
+                          pageNum = i + 1;
+                        } else if (currentPage <= 3) {
+                          pageNum = i + 1;
+                        } else if (currentPage >= totalPages - 2) {
+                          pageNum = totalPages - 4 + i;
+                        } else {
+                          pageNum = currentPage - 2 + i;
+                        }
+                        return (
+                          <Button
+                            key={pageNum}
+                            size="sm"
+                            onClick={() => handlePageChange(pageNum)}
+                            bg={currentPage === pageNum ? '#1DB954' : '#1a1a1a'}
+                            color={currentPage === pageNum ? 'white' : 'gray.300'}
+                            borderColor={currentPage === pageNum ? '#1DB954' : '#2a2a2a'}
+                            _hover={{ bg: currentPage === pageNum ? '#1ed760' : '#2a2a2a' }}
+                          >
+                            {pageNum}
+                          </Button>
+                        );
+                      })}
+                    </HStack>
+                    <Button
+                      size="sm"
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      isDisabled={currentPage === totalPages}
+                      bg="#1a1a1a"
+                      borderColor="#2a2a2a"
+                      color="gray.300"
+                      _hover={{ bg: '#2a2a2a' }}
+                    >
+                      Next
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={() => handlePageChange(totalPages)}
+                      isDisabled={currentPage === totalPages}
+                      bg="#1a1a1a"
+                      borderColor="#2a2a2a"
+                      color="gray.300"
+                      _hover={{ bg: '#2a2a2a' }}
+                    >
+                      Last
+                    </Button>
+                  </HStack>
+                </HStack>
+              </CardBody>
+            </Card>
           )}
 
           {/* Footer */}

@@ -658,5 +658,155 @@
       "previousClose": 25.68,
       "lastUpdated": "2025-10-10T05:48:00.101Z"
     }
+  },
+  {
+    "company": "Oklo Inc.",
+    "symbol": "OKLO",
+    "notes": "Next-generation small modular nuclear reactors for AI data centers; Sam Altman-backed clean nuclear addressing exponential AI energy demands.",
+    "priceDetails": {
+      "currentPrice": 138.13,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 138.13,
+      "lowPrice": 138.13,
+      "openPrice": 138.13,
+      "previousClose": 138.13,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "Applied Digital Corporation",
+    "symbol": "APLD",
+    "notes": "High-performance computing and AI model training data center hosting infrastructure; purpose-built for AI/ML workloads with recurring revenue model.",
+    "priceDetails": {
+      "currentPrice": 29.29,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 29.29,
+      "lowPrice": 29.29,
+      "openPrice": 29.29,
+      "previousClose": 29.29,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "MP Materials Corp.",
+    "symbol": "MP",
+    "notes": "Only US-based rare earth mining and processing at scale; essential for EV motors, wind turbines, military applications; China alternative with government support.",
+    "priceDetails": {
+      "currentPrice": 72.29,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 72.29,
+      "lowPrice": 72.29,
+      "openPrice": 72.29,
+      "previousClose": 72.29,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "USA Rare Earth, Inc.",
+    "symbol": "USAR",
+    "notes": "Heavy rare earth specialist; critical for defense applications including precision-guided munitions, jet engines, and satellites; DoD strategic mineral positioning.",
+    "priceDetails": {
+      "currentPrice": 31.07,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 31.07,
+      "lowPrice": 31.07,
+      "openPrice": 31.07,
+      "previousClose": 31.07,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "Protagonist Therapeutics, Inc.",
+    "symbol": "PTGX",
+    "notes": "Peptide-based therapies for inflammatory bowel disease and autoimmune conditions; strong Phase 2/3 clinical data with acquisition target potential.",
+    "priceDetails": {
+      "currentPrice": 67.04,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 67.04,
+      "lowPrice": 67.04,
+      "openPrice": 67.04,
+      "previousClose": 67.04,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "ABIVAX Société Anonyme",
+    "symbol": "ABVX",
+    "notes": "Obefazimod for ulcerative colitis; late-stage approaching commercialization with 882% 52-week return indicating major catalyst; European biotech diversification.",
+    "priceDetails": {
+      "currentPrice": 90.61,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 90.61,
+      "lowPrice": 90.61,
+      "openPrice": 90.61,
+      "previousClose": 90.61,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "Perpetua Resources Corp.",
+    "symbol": "PPTA",
+    "notes": "Only US antimony mine (Stibnite Gold Project, Idaho); antimony essential for batteries, flame retardants, military; 95% of supply from China creates strategic opportunity.",
+    "priceDetails": {
+      "currentPrice": 23.94,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 23.94,
+      "lowPrice": 23.94,
+      "openPrice": 23.94,
+      "previousClose": 23.94,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "NewAmsterdam Pharma Company N.V.",
+    "symbol": "NAMS",
+    "notes": "Obicetrapib for LDL cholesterol reduction; addresses cardiovascular disease (global #1 cause of death); late-stage trials with strong safety profile.",
+    "priceDetails": {
+      "currentPrice": 33.01,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 33.01,
+      "lowPrice": 33.01,
+      "openPrice": 33.01,
+      "previousClose": 33.01,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "Mineralys Therapeutics, Inc.",
+    "symbol": "MLYS",
+    "notes": "Lorundrostat for treatment-resistant hypertension; addresses unmet need (30% of 1.3B hypertension patients don't respond to standard treatments).",
+    "priceDetails": {
+      "currentPrice": 39.39,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 39.39,
+      "lowPrice": 39.39,
+      "openPrice": 39.39,
+      "previousClose": 39.39,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
+  },
+  {
+    "company": "Elastic N.V.",
+    "symbol": "ESTC",
+    "notes": "Elasticsearch for AI/ML data indexing and analysis; vector search capabilities for LLM/RAG applications; complements database layer for AI infrastructure stack.",
+    "priceDetails": {
+      "currentPrice": 81.55,
+      "change": 0,
+      "percentChange": 0,
+      "highPrice": 81.55,
+      "lowPrice": 81.55,
+      "openPrice": 81.55,
+      "previousClose": 81.55,
+      "lastUpdated": "2025-10-13T00:00:00.000Z"
+    }
   }
 ]

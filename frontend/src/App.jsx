@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import {
   Box,
@@ -52,7 +52,9 @@ import {
   DrawerOverlay,
   DrawerContent,
   DrawerCloseButton,
-  IconButton
+  IconButton,
+  Spinner,
+  Center
 } from '@chakra-ui/react'
 import {
   FaChartLine,
@@ -77,18 +79,36 @@ import {
   FaArrowDown
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
+
+// Eager load lightweight pages
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import RiskDisclosures from './pages/RiskDisclosures'
-import PulsePage from './pages/PulsePage'
 import NewsHub from './pages/NewsHub'
-import EntrepreneurNews from './pages/EntrepreneurNews'
-import CoinTelegraphNews from './pages/CoinTelegraphNews'
-import HackerNoonFinance from './pages/HackerNoonFinance'
-import LinkedInNews from './pages/LinkedInNews'
-import YahooGainers from './pages/YahooGainers'
 import DownloadReport from './pages/DownloadReport'
-import PortfolioPerformance from './pages/PortfolioPerformance'
+
+// Lazy load pages with large datasets for better performance
+const PulsePage = lazy(() => import('./pages/PulsePage'))
+const PortfolioPerformance = lazy(() => import('./pages/PortfolioPerformance'))
+const EntrepreneurNews = lazy(() => import('./pages/EntrepreneurNews'))
+const CoinTelegraphNews = lazy(() => import('./pages/CoinTelegraphNews'))
+const HackerNoonFinance = lazy(() => import('./pages/HackerNoonFinance'))
+const LinkedInNews = lazy(() => import('./pages/LinkedInNews'))
+const YahooGainers = lazy(() => import('./pages/YahooGainers'))
+
+// Loading fallback component for lazy-loaded pages
+function PageLoadingFallback() {
+  return (
+    <Box minH="100vh" bg="#191414">
+      <Center h="100vh">
+        <VStack spacing={4}>
+          <Spinner size="xl" color="#1DB954" thickness="4px" />
+          <Text color="gray.300" fontSize="lg">Loading...</Text>
+        </VStack>
+      </Center>
+    </Box>
+  )
+}
 
 // Fund categories based on CSV analysis
 const fundCategories = [
@@ -987,21 +1007,23 @@ function HomePage() {
 function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/pulse" element={<PulsePage />} />
-        <Route path="/portfolio" element={<PortfolioPerformance />} />
-        <Route path="/news" element={<NewsHub />} />
-        <Route path="/news/entrepreneur" element={<EntrepreneurNews />} />
-        <Route path="/news/cointelegraph" element={<CoinTelegraphNews />} />
-        <Route path="/news/hackernoon-finance" element={<HackerNoonFinance />} />
-        <Route path="/news/linkedin" element={<LinkedInNews />} />
-        <Route path="/news/yahoo-gainers" element={<YahooGainers />} />
-        <Route path="/download-report" element={<DownloadReport />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-of-service" element={<TermsOfService />} />
-        <Route path="/risk-disclosures" element={<RiskDisclosures />} />
-      </Routes>
+      <Suspense fallback={<PageLoadingFallback />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/pulse" element={<PulsePage />} />
+          <Route path="/portfolio" element={<PortfolioPerformance />} />
+          <Route path="/news" element={<NewsHub />} />
+          <Route path="/news/entrepreneur" element={<EntrepreneurNews />} />
+          <Route path="/news/cointelegraph" element={<CoinTelegraphNews />} />
+          <Route path="/news/hackernoon-finance" element={<HackerNoonFinance />} />
+          <Route path="/news/linkedin" element={<LinkedInNews />} />
+          <Route path="/news/yahoo-gainers" element={<YahooGainers />} />
+          <Route path="/download-report" element={<DownloadReport />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/risk-disclosures" element={<RiskDisclosures />} />
+        </Routes>
+      </Suspense>
     </Router>
   )
 }
