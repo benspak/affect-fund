@@ -85,7 +85,6 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import RiskDisclosures from './pages/RiskDisclosures'
 import NewsHub from './pages/NewsHub'
-import DownloadReport from './pages/DownloadReport'
 
 // Lazy load pages with large datasets for better performance
 const PulsePage = lazy(() => import('./pages/PulsePage'))
@@ -1018,7 +1017,6 @@ function App() {
           <Route path="/news/hackernoon-finance" element={<HackerNoonFinance />} />
           <Route path="/news/linkedin" element={<LinkedInNews />} />
           <Route path="/news/yahoo-gainers" element={<YahooGainers />} />
-          <Route path="/download-report" element={<DownloadReport />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/risk-disclosures" element={<RiskDisclosures />} />

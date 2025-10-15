@@ -284,32 +284,10 @@ npm run test:finnhub   # Test API connection
 
 ## 🔒 Security
 
-- Static file architecture - no exposed API endpoints
+- Static file architecture - minimal API endpoints
 - Environment variable protection for API keys
 - Respects Finnhub API rate limits (60 calls/minute)
 - Client-side data validation
-
-## 📧 Email Capture & Lead Generation
-
-The site includes a PDF download feature that captures emails via the Resend API.
-
-### Setup Required
-
-1. **Get Resend API Key**: https://resend.com/api-keys
-2. **Add to backend .env**:
-   ```env
-   RESEND_API_KEY=your_resend_api_key_here
-   ```
-3. **Configure DNS for API subdomain** (see [DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md))
-
-### Email Flow
-
-1. User visits `/download` page
-2. Submits email to download PDF report
-3. Backend sends notification to `benvspak@gmail.com`
-4. User gets instant PDF download
-
-See [EMAIL_CAPTURE_SETUP.md](EMAIL_CAPTURE_SETUP.md) for detailed setup.
 
 ## 📱 Deployment
 
@@ -327,16 +305,11 @@ See [EMAIL_CAPTURE_SETUP.md](EMAIL_CAPTURE_SETUP.md) for detailed setup.
    - Build command: `cd backend && npm install`
    - Start command: `cd backend && npm start`
    - Environment variables:
-     - `RESEND_API_KEY` (required for emails)
      - `FINNHUB_API_KEY` (for price updates)
      - `NODE_ENV=production`
      - `PORT=10000`
 
-3. **DNS Configuration** (Required)
-   - Add CNAME record: `api.affect.fund` → `affect-fund-backend.onrender.com`
-   - See [DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md) for step-by-step instructions
-
-4. **Backend - Scheduled Price Updates** (Optional Cron Job)
+3. **Backend - Scheduled Price Updates** (Optional Cron Job)
    - Create a Render Cron Job service
    - Command: `cd backend && npm install && npm run fetch-prices`
    - Schedule: Daily at market close (e.g., `0 20 * * *` for 8 PM UTC)
@@ -372,12 +345,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📚 Documentation
 
-- **[CORS_FIX.md](CORS_FIX.md)** - Complete CORS setup and troubleshooting
-- **[DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md)** - Configure api.affect.fund subdomain
-- **[EMAIL_CAPTURE_SETUP.md](EMAIL_CAPTURE_SETUP.md)** - Email capture system setup
-- **[FRONTEND_ENV_VAR_FIX.md](FRONTEND_ENV_VAR_FIX.md)** - Environment variable configuration
-- **[PRODUCTION_API_URL_UPDATE.md](PRODUCTION_API_URL_UPDATE.md)** - Production API URL setup
-- **[QUICK_FIX_SUMMARY.md](QUICK_FIX_SUMMARY.md)** - Quick reference for common fixes
+- **[CORS_FIX.md](CORS_FIX.md)** - Complete CORS setup and troubleshooting (if exists)
+- **[DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md)** - Configure api.affect.fund subdomain (if exists)
+- **[FRONTEND_ENV_VAR_FIX.md](FRONTEND_ENV_VAR_FIX.md)** - Environment variable configuration (if exists)
+- **[PRODUCTION_API_URL_UPDATE.md](PRODUCTION_API_URL_UPDATE.md)** - Production API URL setup (if exists)
+- **[QUICK_FIX_SUMMARY.md](QUICK_FIX_SUMMARY.md)** - Quick reference for common fixes (if exists)
 
 ## 📞 Support
 
