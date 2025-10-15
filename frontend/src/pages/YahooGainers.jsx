@@ -46,6 +46,7 @@ const YahooGainers = () => {
       try {
         // List of known gainer files - in production, you might fetch this list dynamically
         const knownFiles = [
+          'yahoo-gainers-2025-10-15.json',
           'yahoo-gainers-2025-10-14.json',
           'yahoo-gainers-2025-10-13.json',
           'yahoo-gainers-2025-10-12.json'
