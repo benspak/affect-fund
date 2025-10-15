@@ -305,8 +305,9 @@ function HomePage() {
   const headingColor = useColorModeValue('gray.800', 'white')
 
   useEffect(() => {
-    // Load real portfolio data from JSON file
-    fetch('/current_asset_prices.json')
+    // Load real portfolio data from API endpoint
+    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
+    fetch(`${API_BASE_URL}/api/data/current-asset-prices`)
       .then(response => response.json())
       .then(data => {
         // Calculate real portfolio statistics
@@ -720,7 +721,6 @@ function HomePage() {
                   </Text>
                   <HStack spacing={4}>
                     <Badge colorScheme="green" fontSize="sm">266+ Articles</Badge>
-                    <Badge colorScheme="blue" fontSize="sm">Daily Updates</Badge>
                   </HStack>
                   <Button
                     size="sm"
@@ -752,7 +752,6 @@ function HomePage() {
                   </Text>
                   <HStack spacing={4}>
                     <Badge colorScheme="orange" fontSize="sm">315+ Articles</Badge>
-                    <Badge colorScheme="blue" fontSize="sm">Daily Updates</Badge>
                   </HStack>
                   <Button
                     size="sm"
@@ -784,7 +783,6 @@ function HomePage() {
                   </Text>
                   <HStack spacing={4}>
                     <Badge colorScheme="purple" fontSize="sm">234+ Articles</Badge>
-                    <Badge colorScheme="blue" fontSize="sm">Curated</Badge>
                   </HStack>
                   <Button
                     size="sm"
@@ -816,7 +814,6 @@ function HomePage() {
                   </Text>
                   <HStack spacing={4}>
                     <Badge colorScheme="blue" fontSize="sm">1,436+ Articles</Badge>
-                    <Badge colorScheme="green" fontSize="sm">Daily Updates</Badge>
                   </HStack>
                   <Button
                     size="sm"
@@ -879,7 +876,7 @@ function HomePage() {
                   <Icon as={FaChartLine} color="#1DB954" boxSize={8} />
                   <Text color="gray.400" fontSize="sm" textAlign="center">Investment Style</Text>
                   <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">Long-Term Growth</Text>
-                  <Text color="gray.500" fontSize="xs" textAlign="center">5+ year time horizon</Text>
+                  <Text color="gray.500" fontSize="xs" textAlign="center">25+ year time horizon</Text>
                 </VStack>
 
                 <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
@@ -1005,7 +1002,12 @@ function HomePage() {
 
 function App() {
   return (
-    <Router>
+    <Router
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true
+      }}
+    >
       <Suspense fallback={<PageLoadingFallback />}>
         <Routes>
           <Route path="/" element={<HomePage />} />

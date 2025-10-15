@@ -58,9 +58,10 @@ function PortfolioPerformance() {
 
   useEffect(() => {
     // Load both portfolio prices
+    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
     Promise.all([
-      fetch('/portfolio_current_prices.json').then(res => res.json()),
-      fetch('/portfolio_prices_at_start.json').then(res => res.json())
+      fetch(`${API_BASE_URL}/api/data/portfolio-current-prices`).then(res => res.json()),
+      fetch(`${API_BASE_URL}/api/data/portfolio-prices-at-start`).then(res => res.json())
     ])
       .then(([current, inception]) => {
         setCurrentAssets(current)
@@ -395,14 +396,6 @@ function PortfolioPerformance() {
               MARKET NEWS
             </Badge>
             <Text color="white" fontSize={{ base: 'sm', md: 'md' }} fontWeight="medium" textAlign="center">
-              <a
-                href="https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-set-to-rally-as-trade-fears-ease-gold-silver-at-records"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'white', textDecoration: 'underline' }}
-              >
-                Stock Market Today: Dow rises over 500 points, S&P 500 and Nasdaq rebound from Friday selloff as Trump softens rhetoric around China; gold and silver head for new highs
-              </a>
             </Text>
           </HStack>
         </Container>

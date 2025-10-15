@@ -44,8 +44,17 @@ const YahooGainers = () => {
   useEffect(() => {
     const fetchAllGainersData = async () => {
       try {
-        // List of known gainer files - in production, you might fetch this list dynamically
-        const knownFiles = [
+        const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
+
+        // First, get the list of available files from the API
+        const filesResponse = await fetch(`${API_BASE_URL}/api/data/yahoo-gainers`);
+        if (!filesResponse.ok) {
+          throw new Error('Failed to fetch available gainers files');
+        }
+        const { files: availableFiles } = await filesResponse.json();
+
+        // Use available files or fallback to known files
+        const knownFiles = availableFiles.length > 0 ? availableFiles : [
           'yahoo-gainers-2025-10-15.json',
           'yahoo-gainers-2025-10-14.json',
           'yahoo-gainers-2025-10-13.json',
@@ -54,7 +63,7 @@ const YahooGainers = () => {
 
         const fetchPromises = knownFiles.map(async (filename) => {
           try {
-            const response = await fetch(`/gainers/${filename}`);
+            const response = await fetch(`${API_BASE_URL}/api/data/yahoo-gainers/${filename}`);
             if (!response.ok) {
               console.warn(`Failed to fetch ${filename}`);
               return null;

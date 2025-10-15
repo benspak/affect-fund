@@ -6,8 +6,8 @@ import { getStockQuote } from './services/finnhubService.js'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-const PORTFOLIO_PRICES_AT_START_PATH = path.join(__dirname, '../frontend/public/portfolio_prices_at_start.json')
-const PORTFOLIO_CURRENT_PRICES_PATH = path.join(__dirname, '../frontend/public/portfolio_current_prices.json')
+const PORTFOLIO_PRICES_AT_START_PATH = path.join(__dirname, './data/portfolio_prices_at_start.json')
+const PORTFOLIO_CURRENT_PRICES_PATH = path.join(__dirname, './data/portfolio_current_prices.json')
 const DELAY_BETWEEN_REQUESTS = 1100 // 1.1 seconds to stay under 60 requests/minute
 
 /**

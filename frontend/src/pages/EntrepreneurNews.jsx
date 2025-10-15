@@ -30,7 +30,8 @@ const EntrepreneurNews = () => {
   const articlesPerPage = 24; // Show 24 articles per page (3 columns x 8 rows)
 
   useEffect(() => {
-    fetch('/entrepreneur-articles.json')
+    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
+    fetch(`${API_BASE_URL}/api/data/entrepreneur-articles`)
       .then(res => res.json())
       .then(data => {
         setArticles(data);

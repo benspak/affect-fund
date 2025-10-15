@@ -7,7 +7,8 @@ const NewsHub = () => {
 
   useEffect(() => {
     // Load entrepreneur articles
-    fetch('/entrepreneur-articles.json')
+    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
+    fetch(`${API_BASE_URL}/api/data/entrepreneur-articles`)
       .then(res => res.json())
       .then(data => {
         setEntrepreneurArticles(data);
@@ -193,14 +194,6 @@ const NewsHub = () => {
             textAlign: 'center',
             margin: 0
           }}>
-            <a
-              href="https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-set-to-rally-as-trade-fears-ease-gold-silver-at-records"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'white', textDecoration: 'underline' }}
-            >
-              Stock Market Today: Dow rises over 500 points, S&P 500 and Nasdaq rebound from Friday selloff as Trump softens rhetoric around China; gold and silver head for new highs
-            </a>
           </p>
         </div>
       </div>

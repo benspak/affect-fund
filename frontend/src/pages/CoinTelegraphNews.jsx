@@ -29,7 +29,8 @@ const CoinTelegraphNews = () => {
   useEffect(() => {
     const fetchNewsData = async () => {
       try {
-        const response = await fetch('/cointelegraph-articles.json');
+        const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
+        const response = await fetch(`${API_BASE_URL}/api/data/cointelegraph-articles`);
         if (!response.ok) {
           throw new Error('Failed to fetch CoinTelegraph news data');
         }

@@ -5,8 +5,8 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-const PORTFOLIO_PRICES_AT_START_PATH = path.join(__dirname, '../frontend/public/portfolio_prices_at_start.json')
-const PORTFOLIO_CURRENT_PRICES_PATH = path.join(__dirname, '../frontend/public/portfolio_current_prices.json')
+const PORTFOLIO_PRICES_AT_START_PATH = path.join(__dirname, './data/portfolio_prices_at_start.json')
+const PORTFOLIO_CURRENT_PRICES_PATH = path.join(__dirname, './data/portfolio_current_prices.json')
 
 /**
  * Display portfolio information and statistics
