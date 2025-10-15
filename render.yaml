@@ -18,7 +18,7 @@ services:
     name: affect-fund-frontend
     env: static
     region: oregon
-    buildCommand: cd frontend && npm install && VITE_API_URL=https://api.affect.fund/api npm run build
+    buildCommand: cd frontend && npm install && VITE_API_URL=https://affect-fund-backend.onrender.com/api npm run build
     staticPublishPath: ./frontend/dist
     headers:
       - path: /*

@@ -44,7 +44,7 @@ const YahooGainers = () => {
   useEffect(() => {
     const fetchAllGainersData = async () => {
       try {
-        const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
+        const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://affect-fund-backend.onrender.com' : 'http://localhost:5001'
 
         // First, get the list of available files from the API
         const filesResponse = await fetch(`${API_BASE_URL}/api/data/yahoo-gainers`);

@@ -321,7 +321,7 @@ function PulsePage() {
 
   useEffect(() => {
     // Load both current and inception prices
-    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
+    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://affect-fund-backend.onrender.com' : 'http://localhost:5001'
     Promise.all([
       fetch(`${API_BASE_URL}/api/data/current-asset-prices`).then(res => res.json()),
       fetch(`${API_BASE_URL}/api/data/asset-prices-at-start`).then(res => res.json())

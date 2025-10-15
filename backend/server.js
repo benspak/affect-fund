@@ -19,7 +19,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'https://affect.fund',
   'https://www.affect.fund',
-  'https://api.affect.fund'
+  'https://affect-fund-backend.onrender.com'
 ]
 
 app.use(cors({

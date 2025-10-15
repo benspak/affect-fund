@@ -298,7 +298,7 @@ npm run test:finnhub   # Test API connection
    - Set build command: `cd frontend && npm install && npm run build`
    - Set publish directory: `frontend/dist`
    - Add `_redirects` file for client-side routing
-   - Environment variable: `VITE_API_URL=https://api.affect.fund/api`
+   - Environment variable: `VITE_API_URL=https://affect-fund-backend.onrender.com/api`
 
 2. **Backend API Service** (Web Service)
    - Service name: `affect-fund-backend`
@@ -346,7 +346,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📚 Documentation
 
 - **[CORS_FIX.md](CORS_FIX.md)** - Complete CORS setup and troubleshooting (if exists)
-- **[DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md)** - Configure api.affect.fund subdomain (if exists)
+- **[DNS_SETUP_GUIDE.md](DNS_SETUP_GUIDE.md)** - Configure affect-fund-backend.onrender.com subdomain (if exists)
 - **[FRONTEND_ENV_VAR_FIX.md](FRONTEND_ENV_VAR_FIX.md)** - Environment variable configuration (if exists)
 - **[PRODUCTION_API_URL_UPDATE.md](PRODUCTION_API_URL_UPDATE.md)** - Production API URL setup (if exists)
 - **[QUICK_FIX_SUMMARY.md](QUICK_FIX_SUMMARY.md)** - Quick reference for common fixes (if exists)

@@ -306,7 +306,7 @@ function HomePage() {
 
   useEffect(() => {
     // Load real portfolio data from API endpoint
-    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://api.affect.fund' : 'http://localhost:5001'
+    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://affect-fund-backend.onrender.com' : 'http://localhost:5001'
     fetch(`${API_BASE_URL}/api/data/current-asset-prices`)
       .then(response => response.json())
       .then(data => {
