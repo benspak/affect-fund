@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import apiService from '../services/api'
 import {
   Box,
   Container,
@@ -320,11 +321,10 @@ function PulsePage() {
   const [marketPerformance, setMarketPerformance] = useState(null)
 
   useEffect(() => {
-    // Load both current and inception prices
-    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://affect-fund-backend.onrender.com' : 'http://localhost:5001'
+    // Load both current and inception prices with error handling
     Promise.all([
-      fetch(`${API_BASE_URL}/api/data/current-asset-prices`).then(res => res.json()),
-      fetch(`${API_BASE_URL}/api/data/asset-prices-at-start`).then(res => res.json())
+      apiService.getCurrentAssetPrices(),
+      apiService.getAssetPricesAtStart()
     ])
       .then(([current, inception]) => {
         setCurrentAssets(current)
@@ -337,7 +337,14 @@ function PulsePage() {
         // Calculate overall market performance
         calculateMarketPerformance(current, inception)
       })
-      .catch(error => console.error('Error loading assets:', error))
+      .catch(error => {
+        console.error('Error loading assets:', error)
+        // Set empty arrays to prevent UI crashes
+        setCurrentAssets([])
+        setInceptionAssets([])
+        setFilteredAssets([])
+        setMarketPerformance(null)
+      })
   }, [])
 
   useEffect(() => {

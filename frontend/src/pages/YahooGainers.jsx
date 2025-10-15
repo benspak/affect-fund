@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
+import apiService from '../services/api';
 import {
   Box,
   Container,
@@ -44,14 +45,8 @@ const YahooGainers = () => {
   useEffect(() => {
     const fetchAllGainersData = async () => {
       try {
-        const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://affect-fund-backend.onrender.com' : 'http://localhost:5001'
-
         // First, get the list of available files from the API
-        const filesResponse = await fetch(`${API_BASE_URL}/api/data/yahoo-gainers`);
-        if (!filesResponse.ok) {
-          throw new Error('Failed to fetch available gainers files');
-        }
-        const { files: availableFiles } = await filesResponse.json();
+        const { files: availableFiles } = await apiService.getYahooGainersList();
 
         // Use available files or fallback to known files
         const knownFiles = availableFiles.length > 0 ? availableFiles : [
@@ -63,12 +58,7 @@ const YahooGainers = () => {
 
         const fetchPromises = knownFiles.map(async (filename) => {
           try {
-            const response = await fetch(`${API_BASE_URL}/api/data/yahoo-gainers/${filename}`);
-            if (!response.ok) {
-              console.warn(`Failed to fetch ${filename}`);
-              return null;
-            }
-            const data = await response.json();
+            const data = await apiService.getYahooGainers(filename);
             // Extract date from filename
             const dateMatch = filename.match(/yahoo-gainers-(\d{4}-\d{2}-\d{2})/);
             const date = dateMatch ? dateMatch[1] : null;

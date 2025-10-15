@@ -1,5 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import apiService from './services/api'
 import {
   Box,
   Container,
@@ -89,7 +90,7 @@ import NewsHub from './pages/NewsHub'
 // Lazy load pages with large datasets for better performance
 const PulsePage = lazy(() => import('./pages/PulsePage'))
 const PortfolioPerformance = lazy(() => import('./pages/PortfolioPerformance'))
-const EntrepreneurNews = lazy(() => import('./pages/EntrepreneurNews'))
+const EntrepreneurNews = lazy(() => import('../../EntrepreneurNews'))
 const CoinTelegraphNews = lazy(() => import('./pages/CoinTelegraphNews'))
 const HackerNoonFinance = lazy(() => import('./pages/HackerNoonFinance'))
 const LinkedInNews = lazy(() => import('./pages/LinkedInNews'))
@@ -305,10 +306,8 @@ function HomePage() {
   const headingColor = useColorModeValue('gray.800', 'white')
 
   useEffect(() => {
-    // Load real portfolio data from API endpoint
-    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://affect-fund-backend.onrender.com' : 'http://localhost:5001'
-    fetch(`${API_BASE_URL}/api/data/current-asset-prices`)
-      .then(response => response.json())
+    // Load real portfolio data from API endpoint with error handling
+    apiService.getCurrentAssetPrices()
       .then(data => {
         // Calculate real portfolio statistics
         const totalAssets = data.length
@@ -332,7 +331,19 @@ function HomePage() {
           topLoser: sorted[sorted.length - 1]
         })
       })
-      .catch(error => console.error('Error loading portfolio data:', error))
+      .catch(error => {
+        console.error('Error loading portfolio data:', error)
+        // Set fallback data to prevent UI crashes
+        setPortfolioStats({
+          totalAssets: 0,
+          gainers: 0,
+          losers: 0,
+          avgChange: 0,
+          totalValue: 0,
+          topGainer: null,
+          topLoser: null
+        })
+      })
   }, [])
 
   return (

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import apiService from '../services/api'
 import {
   Box,
   Container,
@@ -57,11 +58,10 @@ function PortfolioPerformance() {
   const [viewMode, setViewMode] = useState('sectors') // 'list' or 'sectors'
 
   useEffect(() => {
-    // Load both portfolio prices
-    const API_BASE_URL = process.env.NODE_ENV === 'production' ? 'https://affect-fund-backend.onrender.com' : 'http://localhost:5001'
+    // Load both portfolio prices with error handling
     Promise.all([
-      fetch(`${API_BASE_URL}/api/data/portfolio-current-prices`).then(res => res.json()),
-      fetch(`${API_BASE_URL}/api/data/portfolio-prices-at-start`).then(res => res.json())
+      apiService.getPortfolioCurrentPrices(),
+      apiService.getPortfolioPricesAtStart()
     ])
       .then(([current, inception]) => {
         setCurrentAssets(current)
@@ -74,7 +74,14 @@ function PortfolioPerformance() {
         // Calculate overall portfolio performance
         calculatePortfolioPerformance(current, inception)
       })
-      .catch(error => console.error('Error loading portfolio data:', error))
+      .catch(error => {
+        console.error('Error loading portfolio data:', error)
+        // Set empty arrays to prevent UI crashes
+        setCurrentAssets([])
+        setInceptionAssets([])
+        setFilteredAssets([])
+        setPortfolioPerformance(null)
+      })
   }, [])
 
   useEffect(() => {
