@@ -90,7 +90,7 @@ import NewsHub from './pages/NewsHub'
 // Lazy load pages with large datasets for better performance
 const PulsePage = lazy(() => import('./pages/PulsePage'))
 const PortfolioPerformance = lazy(() => import('./pages/PortfolioPerformance'))
-const EntrepreneurNews = lazy(() => import('../../EntrepreneurNews'))
+const EntrepreneurNews = lazy(() => import('./pages/EntrepreneurNews'))
 const CoinTelegraphNews = lazy(() => import('./pages/CoinTelegraphNews'))
 const HackerNoonFinance = lazy(() => import('./pages/HackerNoonFinance'))
 const LinkedInNews = lazy(() => import('./pages/LinkedInNews'))
