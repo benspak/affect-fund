@@ -1,0 +1,858 @@
+{
+  "source": "Yahoo Finance - Top Gainers",
+  "stocks": [
+    {
+      "avgVolume3M": {
+        "display": "466,114",
+        "raw": "466,114"
+      },
+      "change": {
+        "display": "+105.36",
+        "raw": 105.36001
+      },
+      "changePercent": {
+        "display": "+183.71%",
+        "raw": 183.71405
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-23.45%",
+        "raw": "-23.45"
+      },
+      "fiftyTwoWeekRange": "26.70 205.89",
+      "marketCap": {
+        "display": "3.425B",
+        "raw": "3.425B"
+      },
+      "name": "Praxis Precision Medicines, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "162.71",
+        "raw": 162.71
+      },
+      "symbol": "PRAX",
+      "volume": {
+        "display": "13.634M",
+        "raw": "13.634M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.173M",
+        "raw": "1.173M"
+      },
+      "change": {
+        "display": "+30.74",
+        "raw": 30.740005
+      },
+      "changePercent": {
+        "display": "+22.14%",
+        "raw": 22.14219
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-19.97%",
+        "raw": "-19.97"
+      },
+      "fiftyTwoWeekRange": "122.79 200.40",
+      "marketCap": {
+        "display": "16.414B",
+        "raw": "16.414B"
+      },
+      "name": "J.B. Hunt Transport Services, Inc.",
+      "peRatio": "29.34",
+      "price": {
+        "display": "169.57",
+        "raw": 169.57
+      },
+      "symbol": "JBHT",
+      "volume": {
+        "display": "6.493M",
+        "raw": "6.493M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "908,485",
+        "raw": "908,485"
+      },
+      "change": {
+        "display": "+10.89",
+        "raw": 10.890007
+      },
+      "changePercent": {
+        "display": "+14.42%",
+        "raw": 14.420031
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+431.83%",
+        "raw": "+431.83"
+      },
+      "fiftyTwoWeekRange": "12.76 89.57",
+      "marketCap": {
+        "display": "3.115B",
+        "raw": "3.115B"
+      },
+      "name": "GRAIL, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "86.41",
+        "raw": 86.41
+      },
+      "symbol": "GRAL",
+      "volume": {
+        "display": "2.066M",
+        "raw": "2.066M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "4.762M",
+        "raw": "4.762M"
+      },
+      "change": {
+        "display": "+4.62",
+        "raw": 4.625
+      },
+      "changePercent": {
+        "display": "+10.60%",
+        "raw": 10.596861
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-19.81%",
+        "raw": "-19.81"
+      },
+      "fiftyTwoWeekRange": "37.90 74.18",
+      "marketCap": {
+        "display": "8.05B",
+        "raw": "8.05B"
+      },
+      "name": "GitLab Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "48.27",
+        "raw": 48.27
+      },
+      "symbol": "GTLB",
+      "volume": {
+        "display": "18.799M",
+        "raw": "18.799M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "49,795",
+        "raw": "49,795"
+      },
+      "change": {
+        "display": "+7.81",
+        "raw": 7.8099976
+      },
+      "changePercent": {
+        "display": "+9.61%",
+        "raw": 9.611121
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+45.11%",
+        "raw": "+45.11"
+      },
+      "fiftyTwoWeekRange": "49.00 90.00",
+      "marketCap": {
+        "display": "2.924B",
+        "raw": "2.924B"
+      },
+      "name": "Belite Bio, Inc",
+      "peRatio": "--",
+      "price": {
+        "display": "89.07",
+        "raw": 89.07
+      },
+      "symbol": "BLTE",
+      "volume": {
+        "display": "140,986",
+        "raw": "140,986"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.079M",
+        "raw": "1.079M"
+      },
+      "change": {
+        "display": "+1.19",
+        "raw": 1.1900005
+      },
+      "changePercent": {
+        "display": "+9.34%",
+        "raw": 9.340664
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+28.04%",
+        "raw": "+28.04"
+      },
+      "fiftyTwoWeekRange": "9.92 16.48",
+      "marketCap": {
+        "display": "3.216B",
+        "raw": "3.216B"
+      },
+      "name": "Kyivstar Group Ltd.",
+      "peRatio": "10.72",
+      "price": {
+        "display": "13.93",
+        "raw": 13.93
+      },
+      "symbol": "KYIV",
+      "volume": {
+        "display": "1.862M",
+        "raw": "1.862M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "24.751M",
+        "raw": "24.751M"
+      },
+      "change": {
+        "display": "+1.08",
+        "raw": 1.08
+      },
+      "changePercent": {
+        "display": "+7.63%",
+        "raw": 7.62712
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+111.66%",
+        "raw": "+111.66"
+      },
+      "fiftyTwoWeekRange": "4.46 15.44",
+      "marketCap": {
+        "display": "10.211B",
+        "raw": "10.211B"
+      },
+      "name": "Hecla Mining Company",
+      "peRatio": "95.25",
+      "price": {
+        "display": "15.24",
+        "raw": 15.24
+      },
+      "symbol": "HL",
+      "volume": {
+        "display": "24.844M",
+        "raw": "24.844M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "319,746",
+        "raw": "319,746"
+      },
+      "change": {
+        "display": "+6.31",
+        "raw": 6.31
+      },
+      "changePercent": {
+        "display": "+7.09%",
+        "raw": 7.08988
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-35.57%",
+        "raw": "-35.57"
+      },
+      "fiftyTwoWeekRange": "72.02 155.12",
+      "marketCap": {
+        "display": "7.923B",
+        "raw": "7.923B"
+      },
+      "name": "TFI International Inc.",
+      "peRatio": "21.96",
+      "price": {
+        "display": "95.31",
+        "raw": 95.31
+      },
+      "symbol": "TFII",
+      "volume": {
+        "display": "424,288",
+        "raw": "424,288"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "13.234M",
+        "raw": "13.234M"
+      },
+      "change": {
+        "display": "+0.66",
+        "raw": 0.66
+      },
+      "changePercent": {
+        "display": "+6.95%",
+        "raw": 6.95469
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+123.29%",
+        "raw": "+123.29"
+      },
+      "fiftyTwoWeekRange": "2.95 10.37",
+      "marketCap": {
+        "display": "2.945B",
+        "raw": "2.945B"
+      },
+      "name": "Endeavour Silver Corp.",
+      "peRatio": "--",
+      "price": {
+        "display": "10.15",
+        "raw": 10.15
+      },
+      "symbol": "EXK",
+      "volume": {
+        "display": "19.355M",
+        "raw": "19.355M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.381M",
+        "raw": "1.381M"
+      },
+      "change": {
+        "display": "+1.22",
+        "raw": 1.22
+      },
+      "changePercent": {
+        "display": "+6.68%",
+        "raw": 6.68127
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+85.01%",
+        "raw": "+85.01"
+      },
+      "fiftyTwoWeekRange": "9.23 20.00",
+      "marketCap": {
+        "display": "112.467B",
+        "raw": "112.467B"
+      },
+      "name": "Banco Bilbao Vizcaya Argentaria, S.A.",
+      "peRatio": "9.55",
+      "price": {
+        "display": "19.48",
+        "raw": 19.48
+      },
+      "symbol": "BBVA",
+      "volume": {
+        "display": "6.277M",
+        "raw": "6.277M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "3.341M",
+        "raw": "3.341M"
+      },
+      "change": {
+        "display": "+2.83",
+        "raw": 2.83
+      },
+      "changePercent": {
+        "display": "+6.46%",
+        "raw": 6.46266
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+154.00%",
+        "raw": "+154.00"
+      },
+      "fiftyTwoWeekRange": "12.98 47.18",
+      "marketCap": {
+        "display": "41.726B",
+        "raw": "41.726B"
+      },
+      "name": "Gold Fields Limited",
+      "peRatio": "22.31",
+      "price": {
+        "display": "46.62",
+        "raw": 46.62
+      },
+      "symbol": "GFI",
+      "volume": {
+        "display": "4.845M",
+        "raw": "4.845M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "166,676",
+        "raw": "166,676"
+      },
+      "change": {
+        "display": "+3.32",
+        "raw": 3.3199997
+      },
+      "changePercent": {
+        "display": "+6.43%",
+        "raw": 6.430369
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+73.14%",
+        "raw": "+73.14"
+      },
+      "fiftyTwoWeekRange": "29.29 64.00",
+      "marketCap": {
+        "display": "4.184B",
+        "raw": "4.184B"
+      },
+      "name": "VEON Ltd.",
+      "peRatio": "4.05",
+      "price": {
+        "display": "54.95",
+        "raw": 54.95
+      },
+      "symbol": "VEON",
+      "volume": {
+        "display": "193,353",
+        "raw": "193,353"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "3.141M",
+        "raw": "3.141M"
+      },
+      "change": {
+        "display": "+2.84",
+        "raw": 2.84
+      },
+      "changePercent": {
+        "display": "+6.43%",
+        "raw": 6.42534
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-14.70%",
+        "raw": "-14.70"
+      },
+      "fiftyTwoWeekRange": "36.69 61.51",
+      "marketCap": {
+        "display": "7.635B",
+        "raw": "7.635B"
+      },
+      "name": "Knight-Swift Transportation Holdings Inc.",
+      "peRatio": "46.12",
+      "price": {
+        "display": "47.04",
+        "raw": 47.04
+      },
+      "symbol": "KNX",
+      "volume": {
+        "display": "5.966M",
+        "raw": "5.966M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "8.567M",
+        "raw": "8.567M"
+      },
+      "change": {
+        "display": "+0.73",
+        "raw": 0.73
+      },
+      "changePercent": {
+        "display": "+6.04%",
+        "raw": 6.03804
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+197.05%",
+        "raw": "+197.05"
+      },
+      "fiftyTwoWeekRange": "3.05 13.11",
+      "marketCap": {
+        "display": "9.072B",
+        "raw": "9.072B"
+      },
+      "name": "Sibanye Stillwater Limited",
+      "peRatio": "--",
+      "price": {
+        "display": "12.82",
+        "raw": 12.82
+      },
+      "symbol": "SBSW",
+      "volume": {
+        "display": "14.693M",
+        "raw": "14.693M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "614,856",
+        "raw": "614,856"
+      },
+      "change": {
+        "display": "+2.01",
+        "raw": 2.0099983
+      },
+      "changePercent": {
+        "display": "+5.80%",
+        "raw": 5.800861
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-21.64%",
+        "raw": "-21.64"
+      },
+      "fiftyTwoWeekRange": "30.75 53.21",
+      "marketCap": {
+        "display": "2.244B",
+        "raw": "2.244B"
+      },
+      "name": "Hub Group, Inc.",
+      "peRatio": "22.22",
+      "price": {
+        "display": "36.66",
+        "raw": 36.66
+      },
+      "symbol": "HUBG",
+      "volume": {
+        "display": "1.199M",
+        "raw": "1.199M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.644M",
+        "raw": "1.644M"
+      },
+      "change": {
+        "display": "+0.69",
+        "raw": 0.6899996
+      },
+      "changePercent": {
+        "display": "+5.76%",
+        "raw": 5.764407
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+3.46%",
+        "raw": "+3.46"
+      },
+      "fiftyTwoWeekRange": "8.64 15.69",
+      "marketCap": {
+        "display": "2.033B",
+        "raw": "2.033B"
+      },
+      "name": "Certara, Inc.",
+      "peRatio": "253.20",
+      "price": {
+        "display": "12.66",
+        "raw": 12.66
+      },
+      "symbol": "CERT",
+      "volume": {
+        "display": "2.008M",
+        "raw": "2.008M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.012M",
+        "raw": "2.012M"
+      },
+      "change": {
+        "display": "+1.67",
+        "raw": 1.67
+      },
+      "changePercent": {
+        "display": "+5.72%",
+        "raw": 5.7231
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+62.02%",
+        "raw": "+62.02"
+      },
+      "fiftyTwoWeekRange": "13.29 30.89",
+      "marketCap": {
+        "display": "6.272B",
+        "raw": "6.272B"
+      },
+      "name": "Eldorado Gold Corporation",
+      "peRatio": "15.20",
+      "price": {
+        "display": "30.85",
+        "raw": 30.85
+      },
+      "symbol": "EGO",
+      "volume": {
+        "display": "4.188M",
+        "raw": "4.188M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "604,342",
+        "raw": "604,342"
+      },
+      "change": {
+        "display": "+7.93",
+        "raw": 7.9299927
+      },
+      "changePercent": {
+        "display": "+5.58%",
+        "raw": 5.5758634
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-30.62%",
+        "raw": "-30.62"
+      },
+      "fiftyTwoWeekRange": "103.70 214.57",
+      "marketCap": {
+        "display": "7.137B",
+        "raw": "7.137B"
+      },
+      "name": "Universal Display Corporation",
+      "peRatio": "29.33",
+      "price": {
+        "display": "150.15",
+        "raw": 150.15
+      },
+      "symbol": "OLED",
+      "volume": {
+        "display": "711,967",
+        "raw": "711,967"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "4.097M",
+        "raw": "4.097M"
+      },
+      "change": {
+        "display": "+2.00",
+        "raw": 2
+      },
+      "changePercent": {
+        "display": "+5.52%",
+        "raw": 5.524862
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-40.16%",
+        "raw": "-40.16"
+      },
+      "fiftyTwoWeekRange": "28.53 64.64",
+      "marketCap": {
+        "display": "5.796B",
+        "raw": "5.796B"
+      },
+      "name": "Bruker Corporation",
+      "peRatio": "73.46",
+      "price": {
+        "display": "38.20",
+        "raw": 38.2
+      },
+      "symbol": "BRKR",
+      "volume": {
+        "display": "4.181M",
+        "raw": "4.181M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "23.08M",
+        "raw": "23.08M"
+      },
+      "change": {
+        "display": "+10.59",
+        "raw": 10.589996
+      },
+      "changePercent": {
+        "display": "+5.52%",
+        "raw": 5.5173473
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+71.30%",
+        "raw": "+71.30"
+      },
+      "fiftyTwoWeekRange": "61.54 206.34",
+      "marketCap": {
+        "display": "227.333B",
+        "raw": "227.333B"
+      },
+      "name": "Micron Technology, Inc.",
+      "peRatio": "26.72",
+      "price": {
+        "display": "202.53",
+        "raw": 202.53
+      },
+      "symbol": "MU",
+      "volume": {
+        "display": "41.85M",
+        "raw": "41.85M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "375,962",
+        "raw": "375,962"
+      },
+      "change": {
+        "display": "+3.16",
+        "raw": 3.1599998
+      },
+      "changePercent": {
+        "display": "+5.51%",
+        "raw": 5.5138717
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+39.27%",
+        "raw": "+39.27"
+      },
+      "fiftyTwoWeekRange": "38.92 65.70",
+      "marketCap": {
+        "display": "2.716B",
+        "raw": "2.716B"
+      },
+      "name": "Vicor Corporation",
+      "peRatio": "41.42",
+      "price": {
+        "display": "60.47",
+        "raw": 60.47
+      },
+      "symbol": "VICR",
+      "volume": {
+        "display": "591,000",
+        "raw": "591,000"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "6.866M",
+        "raw": "6.866M"
+      },
+      "change": {
+        "display": "+0.65",
+        "raw": 0.65
+      },
+      "changePercent": {
+        "display": "+5.45%",
+        "raw": 5.44845
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+11.08%",
+        "raw": "+11.08"
+      },
+      "fiftyTwoWeekRange": "6.94 12.84",
+      "marketCap": {
+        "display": "27.357B",
+        "raw": "27.357B"
+      },
+      "name": "ASE Technology Holding Co., Ltd.",
+      "peRatio": "25.67",
+      "price": {
+        "display": "12.58",
+        "raw": 12.58
+      },
+      "symbol": "ASX",
+      "volume": {
+        "display": "15.997M",
+        "raw": "15.997M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "8.782M",
+        "raw": "8.782M"
+      },
+      "change": {
+        "display": "+2.61",
+        "raw": 2.6100006
+      },
+      "changePercent": {
+        "display": "+5.18%",
+        "raw": 5.182686
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-27.27%",
+        "raw": "-27.27"
+      },
+      "fiftyTwoWeekRange": "31.04 76.06",
+      "marketCap": {
+        "display": "21.663B",
+        "raw": "21.663B"
+      },
+      "name": "ON Semiconductor Corporation",
+      "peRatio": "50.45",
+      "price": {
+        "display": "52.97",
+        "raw": 52.97
+      },
+      "symbol": "ON",
+      "volume": {
+        "display": "11.115M",
+        "raw": "11.115M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "227,140",
+        "raw": "227,140"
+      },
+      "change": {
+        "display": "+4.18",
+        "raw": 4.18
+      },
+      "changePercent": {
+        "display": "+5.14%",
+        "raw": 5.13955
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-6.35%",
+        "raw": "-6.35"
+      },
+      "fiftyTwoWeekRange": "72.68 101.74",
+      "marketCap": {
+        "display": "17.964B",
+        "raw": "17.964B"
+      },
+      "name": "Coca-Cola FEMSA, S.A.B. de C.V.",
+      "peRatio": "14.06",
+      "price": {
+        "display": "85.51",
+        "raw": 85.51
+      },
+      "symbol": "KOF",
+      "volume": {
+        "display": "234,039",
+        "raw": "234,039"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "12.215M",
+        "raw": "12.215M"
+      },
+      "change": {
+        "display": "+1.14",
+        "raw": 1.1399994
+      },
+      "changePercent": {
+        "display": "+5.14%",
+        "raw": 5.1351323
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-82.13%",
+        "raw": "-82.13"
+      },
+      "fiftyTwoWeekRange": "10.42 138.81",
+      "marketCap": {
+        "display": "2.443B",
+        "raw": "2.443B"
+      },
+      "name": "Sarepta Therapeutics, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "23.34",
+        "raw": 23.34
+      },
+      "symbol": "SRPT",
+      "volume": {
+        "display": "6.038M",
+        "raw": "6.038M"
+      }
+    }
+  ],
+  "timestamp": "2025-10-16T22:17:26.563Z",
+  "totalStocks": 25,
+  "url": "https://finance.yahoo.com/markets/stocks/gainers/"
+}
