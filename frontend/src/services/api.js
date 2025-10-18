@@ -1,11 +1,46 @@
 // Centralized API service with retry logic and error handling
 class ApiService {
   constructor() {
-    this.baseURL = process.env.NODE_ENV === 'production' 
-      ? 'https://affect-fund-backend.onrender.com' 
+    this.baseURL = process.env.NODE_ENV === 'production'
+      ? 'https://affect-fund-backend.onrender.com'
       : 'http://localhost:5001'
     this.retryAttempts = 3
     this.retryDelay = 1000 // 1 second
+
+    // Get tokens from localStorage
+    this.accessToken = localStorage.getItem('accessToken')
+    this.refreshToken = localStorage.getItem('refreshToken')
+  }
+
+  // Set authentication tokens
+  setTokens(accessToken, refreshToken) {
+    this.accessToken = accessToken
+    this.refreshToken = refreshToken
+    localStorage.setItem('accessToken', accessToken)
+    if (refreshToken) {
+      localStorage.setItem('refreshToken', refreshToken)
+    }
+  }
+
+  // Clear authentication tokens
+  clearTokens() {
+    this.accessToken = null
+    this.refreshToken = null
+    localStorage.removeItem('accessToken')
+    localStorage.removeItem('refreshToken')
+  }
+
+  // Get authentication headers
+  getAuthHeaders() {
+    const headers = {
+      'Content-Type': 'application/json'
+    }
+
+    if (this.accessToken) {
+      headers['Authorization'] = `Bearer ${this.accessToken}`
+    }
+
+    return headers
   }
 
   // Generic fetch with retry logic
@@ -14,7 +49,7 @@ class ApiService {
       const response = await fetch(url, {
         ...options,
         headers: {
-          'Content-Type': 'application/json',
+          ...this.getAuthHeaders(),
           ...options.headers,
         },
       })
@@ -26,14 +61,14 @@ class ApiService {
       return response
     } catch (error) {
       console.warn(`API call failed (attempt ${attempt}/${this.retryAttempts}):`, error.message)
-      
+
       if (attempt < this.retryAttempts) {
         // Exponential backoff
         const delay = this.retryDelay * Math.pow(2, attempt - 1)
         await new Promise(resolve => setTimeout(resolve, delay))
         return this.fetchWithRetry(url, options, attempt + 1)
       }
-      
+
       throw error
     }
   }
@@ -160,6 +195,182 @@ class ApiService {
     } catch (error) {
       console.error(`Failed to fetch Yahoo gainers file ${filename}:`, error)
       throw new Error(`Unable to load market gainers data for ${filename}`)
+    }
+  }
+
+  // =========================================
+  // PHASE 1: NEW ANALYSIS ENDPOINTS
+  // =========================================
+
+
+
+  // AI Predictions (Free)
+  async generateAIPrediction(symbol, timeframe = '7d') {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/predictions/ai/${symbol}?timeframe=${timeframe}`)
+      return await response.json()
+    } catch (error) {
+      console.error(`Failed to generate AI prediction for ${symbol}:`, error)
+      throw error // Re-throw to preserve status codes
+    }
+  }
+
+  async generateMultipleAIPredictions(symbols, timeframe = '7d') {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/predictions/ai/batch`, {
+        method: 'POST',
+        body: JSON.stringify({ symbols, timeframe })
+      })
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to generate AI predictions for multiple symbols:', error)
+      throw error // Re-throw to preserve status codes
+    }
+  }
+
+  // Comprehensive Financial Analysis
+  async generateComprehensiveAnalysis(query, options = {}) {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/analysis/comprehensive`, {
+        method: 'POST',
+        body: JSON.stringify({ query, options })
+      })
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to generate comprehensive analysis:', error)
+      throw error // Re-throw to preserve status codes
+    }
+  }
+
+  // Data Source Statistics
+  async getDataSourceStats() {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/data/stats`)
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to get data source statistics:', error)
+      throw error
+    }
+  }
+
+  // Load All Data Sources (for debugging)
+  async loadAllDataSources() {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/data/all`)
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to load all data sources:', error)
+      throw error
+    }
+  }
+
+  // =========================================
+  // AUTHENTICATION ENDPOINTS
+  // =========================================
+
+  // Request passwordless login
+  async requestLogin(email) {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/auth/request-login`, {
+        method: 'POST',
+        body: JSON.stringify({ email })
+      })
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to request login:', error)
+      throw error
+    }
+  }
+
+  // Verify auth token and exchange for JWT
+  async verifyToken(token) {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/auth/verify-token`, {
+        method: 'POST',
+        body: JSON.stringify({ token })
+      })
+      const result = await response.json()
+
+      if (result.success) {
+        this.setTokens(result.accessToken, result.refreshToken)
+      }
+
+      return result
+    } catch (error) {
+      console.error('Failed to verify token:', error)
+
+      // Provide more specific error messages
+      if (error.message.includes('401')) {
+        throw new Error('Invalid or expired authentication token. Please request a new login link.')
+      } else if (error.message.includes('400')) {
+        throw new Error('Invalid token format. Please request a new login link.')
+      } else if (error.message.includes('429')) {
+        throw new Error('Too many authentication attempts. Please wait a moment before trying again.')
+      } else {
+        throw new Error('Authentication failed. Please try requesting a new login link.')
+      }
+    }
+  }
+
+  // Refresh access token
+  async refreshAccessToken() {
+    try {
+      if (!this.refreshToken) {
+        throw new Error('No refresh token available')
+      }
+
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/auth/refresh`, {
+        method: 'POST',
+        body: JSON.stringify({ refreshToken: this.refreshToken })
+      })
+      const result = await response.json()
+
+      if (result.success) {
+        this.setTokens(result.accessToken, this.refreshToken)
+      }
+
+      return result
+    } catch (error) {
+      console.error('Failed to refresh token:', error)
+      this.clearTokens()
+      throw error
+    }
+  }
+
+  // Verify current token status
+  async verifyTokenStatus() {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/auth/verify`)
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to verify token status:', error)
+
+      // If it's a 401 error, the token is invalid/expired
+      if (error.message.includes('401')) {
+        this.clearTokens()
+        throw new Error('Authentication token expired. Please log in again.')
+      }
+
+      throw error
+    }
+  }
+
+  // Check if user is authenticated
+  isAuthenticated() {
+    return !!this.accessToken
+  }
+
+  // Get current user email from token
+  getUserEmail() {
+    try {
+      if (!this.accessToken) return null
+
+      // Decode JWT token (without verification for display purposes)
+      const payload = JSON.parse(atob(this.accessToken.split('.')[1]))
+      return payload.email
+    } catch (error) {
+      console.error('Failed to decode token:', error)
+      return null
     }
   }
 }

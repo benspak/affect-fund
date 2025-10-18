@@ -77,7 +77,9 @@ import {
   FaExclamationTriangle,
   FaExternalLinkAlt,
   FaBars,
-  FaArrowDown
+  FaArrowDown,
+  FaCrown,
+  FaNewspaper
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
 
@@ -95,6 +97,7 @@ const CoinTelegraphNews = lazy(() => import('./pages/CoinTelegraphNews'))
 const HackerNoonFinance = lazy(() => import('./pages/HackerNoonFinance'))
 const LinkedInNews = lazy(() => import('./pages/LinkedInNews'))
 const YahooGainers = lazy(() => import('./pages/YahooGainers'))
+const AIPredictions = lazy(() => import('./pages/AIPredictions'))
 
 // Loading fallback component for lazy-loaded pages
 function PageLoadingFallback() {
@@ -392,6 +395,18 @@ function HomePage() {
                 to="/news"
               >
                 News Hub
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#FFD700"
+                color="#FFD700"
+                _hover={{ bg: "#FFD700", color: "black" }}
+                as={RouterLink}
+                to="/ai-predictions"
+                leftIcon={<FaCrown />}
+              >
+                AI Predictions
               </Button>
               <Button
                 variant="outline"
@@ -859,6 +874,55 @@ function HomePage() {
 
       <Divider borderColor="#2a2a2a" />
 
+      {/* Phase 1: New Analysis Features */}
+      <Container maxW="7xl" py={12}>
+        <VStack spacing={8}>
+          <VStack spacing={3} textAlign="center">
+            <Heading size="xl" color="white">
+              Advanced Market Analysis
+            </Heading>
+            <Text fontSize="md" color="gray.400" maxW="3xl">
+              New AI-powered analysis tools to help you make informed investment decisions
+            </Text>
+          </VStack>
+
+          <SimpleGrid columns={{ base: 1, md: 1 }} spacing={6} w="full">
+
+            <Card bg="linear-gradient(135deg, #1a1a1a 0%, #2d1b69 100%)" borderRadius="xl" border="2px solid" borderColor="#FFD700">
+              <CardBody>
+                <VStack spacing={4}>
+                  <HStack spacing={2}>
+                    <Icon as={FaRobot} boxSize={10} color="#FFD700" />
+                    <Icon as={FaCrown} boxSize={6} color="#FFD700" />
+                  </HStack>
+                  <Heading size="md" color="white">AI Price Predictions</Heading>
+                  <Text color="gray.300" fontSize="sm" textAlign="center">
+                    Premium AI-powered price predictions combining momentum patterns and technical analysis
+                  </Text>
+                  <VStack spacing={2} w="full">
+                    <Badge colorScheme="yellow" variant="solid" fontSize="sm">PREMIUM</Badge>
+                    <Button
+                      size="sm"
+                      bg="#FFD700"
+                      color="black"
+                      _hover={{ bg: "#FFA500" }}
+                      as={RouterLink}
+                      to="/ai-predictions"
+                      w="full"
+                      leftIcon={<FaCrown />}
+                    >
+                      AI Predictions
+                    </Button>
+                  </VStack>
+                </VStack>
+              </CardBody>
+            </Card>
+          </SimpleGrid>
+        </VStack>
+      </Container>
+
+      <Divider borderColor="#2a2a2a" />
+
       {/* Investment Strategy */}
       <Container maxW="7xl" py={12}>
         <VStack spacing={8}>
@@ -1030,6 +1094,7 @@ function App() {
           <Route path="/news/hackernoon-finance" element={<HackerNoonFinance />} />
           <Route path="/news/linkedin" element={<LinkedInNews />} />
           <Route path="/news/yahoo-gainers" element={<YahooGainers />} />
+          <Route path="/ai-predictions" element={<AIPredictions />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/risk-disclosures" element={<RiskDisclosures />} />
