@@ -45,18 +45,15 @@ const YahooGainers = () => {
   useEffect(() => {
     const fetchAllGainersData = async () => {
       try {
-        // First, get the list of available files from the API
+        // Get the list of available files from the API
         const { files: availableFiles } = await apiService.getYahooGainersList();
 
-        // Use available files or fallback to known files
-        const knownFiles = availableFiles.length > 0 ? availableFiles : [
-          'yahoo-gainers-2025-10-15.json',
-          'yahoo-gainers-2025-10-14.json',
-          'yahoo-gainers-2025-10-13.json',
-          'yahoo-gainers-2025-10-12.json'
-        ];
+        if (!availableFiles || availableFiles.length === 0) {
+          throw new Error('No gainers files available');
+        }
 
-        const fetchPromises = knownFiles.map(async (filename) => {
+        // Fetch all available files
+        const fetchPromises = availableFiles.map(async (filename) => {
           try {
             const data = await apiService.getYahooGainers(filename);
             // Extract date from filename
@@ -116,7 +113,7 @@ const YahooGainers = () => {
   };
 
   const copyPrompt = () => {
-    const prompt = `Analyze the Yahoo Finance top gainers data. Identify which stocks show strong momentum and potential for continued growth. Look for patterns in sectors, market caps, and performance metrics. Provide investment insights and recommendations based on the data.`;
+    const prompt = `Analyze the Yahoo Finance top gainers data across multiple trading days. Identify which stocks show consistent momentum and potential for continued growth. Look for patterns in sectors, market caps, and performance metrics over time. Compare daily performance to spot recurring winners and emerging trends. Provide investment insights and recommendations based on the historical data patterns.`;
     navigator.clipboard.writeText(prompt);
   };
 
@@ -379,8 +376,8 @@ const YahooGainers = () => {
             </Heading>
 
             <Text fontSize="lg" color="gray.300" textAlign="center" maxW="3xl">
-              Real-time tracking of the biggest stock market winners. Discover which stocks are making major moves
-              and identify potential investment opportunities based on market momentum.
+              Comprehensive tracking of the biggest stock market winners across multiple trading days. Discover which stocks are making major moves
+              and identify potential investment opportunities based on market momentum and historical performance patterns.
             </Text>
 
             <HStack spacing={4} flexWrap="wrap" justify="center">
@@ -420,7 +417,7 @@ const YahooGainers = () => {
                     AI Market Analysis Prompt
                   </Heading>
                   <Text fontSize="sm" color="gray.300">
-                    Use this prompt with AI tools like ChatGPT or Claude to analyze the Yahoo Gainers data for investment insights:
+                    Use this prompt with AI tools like ChatGPT or Claude to analyze the Yahoo Gainers data across multiple trading days for investment insights:
                   </Text>
                   <Box
                     bg="#121212"
@@ -431,7 +428,7 @@ const YahooGainers = () => {
                     w="full"
                   >
                     <Text fontSize="sm" color="gray.200" fontFamily="mono">
-                      Analyze the Yahoo Finance top gainers data. Identify which stocks show strong momentum and potential for continued growth. Look for patterns in sectors, market caps, and performance metrics. Provide investment insights and recommendations based on the data.
+                      Analyze the Yahoo Finance top gainers data across multiple trading days. Identify which stocks show consistent momentum and potential for continued growth. Look for patterns in sectors, market caps, and performance metrics over time. Compare daily performance to spot recurring winners and emerging trends. Provide investment insights and recommendations based on the historical data patterns.
                     </Text>
                   </Box>
                   <Button

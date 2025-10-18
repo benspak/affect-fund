@@ -1,0 +1,858 @@
+{
+  "source": "Yahoo Finance - Top Gainers",
+  "stocks": [
+    {
+      "avgVolume3M": {
+        "display": "4.543M",
+        "raw": "4.543M"
+      },
+      "change": {
+        "display": "+3.38",
+        "raw": 3.38
+      },
+      "changePercent": {
+        "display": "+28.31%",
+        "raw": 28.3082
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-12.61%",
+        "raw": "-12.61"
+      },
+      "fiftyTwoWeekRange": "9.50 23.58",
+      "marketCap": {
+        "display": "2.481B",
+        "raw": "2.481B"
+      },
+      "name": "Liberty Energy Inc.",
+      "peRatio": "13.56",
+      "price": {
+        "display": "15.32",
+        "raw": 15.32
+      },
+      "symbol": "LBRT",
+      "volume": {
+        "display": "26.078M",
+        "raw": "26.078M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "378,846",
+        "raw": "378,846"
+      },
+      "change": {
+        "display": "+15.58",
+        "raw": 15.58
+      },
+      "changePercent": {
+        "display": "+20.95%",
+        "raw": 20.9521
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+77.15%",
+        "raw": "+77.15"
+      },
+      "fiftyTwoWeekRange": "30.82 95.95",
+      "marketCap": {
+        "display": "3.127B",
+        "raw": "3.127B"
+      },
+      "name": "Disc Medicine, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "89.94",
+        "raw": 89.94
+      },
+      "symbol": "IRON",
+      "volume": {
+        "display": "2.244M",
+        "raw": "2.244M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "735,656",
+        "raw": "735,656"
+      },
+      "change": {
+        "display": "+27.28",
+        "raw": 27.28
+      },
+      "changePercent": {
+        "display": "+16.77%",
+        "raw": 16.766
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+159.80%",
+        "raw": "+159.80"
+      },
+      "fiftyTwoWeekRange": "26.70 205.89",
+      "marketCap": {
+        "display": "3.999B",
+        "raw": "3.999B"
+      },
+      "name": "Praxis Precision Medicines, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "189.99",
+        "raw": 189.99
+      },
+      "symbol": "PRAX",
+      "volume": {
+        "display": "4.422M",
+        "raw": "4.422M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.047M",
+        "raw": "2.047M"
+      },
+      "change": {
+        "display": "+4.42",
+        "raw": 4.42
+      },
+      "changePercent": {
+        "display": "+8.90%",
+        "raw": 8.89694
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+13.30%",
+        "raw": "+13.30"
+      },
+      "fiftyTwoWeekRange": "29.17 62.40",
+      "marketCap": {
+        "display": "10.113B",
+        "raw": "10.113B"
+      },
+      "name": "Revolution Medicines, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "54.10",
+        "raw": 54.1
+      },
+      "symbol": "RVMD",
+      "volume": {
+        "display": "4.557M",
+        "raw": "4.557M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "248,335",
+        "raw": "248,335"
+      },
+      "change": {
+        "display": "+1.99",
+        "raw": 1.99
+      },
+      "changePercent": {
+        "display": "+8.60%",
+        "raw": 8.59983
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-89.20%",
+        "raw": "-89.20"
+      },
+      "fiftyTwoWeekRange": "20.14 960.00",
+      "marketCap": {
+        "display": "72.016M",
+        "raw": "72.016M"
+      },
+      "name": "Next Technology Holding Inc.",
+      "peRatio": "0.06",
+      "price": {
+        "display": "25.13",
+        "raw": 25.13
+      },
+      "symbol": "NXTT",
+      "volume": {
+        "display": "61,541",
+        "raw": "61,541"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "28.31M",
+        "raw": "28.31M"
+      },
+      "change": {
+        "display": "+1.18",
+        "raw": 1.18
+      },
+      "changePercent": {
+        "display": "+8.36%",
+        "raw": 8.36287
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-33.29%",
+        "raw": "-33.29"
+      },
+      "fiftyTwoWeekRange": "14.05 25.17",
+      "marketCap": {
+        "display": "29.343B",
+        "raw": "29.343B"
+      },
+      "name": "Kenvue Inc.",
+      "peRatio": "20.39",
+      "price": {
+        "display": "15.29",
+        "raw": 15.29
+      },
+      "symbol": "KVUE",
+      "volume": {
+        "display": "48.755M",
+        "raw": "48.755M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "13.698M",
+        "raw": "13.698M"
+      },
+      "change": {
+        "display": "+1.44",
+        "raw": 1.44
+      },
+      "changePercent": {
+        "display": "+7.42%",
+        "raw": 7.41504
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+209.04%",
+        "raw": "+209.04"
+      },
+      "fiftyTwoWeekRange": "1.23 32.15",
+      "marketCap": {
+        "display": "2.261B",
+        "raw": "2.261B"
+      },
+      "name": "Critical Metals Corp.",
+      "peRatio": "--",
+      "price": {
+        "display": "20.86",
+        "raw": 20.86
+      },
+      "symbol": "CRML",
+      "volume": {
+        "display": "36.705M",
+        "raw": "36.705M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.563M",
+        "raw": "2.563M"
+      },
+      "change": {
+        "display": "+23.50",
+        "raw": 23.5
+      },
+      "changePercent": {
+        "display": "+7.27%",
+        "raw": 7.27284
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+28.03%",
+        "raw": "+28.03"
+      },
+      "fiftyTwoWeekRange": "220.43 349.19",
+      "marketCap": {
+        "display": "238.821B",
+        "raw": "238.821B"
+      },
+      "name": "American Express Company",
+      "peRatio": "23.26",
+      "price": {
+        "display": "346.62",
+        "raw": 346.62
+      },
+      "symbol": "AXP",
+      "volume": {
+        "display": "6.399M",
+        "raw": "6.399M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "733,675",
+        "raw": "733,675"
+      },
+      "change": {
+        "display": "+4.83",
+        "raw": 4.83
+      },
+      "changePercent": {
+        "display": "+6.82%",
+        "raw": 6.81818
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-19.06%",
+        "raw": "-19.06"
+      },
+      "fiftyTwoWeekRange": "59.44 116.49",
+      "marketCap": {
+        "display": "4.277B",
+        "raw": "4.277B"
+      },
+      "name": "Champion Homes, Inc.",
+      "peRatio": "20.12",
+      "price": {
+        "display": "75.67",
+        "raw": 75.67
+      },
+      "symbol": "SKY",
+      "volume": {
+        "display": "1.458M",
+        "raw": "1.458M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "458,132",
+        "raw": "458,132"
+      },
+      "change": {
+        "display": "+0.94",
+        "raw": 0.940001
+      },
+      "changePercent": {
+        "display": "+6.54%",
+        "raw": 6.54141
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+100.66%",
+        "raw": "+100.66"
+      },
+      "fiftyTwoWeekRange": "6.68 15.31",
+      "marketCap": {
+        "display": "19.657B",
+        "raw": "19.657B"
+      },
+      "name": "Korea Electric Power Corporation",
+      "peRatio": "4.41",
+      "price": {
+        "display": "15.31",
+        "raw": 15.31
+      },
+      "symbol": "KEP",
+      "volume": {
+        "display": "739,626",
+        "raw": "739,626"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.188M",
+        "raw": "2.188M"
+      },
+      "change": {
+        "display": "+2.90",
+        "raw": 2.9
+      },
+      "changePercent": {
+        "display": "+5.94%",
+        "raw": 5.94263
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-20.91%",
+        "raw": "-20.91"
+      },
+      "fiftyTwoWeekRange": "39.28 82.68",
+      "marketCap": {
+        "display": "10.665B",
+        "raw": "10.665B"
+      },
+      "name": "Jefferies Financial Group Inc.",
+      "peRatio": "17.95",
+      "price": {
+        "display": "51.70",
+        "raw": 51.7
+      },
+      "symbol": "JEF",
+      "volume": {
+        "display": "7.205M",
+        "raw": "7.205M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.764M",
+        "raw": "1.764M"
+      },
+      "change": {
+        "display": "+2.74",
+        "raw": 2.74
+      },
+      "changePercent": {
+        "display": "+5.84%",
+        "raw": 5.83848
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+0.47%",
+        "raw": "+0.47"
+      },
+      "fiftyTwoWeekRange": "39.32 63.22",
+      "marketCap": {
+        "display": "7.332B",
+        "raw": "7.332B"
+      },
+      "name": "Zions Bancorporation, National Association",
+      "peRatio": "9.06",
+      "price": {
+        "display": "49.67",
+        "raw": 49.67
+      },
+      "symbol": "ZION",
+      "volume": {
+        "display": "8.958M",
+        "raw": "8.958M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "258,523",
+        "raw": "258,523"
+      },
+      "change": {
+        "display": "+3.82",
+        "raw": 3.82
+      },
+      "changePercent": {
+        "display": "+5.81%",
+        "raw": 5.80547
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-33.60%",
+        "raw": "-33.60"
+      },
+      "fiftyTwoWeekRange": "64.29 108.76",
+      "marketCap": {
+        "display": "3.55B",
+        "raw": "3.55B"
+      },
+      "name": "Cohen & Steers, Inc.",
+      "peRatio": "21.82",
+      "price": {
+        "display": "69.62",
+        "raw": 69.62
+      },
+      "symbol": "CNS",
+      "volume": {
+        "display": "580,869",
+        "raw": "580,869"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.228M",
+        "raw": "1.228M"
+      },
+      "change": {
+        "display": "+1.57",
+        "raw": 1.57
+      },
+      "changePercent": {
+        "display": "+5.67%",
+        "raw": 5.66992
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-5.25%",
+        "raw": "-5.25"
+      },
+      "fiftyTwoWeekRange": "13.45 32.67",
+      "marketCap": {
+        "display": "2.564B",
+        "raw": "2.564B"
+      },
+      "name": "IDEAYA Biosciences, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "29.26",
+        "raw": 29.26
+      },
+      "symbol": "IDYA",
+      "volume": {
+        "display": "3.568M",
+        "raw": "3.568M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.173M",
+        "raw": "2.173M"
+      },
+      "change": {
+        "display": "+0.95",
+        "raw": 0.950001
+      },
+      "changePercent": {
+        "display": "+5.52%",
+        "raw": 5.51685
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+10.25%",
+        "raw": "+10.25"
+      },
+      "fiftyTwoWeekRange": "13.51 19.40",
+      "marketCap": {
+        "display": "3.61B",
+        "raw": "3.61B"
+      },
+      "name": "Eastern Bankshares, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "18.17",
+        "raw": 18.17
+      },
+      "symbol": "EBC",
+      "volume": {
+        "display": "5.401M",
+        "raw": "5.401M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "311,696",
+        "raw": "311,696"
+      },
+      "change": {
+        "display": "+12.20",
+        "raw": 12.2
+      },
+      "changePercent": {
+        "display": "+5.46%",
+        "raw": 5.46326
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+17.41%",
+        "raw": "+17.41"
+      },
+      "fiftyTwoWeekRange": "189.01 326.04",
+      "marketCap": {
+        "display": "8.444B",
+        "raw": "8.444B"
+      },
+      "name": "AppFolio, Inc.",
+      "peRatio": "42.59",
+      "price": {
+        "display": "235.51",
+        "raw": 235.51
+      },
+      "symbol": "APPF",
+      "volume": {
+        "display": "435,174",
+        "raw": "435,174"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "5.343M",
+        "raw": "5.343M"
+      },
+      "change": {
+        "display": "+7.08",
+        "raw": 7.08
+      },
+      "changePercent": {
+        "display": "+5.19%",
+        "raw": 5.18567
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+259.65%",
+        "raw": "+259.65"
+      },
+      "fiftyTwoWeekRange": "29.09 176.70",
+      "marketCap": {
+        "display": "24.844B",
+        "raw": "24.844B"
+      },
+      "name": "Credo Technology Group Holding Ltd",
+      "peRatio": "199.46",
+      "price": {
+        "display": "143.61",
+        "raw": 143.61
+      },
+      "symbol": "CRDO",
+      "volume": {
+        "display": "6.182M",
+        "raw": "6.182M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "16,226",
+        "raw": "16,226"
+      },
+      "change": {
+        "display": "+1.11",
+        "raw": 1.10925
+      },
+      "changePercent": {
+        "display": "+4.70%",
+        "raw": 4.69809
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+29.36%",
+        "raw": "+29.36"
+      },
+      "fiftyTwoWeekRange": "16.60 28.00",
+      "marketCap": {
+        "display": "3.457B",
+        "raw": "3.457B"
+      },
+      "name": "Embotelladora Andina S.A.",
+      "peRatio": "15.55",
+      "price": {
+        "display": "24.72",
+        "raw": 24.72
+      },
+      "symbol": "AKO-B",
+      "volume": {
+        "display": "20,695",
+        "raw": "20,695"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "9.243M",
+        "raw": "9.243M"
+      },
+      "change": {
+        "display": "+0.95",
+        "raw": 0.950001
+      },
+      "changePercent": {
+        "display": "+4.60%",
+        "raw": 4.60049
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-3.96%",
+        "raw": "-3.96"
+      },
+      "fiftyTwoWeekRange": "16.99 29.29",
+      "marketCap": {
+        "display": "8.015B",
+        "raw": "8.015B"
+      },
+      "name": "The Gap, Inc.",
+      "peRatio": "9.31",
+      "price": {
+        "display": "21.60",
+        "raw": 21.6
+      },
+      "symbol": "GAP",
+      "volume": {
+        "display": "12.308M",
+        "raw": "12.308M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.47M",
+        "raw": "2.47M"
+      },
+      "change": {
+        "display": "+6.93",
+        "raw": 6.92999
+      },
+      "changePercent": {
+        "display": "+4.43%",
+        "raw": 4.42528
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+77.11%",
+        "raw": "+77.11"
+      },
+      "fiftyTwoWeekRange": "70.60 199.86",
+      "marketCap": {
+        "display": "21.803B",
+        "raw": "21.803B"
+      },
+      "name": "Futu Holdings Limited",
+      "peRatio": "22.59",
+      "price": {
+        "display": "163.53",
+        "raw": 163.53
+      },
+      "symbol": "FUTU",
+      "volume": {
+        "display": "3.514M",
+        "raw": "3.514M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.284M",
+        "raw": "2.284M"
+      },
+      "change": {
+        "display": "+0.63",
+        "raw": 0.63
+      },
+      "changePercent": {
+        "display": "+4.42%",
+        "raw": 4.41795
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+177.80%",
+        "raw": "+177.80"
+      },
+      "fiftyTwoWeekRange": "5.08 16.70",
+      "marketCap": {
+        "display": "2.203B",
+        "raw": "2.203B"
+      },
+      "name": "Alphatec Holdings, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "14.89",
+        "raw": 14.89
+      },
+      "symbol": "ATEC",
+      "volume": {
+        "display": "2.195M",
+        "raw": "2.195M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "849,323",
+        "raw": "849,323"
+      },
+      "change": {
+        "display": "+0.44",
+        "raw": 0.44
+      },
+      "changePercent": {
+        "display": "+4.40%",
+        "raw": 4.4
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+28.10%",
+        "raw": "+28.10"
+      },
+      "fiftyTwoWeekRange": "6.05 10.50",
+      "marketCap": {
+        "display": "2.653B",
+        "raw": "2.653B"
+      },
+      "name": "Ermenegildo Zegna N.V.",
+      "peRatio": "23.20",
+      "price": {
+        "display": "10.44",
+        "raw": 10.44
+      },
+      "symbol": "ZGN",
+      "volume": {
+        "display": "1.13M",
+        "raw": "1.13M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "7.195M",
+        "raw": "7.195M"
+      },
+      "change": {
+        "display": "+0.90",
+        "raw": 0.9
+      },
+      "changePercent": {
+        "display": "+4.39%",
+        "raw": 4.38596
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+69.73%",
+        "raw": "+69.73"
+      },
+      "fiftyTwoWeekRange": "8.02 21.76",
+      "marketCap": {
+        "display": "10.642B",
+        "raw": "10.642B"
+      },
+      "name": "Elanco Animal Health Incorporated",
+      "peRatio": "24.34",
+      "price": {
+        "display": "21.42",
+        "raw": 21.42
+      },
+      "symbol": "ELAN",
+      "volume": {
+        "display": "5.335M",
+        "raw": "5.335M"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "864,420",
+        "raw": "864,420"
+      },
+      "change": {
+        "display": "+10.77",
+        "raw": 10.77
+      },
+      "changePercent": {
+        "display": "+4.37%",
+        "raw": 4.37325
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-30.24%",
+        "raw": "-30.24"
+      },
+      "fiftyTwoWeekRange": "204.00 388.14",
+      "marketCap": {
+        "display": "7.178B",
+        "raw": "7.178B"
+      },
+      "name": "Wingstop Inc.",
+      "peRatio": "42.91",
+      "price": {
+        "display": "257.04",
+        "raw": 257.04
+      },
+      "symbol": "WING",
+      "volume": {
+        "display": "883,419",
+        "raw": "883,419"
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "612,979",
+        "raw": "612,979"
+      },
+      "change": {
+        "display": "+3.78",
+        "raw": 3.78
+      },
+      "changePercent": {
+        "display": "+4.36%",
+        "raw": 4.35735
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-33.18%",
+        "raw": "-33.18"
+      },
+      "fiftyTwoWeekRange": "85.58 150.21",
+      "marketCap": {
+        "display": "6.348B",
+        "raw": "6.348B"
+      },
+      "name": "Churchill Downs Incorporated",
+      "peRatio": "15.64",
+      "price": {
+        "display": "90.53",
+        "raw": 90.53
+      },
+      "symbol": "CHDN",
+      "volume": {
+        "display": "876,368",
+        "raw": "876,368"
+      }
+    }
+  ],
+  "timestamp": "2025-10-18T02:36:43.274Z",
+  "totalStocks": 25,
+  "url": "https://finance.yahoo.com/markets/stocks/gainers/"
+}
