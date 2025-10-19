@@ -12,7 +12,9 @@
     "update-portfolio": "node update-portfolio-prices.js",
     "portfolio-info": "node portfolio-info.js",
     "test:finnhub": "node test-finnhub.js",
-    "test:ai-prediction": "node -e \"import('./services/aiPredictionService.js').then(m => m.testAIPrediction())\""
+    "test:ai-prediction": "node -e \"import('./services/aiPredictionService.js').then(m => m.testAIPrediction())\"",
+    "daily": "node run-daily.js",
+    "analyze": "node analyze-stock-performance.js"
   },
   "dependencies": {
     "axios": "^1.12.2",

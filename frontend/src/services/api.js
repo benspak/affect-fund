@@ -198,6 +198,37 @@ class ApiService {
     }
   }
 
+  // Top performers endpoints
+  async getTop50PercentAssetPerformers() {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/data/top-50-percent-asset-performers`)
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to fetch top 50% asset performers:', error)
+      throw new Error('Unable to load top asset performers')
+    }
+  }
+
+  async getTop50PercentPortfolioPerformers() {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/data/top-50-percent-portfolio-performers`)
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to fetch top 50% portfolio performers:', error)
+      throw new Error('Unable to load top portfolio performers')
+    }
+  }
+
+  async getTopPerformers() {
+    try {
+      const response = await this.fetchWithRetry(`${this.baseURL}/api/data/top-performers`)
+      return await response.json()
+    } catch (error) {
+      console.error('Failed to fetch combined top performers:', error)
+      throw new Error('Unable to load combined top performers')
+    }
+  }
+
   // =========================================
   // PHASE 1: NEW ANALYSIS ENDPOINTS
   // =========================================

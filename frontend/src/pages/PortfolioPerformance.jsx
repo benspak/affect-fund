@@ -56,16 +56,19 @@ function PortfolioPerformance() {
   const [sortBy, setSortBy] = useState('performance-desc')
   const [portfolioPerformance, setPortfolioPerformance] = useState(null)
   const [viewMode, setViewMode] = useState('sectors') // 'list' or 'sectors'
+  const [topPortfolioPerformers, setTopPortfolioPerformers] = useState([])
 
   useEffect(() => {
     // Load both portfolio prices with error handling
     Promise.all([
       apiService.getPortfolioCurrentPrices(),
-      apiService.getPortfolioPricesAtStart()
+      apiService.getPortfolioPricesAtStart(),
+      apiService.getTop50PercentPortfolioPerformers()
     ])
-      .then(([current, inception]) => {
+      .then(([current, inception, topPerformersData]) => {
         setCurrentAssets(current)
         setInceptionAssets(inception)
+        setTopPortfolioPerformers(topPerformersData)
 
         // Calculate individual asset performance
         const assetsWithPerformance = calculateAssetPerformance(current, inception)
@@ -81,6 +84,7 @@ function PortfolioPerformance() {
         setInceptionAssets([])
         setFilteredAssets([])
         setPortfolioPerformance(null)
+        setTopPortfolioPerformers([])
       })
   }, [])
 
@@ -603,6 +607,130 @@ function PortfolioPerformance() {
           </Card>
         )}
       </Container>
+
+      {/* Top Portfolio Performers Section */}
+      {topPortfolioPerformers.length > 0 && (
+        <>
+          <Container maxW="7xl" pb={8}>
+            <VStack spacing={6} align="stretch">
+              <VStack spacing={2} textAlign="center">
+                <Heading
+                  as="h2"
+                  size="2xl"
+                  bgGradient="linear(to-r, #1DB954, #1ed760)"
+                  bgClip="text"
+                  fontWeight="bold"
+                >
+                  🏆 Top Portfolio Performers
+                </Heading>
+                <Text fontSize="lg" color="gray.300" maxW="3xl">
+                  Best performing holdings from your portfolio (top 50% by performance)
+                </Text>
+              </VStack>
+
+              <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6}>
+                {topPortfolioPerformers.slice(0, 9).map((performer, index) => (
+                  <Card
+                    key={index}
+                    bg="linear-gradient(135deg, #1a1a1a 0%, #0d4d2b 100%)"
+                    borderRadius="xl"
+                    border="2px solid"
+                    borderColor="#1DB954"
+                    _hover={{
+                      transform: 'translateY(-4px)',
+                      boxShadow: '0 8px 32px rgba(29, 185, 84, 0.3)'
+                    }}
+                    transition="all 0.3s"
+                  >
+                    <CardBody p={6}>
+                      <VStack spacing={4} align="stretch">
+                        <Flex justify="space-between" align="start">
+                          <VStack align="start" spacing={1} flex="1">
+                            <HStack spacing={2}>
+                              <Text fontSize="2xl" fontWeight="bold" color="white">
+                                #{index + 1}
+                              </Text>
+                              <Heading size="md" color="white" noOfLines={1}>
+                                {performer.symbol}
+                              </Heading>
+                            </HStack>
+                            <Text fontSize="sm" color="gray.400" noOfLines={1}>
+                              {performer.company}
+                            </Text>
+                          </VStack>
+                          <Badge
+                            bg="#1DB954"
+                            color="white"
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize="xs"
+                            fontWeight="bold"
+                          >
+                            💼
+                          </Badge>
+                        </Flex>
+
+                        <Box
+                          bg="rgba(72, 187, 120, 0.1)"
+                          p={4}
+                          borderRadius="lg"
+                          border="1px solid"
+                          borderColor="green.700"
+                        >
+                          <VStack spacing={2}>
+                            <HStack spacing={2}>
+                              <Icon as={FaArrowUp} color="green.400" boxSize={5} />
+                              <Text fontSize="sm" color="gray.300" fontWeight="bold">
+                                Performance
+                              </Text>
+                            </HStack>
+                            <Text fontSize="3xl" color="green.400" fontWeight="bold">
+                              +{performer.percentChange.toFixed(2)}%
+                            </Text>
+                            <HStack spacing={4} fontSize="sm" color="gray.400">
+                              <Text>Start: {formatCurrency(performer.startPrice)}</Text>
+                              <Text>Current: {formatCurrency(performer.currentPrice)}</Text>
+                            </HStack>
+                            <Text fontSize="xl" color="green.400" fontWeight="semibold">
+                              {formatCurrency(performer.priceChange)}
+                            </Text>
+                          </VStack>
+                        </Box>
+
+                        <Box>
+                          <HStack spacing={2} mb={2}>
+                            <Icon as={FaChartLine} color="#1DB954" boxSize={3} />
+                            <Text fontSize="xs" color="gray.500" fontWeight="medium">Investment Thesis</Text>
+                          </HStack>
+                          <Text fontSize="xs" color="gray.400" noOfLines={3}>
+                            {performer.notes}
+                          </Text>
+                        </Box>
+
+                        <HStack spacing={2} pt={2}>
+                          <Icon as={FaClock} color="gray.500" boxSize={3} />
+                          <Text fontSize="xs" color="gray.500">
+                            {formatDate(performer.currentDate)}
+                          </Text>
+                        </HStack>
+                      </VStack>
+                    </CardBody>
+                  </Card>
+                ))}
+              </SimpleGrid>
+
+              {topPortfolioPerformers.length > 9 && (
+                <Text color="gray.400" fontSize="sm" textAlign="center" mt={4}>
+                  Showing top 9 of {topPortfolioPerformers.length} portfolio performers
+                </Text>
+              )}
+            </VStack>
+          </Container>
+
+          <Divider borderColor="#2a2a2a" />
+        </>
+      )}
 
       <Divider borderColor="#2a2a2a" />
 

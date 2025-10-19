@@ -202,6 +202,34 @@ app.get('/api/data/yahoo-gainers', (req, res) => {
   }
 })
 
+// Top performers endpoints
+app.get('/api/data/top-50-percent-asset-performers', (req, res) => {
+  const data = readJsonFile('top_50_percent_asset_performers.json')
+  if (data) {
+    res.json(data)
+  } else {
+    res.status(404).json({ error: 'Top 50% asset performers data not found' })
+  }
+})
+
+app.get('/api/data/top-50-percent-portfolio-performers', (req, res) => {
+  const data = readJsonFile('top_50_percent_portfolio_performers.json')
+  if (data) {
+    res.json(data)
+  } else {
+    res.status(404).json({ error: 'Top 50% portfolio performers data not found' })
+  }
+})
+
+app.get('/api/data/top-performers', (req, res) => {
+  const data = readJsonFile('top_performers.json')
+  if (data) {
+    res.json(data)
+  } else {
+    res.status(404).json({ error: 'Combined top performers data not found' })
+  }
+})
+
 // =========================================
 // AUTHENTICATION ENDPOINTS
 // =========================================
