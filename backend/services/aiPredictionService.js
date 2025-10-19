@@ -33,6 +33,9 @@ export async function loadAllDataSources() {
     marketGainers: null,
     portfolioCurrent: null,
     portfolioStart: null,
+    topPerformers: null,
+    top50PercentAssetPerformers: null,
+    top50PercentPortfolioPerformers: null,
     metadata: {
       totalDataPoints: 0,
       dataTypes: [],
@@ -52,7 +55,10 @@ export async function loadAllDataSources() {
       'entrepreneur-articles.json',
       'hackernoon-finance-articles.json',
       'portfolio_current_prices.json',
-      'portfolio_prices_at_start.json'
+      'portfolio_prices_at_start.json',
+      'top_performers.json',
+      'top_50_percent_asset_performers.json',
+      'top_50_percent_portfolio_performers.json'
     ]
 
     for (const fileName of mainFiles) {
@@ -100,6 +106,21 @@ export async function loadAllDataSources() {
             dataSources.portfolioStart = data
             dataSources.metadata.totalDataPoints += data.length
             dataSources.metadata.dataTypes.push('Portfolio Start Prices')
+            break
+          case 'top_performers.json':
+            dataSources.topPerformers = data
+            dataSources.metadata.totalDataPoints += data.length
+            dataSources.metadata.dataTypes.push('Top Performers')
+            break
+          case 'top_50_percent_asset_performers.json':
+            dataSources.top50PercentAssetPerformers = data
+            dataSources.metadata.totalDataPoints += data.length
+            dataSources.metadata.dataTypes.push('Top 50% Asset Performers')
+            break
+          case 'top_50_percent_portfolio_performers.json':
+            dataSources.top50PercentPortfolioPerformers = data
+            dataSources.metadata.totalDataPoints += data.length
+            dataSources.metadata.dataTypes.push('Top 50% Portfolio Performers')
             break
         }
       }
@@ -309,6 +330,10 @@ ANALYSIS REQUIREMENTS:
 - Assess risk-reward ratios for each recommendation
 - Consider market sentiment and momentum indicators
 - Look for asymmetric opportunities where potential upside significantly exceeds downside risk
+- Analyze top performing assets to identify winning patterns and strategies
+- Compare current opportunities against historical top performers
+- Identify assets that could join the top performers list
+- Consider both asset-level and portfolio-level performance trends
 
 Please provide a comprehensive analysis in the following JSON format:
 {
@@ -432,6 +457,39 @@ Data Sources: ${dataSources.metadata.dataTypes.join(', ')}
 `
   }
 
+  // Top Performers Analysis
+  if (dataSources.topPerformers) {
+    const topPerformers = dataSources.topPerformers.slice(0, 5)
+    summary += `TOP PERFORMERS ANALYSIS:
+- ${dataSources.topPerformers.length} top performing assets tracked
+- Top 5 performers: ${topPerformers.map(p => `${p.symbol} (+${p.percentChange?.toFixed(1)}%)`).join(', ')}
+- Performance range: ${Math.min(...dataSources.topPerformers.map(p => p.percentChange)).toFixed(1)}% to ${Math.max(...dataSources.topPerformers.map(p => p.percentChange)).toFixed(1)}%
+
+`
+  }
+
+  // Top 50% Asset Performers Analysis
+  if (dataSources.top50PercentAssetPerformers) {
+    const topAssetPerformers = dataSources.top50PercentAssetPerformers.slice(0, 5)
+    summary += `TOP 50% ASSET PERFORMERS:
+- ${dataSources.top50PercentAssetPerformers.length} top 50% asset performers tracked
+- Top 5 asset performers: ${topAssetPerformers.map(p => `${p.symbol} (+${p.percentChange?.toFixed(1)}%)`).join(', ')}
+- Average performance: ${(dataSources.top50PercentAssetPerformers.reduce((sum, p) => sum + p.percentChange, 0) / dataSources.top50PercentAssetPerformers.length).toFixed(1)}%
+
+`
+  }
+
+  // Top 50% Portfolio Performers Analysis
+  if (dataSources.top50PercentPortfolioPerformers) {
+    const topPortfolioPerformers = dataSources.top50PercentPortfolioPerformers.slice(0, 5)
+    summary += `TOP 50% PORTFOLIO PERFORMERS:
+- ${dataSources.top50PercentPortfolioPerformers.length} top 50% portfolio performers tracked
+- Top 5 portfolio performers: ${topPortfolioPerformers.map(p => `${p.symbol} (+${p.percentChange?.toFixed(1)}%)`).join(', ')}
+- Average performance: ${(dataSources.top50PercentPortfolioPerformers.reduce((sum, p) => sum + p.percentChange, 0) / dataSources.top50PercentPortfolioPerformers.length).toFixed(1)}%
+
+`
+  }
+
   return summary
 }
 
@@ -449,6 +507,9 @@ function createDataSummary(dataSources) {
                (dataSources.financeNews?.length || 0),
     gainersCount: dataSources.marketGainers?.length || 0,
     portfolioCount: dataSources.portfolioCurrent?.length || 0,
+    topPerformersCount: dataSources.topPerformers?.length || 0,
+    top50PercentAssetPerformersCount: dataSources.top50PercentAssetPerformers?.length || 0,
+    top50PercentPortfolioPerformersCount: dataSources.top50PercentPortfolioPerformers?.length || 0,
     lastUpdated: dataSources.metadata.lastUpdated
   }
 }
@@ -548,6 +609,11 @@ function createStockPredictionPrompt(symbol, priceData, allData, timeframe) {
   // Find in market gainers
   const gainerData = allData.marketGainers?.find(stock => stock.symbol === symbol)
 
+  // Find in top performers
+  const topPerformerData = allData.topPerformers?.find(performer => performer.symbol === symbol)
+  const top50AssetPerformerData = allData.top50PercentAssetPerformers?.find(performer => performer.symbol === symbol)
+  const top50PortfolioPerformerData = allData.top50PercentPortfolioPerformers?.find(performer => performer.symbol === symbol)
+
   // Get relevant news
   const relevantNews = []
   if (allData.newsData) {
@@ -574,6 +640,9 @@ HISTORICAL PERFORMANCE:
 
 MARKET CONTEXT:
 ${gainerData ? `- Market Gainer: +${gainerData.changePercent?.raw?.toFixed(2) || 0}% today` : '- Not in top gainers'}
+${topPerformerData ? `- Top Performer: +${topPerformerData.percentChange?.toFixed(2) || 0}% overall` : '- Not in top performers'}
+${top50AssetPerformerData ? `- Top 50% Asset Performer: +${top50AssetPerformerData.percentChange?.toFixed(2) || 0}%` : '- Not in top 50% asset performers'}
+${top50PortfolioPerformerData ? `- Top 50% Portfolio Performer: +${top50PortfolioPerformerData.percentChange?.toFixed(2) || 0}%` : '- Not in top 50% portfolio performers'}
 - Market Sentiment: ${allData.newsData?.length || 0} news articles analyzed
 
 RELEVANT NEWS:
@@ -737,7 +806,10 @@ export async function getDataSourceStats() {
                    (allData.entrepreneurNews?.length || 0) +
                    (allData.financeNews?.length || 0),
       marketGainers: allData.marketGainers?.length || 0,
-      portfolioAssets: allData.portfolioCurrent?.length || 0
+      portfolioAssets: allData.portfolioCurrent?.length || 0,
+      topPerformers: allData.topPerformers?.length || 0,
+      top50PercentAssetPerformers: allData.top50PercentAssetPerformers?.length || 0,
+      top50PercentPortfolioPerformers: allData.top50PercentPortfolioPerformers?.length || 0
     }
   }
 }
