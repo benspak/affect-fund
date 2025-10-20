@@ -383,9 +383,9 @@ app.get('/api/auth/verify', AuthService.authenticateToken.bind(AuthService), (re
 app.get('/api/predictions/ai/:symbol', AuthService.authenticateToken.bind(AuthService), async (req, res) => {
   try {
     const { symbol } = req.params
-    const { timeframe = '7d' } = req.query
+    const { timeframe = '7d', userQuery = null } = req.query
 
-    const result = await generateAIPricePrediction(symbol.toUpperCase(), { timeframe })
+    const result = await generateAIPricePrediction(symbol.toUpperCase(), { timeframe, userQuery })
     res.json(result)
   } catch (error) {
     console.error('AI prediction error:', error.message)
@@ -412,7 +412,7 @@ app.post('/api/predictions/ai/batch', AuthService.authenticateToken.bind(AuthSer
 // Comprehensive Financial Analysis Endpoints
 app.post('/api/analysis/comprehensive', AuthService.authenticateToken.bind(AuthService), async (req, res) => {
   try {
-    const { query, options = {} } = req.body
+    const { query, userQuery = null, options = {} } = req.body
 
     if (!query || typeof query !== 'string' || query.trim().length === 0) {
       return res.status(400).json({ error: 'Analysis query is required' })
@@ -422,7 +422,7 @@ app.post('/api/analysis/comprehensive', AuthService.authenticateToken.bind(AuthS
       return res.status(400).json({ error: 'Query too long. Maximum 2000 characters.' })
     }
 
-    const result = await generateComprehensiveAnalysis(query.trim(), options)
+    const result = await generateComprehensiveAnalysis(query.trim(), { ...options, userQuery })
     res.json(result)
   } catch (error) {
     console.error('Comprehensive analysis error:', error.message)
