@@ -70,7 +70,12 @@ const YahooGainers = () => {
         const validData = results.filter(data => data !== null);
 
         // Sort by date (newest first)
-        validData.sort((a, b) => new Date(b.date) - new Date(a.date));
+        validData.sort((a, b) => {
+          // Ensure dates are interpreted in local timezone for consistent sorting
+          const dateA = new Date(a.date + 'T12:00:00');
+          const dateB = new Date(b.date + 'T12:00:00');
+          return dateB - dateA;
+        });
 
         if (validData.length === 0) {
           throw new Error('No gainers data available');
@@ -88,7 +93,8 @@ const YahooGainers = () => {
   }, []);
 
   const formatDate = (dateString) => {
-    const date = new Date(dateString);
+    // Ensure date is interpreted in local timezone by adding time component
+    const date = new Date(dateString + 'T12:00:00');
     return date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -118,7 +124,8 @@ const YahooGainers = () => {
   };
 
   const formatTabDate = (dateString) => {
-    const date = new Date(dateString);
+    // Ensure date is interpreted in local timezone by adding time component
+    const date = new Date(dateString + 'T12:00:00');
     return date.toLocaleDateString('en-US', {
       weekday: 'short',
       month: 'short',

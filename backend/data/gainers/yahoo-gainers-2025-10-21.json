@@ -1,0 +1,858 @@
+{
+  "source": "Yahoo Finance - Top Gainers",
+  "stocks": [
+    {
+      "avgVolume3M": {
+        "display": "4.124M",
+        "raw": "4.124M"
+      },
+      "change": {
+        "display": "+3.86",
+        "raw": 3.86
+      },
+      "changePercent": {
+        "display": "+17.73%",
+        "raw": 17.7308
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-45.42%",
+        "raw": -45.42492
+      },
+      "fiftyTwoWeekRange": "20.00 49.77",
+      "marketCap": {
+        "display": "2.596B",
+        "raw": 2595780685.0032806
+      },
+      "name": "Six Flags Entertainment Corporation",
+      "peRatio": "--",
+      "price": {
+        "display": "25.63",
+        "raw": 25.63
+      },
+      "symbol": "FUN",
+      "volume": {
+        "display": "15.037M",
+        "raw": 15037062
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "8.149M",
+        "raw": "8.149M"
+      },
+      "change": {
+        "display": "+8.62",
+        "raw": 8.62
+      },
+      "changePercent": {
+        "display": "+14.86%",
+        "raw": 14.8621
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+7.95%",
+        "raw": 7.947147
+      },
+      "fiftyTwoWeekRange": "41.60 62.14",
+      "marketCap": {
+        "display": "63.427B",
+        "raw": 63427438974.96033
+      },
+      "name": "General Motors Company",
+      "peRatio": "9.40",
+      "price": {
+        "display": "66.62",
+        "raw": 66.62
+      },
+      "symbol": "GM",
+      "volume": {
+        "display": "41.073M",
+        "raw": 41072816
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "387,907",
+        "raw": "387907"
+      },
+      "change": {
+        "display": "+7.76",
+        "raw": 7.760002
+      },
+      "changePercent": {
+        "display": "+13.37%",
+        "raw": 13.370093
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+33.61%",
+        "raw": 33.60958
+      },
+      "fiftyTwoWeekRange": "38.92 65.70",
+      "marketCap": {
+        "display": "2.956B",
+        "raw": 2955690077.0828247
+      },
+      "name": "Vicor Corporation",
+      "peRatio": "35.27",
+      "price": {
+        "display": "65.80",
+        "raw": 65.8
+      },
+      "symbol": "VICR",
+      "volume": {
+        "display": "1.414M",
+        "raw": 1414234
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "13.183M",
+        "raw": "13.183M"
+      },
+      "change": {
+        "display": "+2.62",
+        "raw": 2.62
+      },
+      "changePercent": {
+        "display": "+11.58%",
+        "raw": 11.5827
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-19.90%",
+        "raw": -19.900852
+      },
+      "fiftyTwoWeekRange": "18.72 32.57",
+      "marketCap": {
+        "display": "21.52B",
+        "raw": 21519674284.85489
+      },
+      "name": "Halliburton Company",
+      "peRatio": "10.65",
+      "price": {
+        "display": "25.24",
+        "raw": 25.24
+      },
+      "symbol": "HAL",
+      "volume": {
+        "display": "36.918M",
+        "raw": 36917929
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "59.702M",
+        "raw": "59.702M"
+      },
+      "change": {
+        "display": "+2.01",
+        "raw": 2.0100002
+      },
+      "changePercent": {
+        "display": "+10.97%",
+        "raw": 10.971617
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+143.29%",
+        "raw": 143.2935
+      },
+      "fiftyTwoWeekRange": "7.25 20.24",
+      "marketCap": {
+        "display": "50.332B",
+        "raw": 50332403911.11374
+      },
+      "name": "Warner Bros. Discovery, Inc.",
+      "peRatio": "37.51",
+      "price": {
+        "display": "20.33",
+        "raw": 20.33
+      },
+      "symbol": "WBD",
+      "volume": {
+        "display": "66.183M",
+        "raw": 66183468
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "17.399M",
+        "raw": "17.399M"
+      },
+      "change": {
+        "display": "+1.29",
+        "raw": 1.289999
+      },
+      "changePercent": {
+        "display": "+8.59%",
+        "raw": 8.594264
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+384.98%",
+        "raw": 384.97577
+      },
+      "fiftyTwoWeekRange": "2.06 19.05",
+      "marketCap": {
+        "display": "4.236B",
+        "raw": 4235620001.7471313
+      },
+      "name": "Eos Energy Enterprises, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "16.30",
+        "raw": 16.3
+      },
+      "symbol": "EOSE",
+      "volume": {
+        "display": "50.072M",
+        "raw": 50071988
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "755,737",
+        "raw": "755737"
+      },
+      "change": {
+        "display": "+14.95",
+        "raw": 14.949997
+      },
+      "changePercent": {
+        "display": "+8.54%",
+        "raw": 8.539439
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+142.31%",
+        "raw": 142.31143
+      },
+      "fiftyTwoWeekRange": "26.70 205.89",
+      "marketCap": {
+        "display": "3.999B",
+        "raw": 3999123005.9173584
+      },
+      "name": "Praxis Precision Medicines, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "190.02",
+        "raw": 190.02
+      },
+      "symbol": "PRAX",
+      "volume": {
+        "display": "1.673M",
+        "raw": 1673024
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "8.714M",
+        "raw": "8.714M"
+      },
+      "change": {
+        "display": "+3.21",
+        "raw": 3.209999
+      },
+      "changePercent": {
+        "display": "+8.10%",
+        "raw": 8.095836
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+73.90%",
+        "raw": 73.90351
+      },
+      "fiftyTwoWeekRange": "17.40 44.33",
+      "marketCap": {
+        "display": "16.128B",
+        "raw": 16127661049.667358
+      },
+      "name": "Galaxy Digital",
+      "peRatio": "--",
+      "price": {
+        "display": "42.86",
+        "raw": 42.86
+      },
+      "symbol": "GLXY",
+      "volume": {
+        "display": "21.511M",
+        "raw": 21511192
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "617,842",
+        "raw": "617842"
+      },
+      "change": {
+        "display": "+1.46",
+        "raw": 1.46
+      },
+      "changePercent": {
+        "display": "+8.08%",
+        "raw": 8.07523
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-5.04%",
+        "raw": -5.0420165
+      },
+      "fiftyTwoWeekRange": "13.15 20.98",
+      "marketCap": {
+        "display": "19.357B",
+        "raw": 19356754786.94153
+      },
+      "name": "Perusahaan Perseroan (Persero) PT Telekomunikasi Indonesia Tbk",
+      "peRatio": "13.48",
+      "price": {
+        "display": "19.54",
+        "raw": 19.54
+      },
+      "symbol": "TLK",
+      "volume": {
+        "display": "727,049",
+        "raw": 727049
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "20.645M",
+        "raw": "20.645M"
+      },
+      "change": {
+        "display": "+1.59",
+        "raw": 1.59
+      },
+      "changePercent": {
+        "display": "+7.88%",
+        "raw": 7.87909
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+25.89%",
+        "raw": 25.888956
+      },
+      "fiftyTwoWeekRange": "11.20 23.80",
+      "marketCap": {
+        "display": "5.629B",
+        "raw": 5628807778.358459
+      },
+      "name": "Oscar Health, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "21.77",
+        "raw": 21.77
+      },
+      "symbol": "OSCR",
+      "volume": {
+        "display": "14.124M",
+        "raw": 14124005
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.515M",
+        "raw": "1.515M"
+      },
+      "change": {
+        "display": "+18.69",
+        "raw": 18.69
+      },
+      "changePercent": {
+        "display": "+7.80%",
+        "raw": 7.80442
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-54.28%",
+        "raw": -54.276764
+      },
+      "fiftyTwoWeekRange": "223.65 584.01",
+      "marketCap": {
+        "display": "19.553B",
+        "raw": 19552712502.960205
+      },
+      "name": "Gartner, Inc.",
+      "peRatio": "15.46",
+      "price": {
+        "display": "258.17",
+        "raw": 258.17
+      },
+      "symbol": "IT",
+      "volume": {
+        "display": "1.315M",
+        "raw": 1314678
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.787M",
+        "raw": "2.787M"
+      },
+      "change": {
+        "display": "+1.87",
+        "raw": 1.87
+      },
+      "changePercent": {
+        "display": "+7.69%",
+        "raw": 7.68599
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-35.48%",
+        "raw": -35.481304
+      },
+      "fiftyTwoWeekRange": "23.44 49.55",
+      "marketCap": {
+        "display": "7.86B",
+        "raw": 7859581028.869629
+      },
+      "name": "Klaviyo, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "26.20",
+        "raw": 26.2
+      },
+      "symbol": "KVYO",
+      "volume": {
+        "display": "3.654M",
+        "raw": 3654196
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "4.473M",
+        "raw": "4.473M"
+      },
+      "change": {
+        "display": "+12.33",
+        "raw": 12.33
+      },
+      "changePercent": {
+        "display": "+7.67%",
+        "raw": 7.6722
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+28.03%",
+        "raw": 28.025173
+      },
+      "fiftyTwoWeekRange": "112.27 170.85",
+      "marketCap": {
+        "display": "231.621B",
+        "raw": 231620952613.2202
+      },
+      "name": "RTX Corporation",
+      "peRatio": "34.87",
+      "price": {
+        "display": "173.04",
+        "raw": 173.04
+      },
+      "symbol": "RTX",
+      "volume": {
+        "display": "11.048M",
+        "raw": 11048173
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "3.048M",
+        "raw": "3.048M"
+      },
+      "change": {
+        "display": "+11.86",
+        "raw": 11.86
+      },
+      "changePercent": {
+        "display": "+7.66%",
+        "raw": 7.66249
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+17.50%",
+        "raw": 17.49791
+      },
+      "fiftyTwoWeekRange": "121.98 164.15",
+      "marketCap": {
+        "display": "88.757B",
+        "raw": 88757462874.90845
+      },
+      "name": "3M Company",
+      "peRatio": "21.59",
+      "price": {
+        "display": "166.64",
+        "raw": 166.64
+      },
+      "symbol": "MMM",
+      "volume": {
+        "display": "6.611M",
+        "raw": 6610715
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "769,250",
+        "raw": "769250"
+      },
+      "change": {
+        "display": "+10.08",
+        "raw": 10.08
+      },
+      "changePercent": {
+        "display": "+6.95%",
+        "raw": 6.95173
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-26.75%",
+        "raw": -26.749182
+      },
+      "fiftyTwoWeekRange": "138.15 269.00",
+      "marketCap": {
+        "display": "8.637B",
+        "raw": 8637475353.98407
+      },
+      "name": "EPAM Systems, Inc.",
+      "peRatio": "25.12",
+      "price": {
+        "display": "155.08",
+        "raw": 155.08
+      },
+      "symbol": "EPAM",
+      "volume": {
+        "display": "988,640",
+        "raw": 988640
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "2.638M",
+        "raw": "2.638M"
+      },
+      "change": {
+        "display": "+9.92",
+        "raw": 9.920013
+      },
+      "changePercent": {
+        "display": "+6.25%",
+        "raw": 6.2472534
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-18.09%",
+        "raw": -18.094599
+      },
+      "fiftyTwoWeekRange": "144.32 326.00",
+      "marketCap": {
+        "display": "44.259B",
+        "raw": 44258539611.28235
+      },
+      "name": "Atlassian Corporation",
+      "peRatio": "--",
+      "price": {
+        "display": "168.71",
+        "raw": 168.71
+      },
+      "symbol": "TEAM",
+      "volume": {
+        "display": "4.311M",
+        "raw": 4311351
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "4.678M",
+        "raw": "4.678M"
+      },
+      "change": {
+        "display": "+0.72",
+        "raw": 0.72
+      },
+      "changePercent": {
+        "display": "+6.09%",
+        "raw": 6.08622
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+3.86%",
+        "raw": 3.8630366
+      },
+      "fiftyTwoWeekRange": "8.50 15.30",
+      "marketCap": {
+        "display": "7.637B",
+        "raw": 7636951216.06636
+      },
+      "name": "TAL Education Group",
+      "peRatio": "63.72",
+      "price": {
+        "display": "12.55",
+        "raw": 12.55
+      },
+      "symbol": "TAL",
+      "volume": {
+        "display": "4.925M",
+        "raw": 4925186
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "4.256M",
+        "raw": "4.256M"
+      },
+      "change": {
+        "display": "+12.38",
+        "raw": 12.38
+      },
+      "changePercent": {
+        "display": "+5.94%",
+        "raw": 5.94079
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-20.24%",
+        "raw": -20.24265
+      },
+      "fiftyTwoWeekRange": "171.00 269.24",
+      "marketCap": {
+        "display": "158.083B",
+        "raw": 158082803099.3042
+      },
+      "name": "Danaher Corporation",
+      "peRatio": "43.68",
+      "price": {
+        "display": "220.77",
+        "raw": 220.77
+      },
+      "symbol": "DHR",
+      "volume": {
+        "display": "10.7M",
+        "raw": 10699703
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.513M",
+        "raw": "1.513M"
+      },
+      "change": {
+        "display": "+0.43",
+        "raw": 0.43
+      },
+      "changePercent": {
+        "display": "+5.93%",
+        "raw": 5.93103
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-35.15%",
+        "raw": -35.15206
+      },
+      "fiftyTwoWeekRange": "6.56 11.55",
+      "marketCap": {
+        "display": "2.281B",
+        "raw": 2281259469.0098763
+      },
+      "name": "Empire State Realty Trust, Inc.",
+      "peRatio": "31.98",
+      "price": {
+        "display": "7.68",
+        "raw": 7.68
+      },
+      "symbol": "ESRT",
+      "volume": {
+        "display": "3.427M",
+        "raw": 3427201
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "8.367M",
+        "raw": "8.367M"
+      },
+      "change": {
+        "display": "+0.85",
+        "raw": 0.849999
+      },
+      "changePercent": {
+        "display": "+5.89%",
+        "raw": 5.8905
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-18.84%",
+        "raw": -18.841398
+      },
+      "fiftyTwoWeekRange": "9.41 29.02",
+      "marketCap": {
+        "display": "5.969B",
+        "raw": 5968627655.694008
+      },
+      "name": "V.F. Corporation",
+      "peRatio": "55.30",
+      "price": {
+        "display": "15.28",
+        "raw": 15.28
+      },
+      "symbol": "VFC",
+      "volume": {
+        "display": "6.062M",
+        "raw": 6061704
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "927,489",
+        "raw": "927489"
+      },
+      "change": {
+        "display": "+26.43",
+        "raw": 26.43
+      },
+      "changePercent": {
+        "display": "+5.85%",
+        "raw": 5.85279
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-15.06%",
+        "raw": -15.055865
+      },
+      "fiftyTwoWeekRange": "418.34 881.13",
+      "marketCap": {
+        "display": "25.188B",
+        "raw": 25187829245.581055
+      },
+      "name": "HubSpot, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "478.01",
+        "raw": 478.01
+      },
+      "symbol": "HUBS",
+      "volume": {
+        "display": "857,632",
+        "raw": 857632
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.059M",
+        "raw": "1.059M"
+      },
+      "change": {
+        "display": "+3.43",
+        "raw": 3.43
+      },
+      "changePercent": {
+        "display": "+5.85%",
+        "raw": 5.85125
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+9.63%",
+        "raw": 9.631575
+      },
+      "fiftyTwoWeekRange": "37.92 64.53",
+      "marketCap": {
+        "display": "6.945B",
+        "raw": 6945318464.603424
+      },
+      "name": "Commercial Metals Company",
+      "peRatio": "183.01",
+      "price": {
+        "display": "62.05",
+        "raw": 62.05
+      },
+      "symbol": "CMC",
+      "volume": {
+        "display": "2.247M",
+        "raw": 2246622
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "3.271M",
+        "raw": "3.271M"
+      },
+      "change": {
+        "display": "+1.61",
+        "raw": 1.6100006
+      },
+      "changePercent": {
+        "display": "+5.84%",
+        "raw": 5.8439226
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+34.46%",
+        "raw": 34.455837
+      },
+      "fiftyTwoWeekRange": "14.47 30.92",
+      "marketCap": {
+        "display": "12.22B",
+        "raw": 12220110296.05484
+      },
+      "name": "Bilibili Inc.",
+      "peRatio": "305.96",
+      "price": {
+        "display": "29.16",
+        "raw": 29.16
+      },
+      "symbol": "BILI",
+      "volume": {
+        "display": "3.589M",
+        "raw": 3589097
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "3.447M",
+        "raw": "3.447M"
+      },
+      "change": {
+        "display": "+1.78",
+        "raw": 1.7800007
+      },
+      "changePercent": {
+        "display": "+5.84%",
+        "raw": 5.841814
+      },
+      "fiftyTwoWeekChange": {
+        "display": "+89.14%",
+        "raw": 89.137184
+      },
+      "fiftyTwoWeekRange": "14.73 31.95",
+      "marketCap": {
+        "display": "5.713B",
+        "raw": 5713055250
+      },
+      "name": "BrightSpring Health Services, Inc.",
+      "peRatio": "100.99",
+      "price": {
+        "display": "32.25",
+        "raw": 32.25
+      },
+      "symbol": "BTSG",
+      "volume": {
+        "display": "12.794M",
+        "raw": 12793676
+      }
+    },
+    {
+      "avgVolume3M": {
+        "display": "1.702M",
+        "raw": "1.702M"
+      },
+      "change": {
+        "display": "+1.58",
+        "raw": 1.58
+      },
+      "changePercent": {
+        "display": "+5.71%",
+        "raw": 5.71222
+      },
+      "fiftyTwoWeekChange": {
+        "display": "-18.67%",
+        "raw": -18.670977
+      },
+      "fiftyTwoWeekRange": "20.59 42.19",
+      "marketCap": {
+        "display": "2.647B",
+        "raw": 2647468527.2764206
+      },
+      "name": "RingCentral, Inc.",
+      "peRatio": "--",
+      "price": {
+        "display": "29.24",
+        "raw": 29.24
+      },
+      "symbol": "RNG",
+      "volume": {
+        "display": "1.251M",
+        "raw": 1250650
+      }
+    }
+  ],
+  "timestamp": "2025-10-21T22:12:43.982Z",
+  "totalStocks": 25,
+  "url": "https://finance.yahoo.com/markets/stocks/gainers/"
+}
