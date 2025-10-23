@@ -35,60 +35,69 @@ import {
   TabPanel,
   Divider
 } from '@chakra-ui/react';
-import { FaArrowLeft, FaDownload, FaCopy, FaExternalLinkAlt, FaCalendar, FaChartLine, FaTrophy, FaFire } from 'react-icons/fa';
+import { FaArrowLeft, FaDownload, FaCopy, FaExternalLinkAlt, FaCalendar, FaChartLine, FaTrophy, FaFire, FaSync } from 'react-icons/fa';
 
 const YahooGainers = () => {
   const [allGainersData, setAllGainersData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const fetchAllGainersData = async (isRefresh = false) => {
+    try {
+      if (isRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+      setError(null);
+
+      // Get the list of available files from the API
+      const { files: availableFiles } = await apiService.getYahooGainersList();
+
+      if (!availableFiles || availableFiles.length === 0) {
+        throw new Error('No gainers files available');
+      }
+
+      // Fetch all available files in parallel for better performance
+      const fetchPromises = availableFiles.map(async (filename) => {
+        try {
+          const data = await apiService.getYahooGainers(filename);
+          // Extract date from filename
+          const dateMatch = filename.match(/yahoo-gainers-(\d{4}-\d{2}-\d{2})/);
+          const date = dateMatch ? dateMatch[1] : null;
+          return { ...data, date, filename };
+        } catch (err) {
+          console.warn(`Error fetching ${filename}:`, err);
+          return null;
+        }
+      });
+
+      const results = await Promise.all(fetchPromises);
+      const validData = results.filter(data => data !== null);
+
+      // Sort by date (newest first)
+      validData.sort((a, b) => {
+        // Ensure dates are interpreted in local timezone for consistent sorting
+        const dateA = new Date(a.date + 'T12:00:00');
+        const dateB = new Date(b.date + 'T12:00:00');
+        return dateB - dateA;
+      });
+
+      if (validData.length === 0) {
+        throw new Error('No gainers data available');
+      }
+
+      setAllGainersData(validData);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchAllGainersData = async () => {
-      try {
-        // Get the list of available files from the API
-        const { files: availableFiles } = await apiService.getYahooGainersList();
-
-        if (!availableFiles || availableFiles.length === 0) {
-          throw new Error('No gainers files available');
-        }
-
-        // Fetch all available files
-        const fetchPromises = availableFiles.map(async (filename) => {
-          try {
-            const data = await apiService.getYahooGainers(filename);
-            // Extract date from filename
-            const dateMatch = filename.match(/yahoo-gainers-(\d{4}-\d{2}-\d{2})/);
-            const date = dateMatch ? dateMatch[1] : null;
-            return { ...data, date, filename };
-          } catch (err) {
-            console.warn(`Error fetching ${filename}:`, err);
-            return null;
-          }
-        });
-
-        const results = await Promise.all(fetchPromises);
-        const validData = results.filter(data => data !== null);
-
-        // Sort by date (newest first)
-        validData.sort((a, b) => {
-          // Ensure dates are interpreted in local timezone for consistent sorting
-          const dateA = new Date(a.date + 'T12:00:00');
-          const dateB = new Date(b.date + 'T12:00:00');
-          return dateB - dateA;
-        });
-
-        if (validData.length === 0) {
-          throw new Error('No gainers data available');
-        }
-
-        setAllGainersData(validData);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchAllGainersData();
   }, []);
 
@@ -400,6 +409,19 @@ const YahooGainers = () => {
                   <Text>Latest: {formatTabDate(allGainersData[0].date)}</Text>
                 </HStack>
               </Badge>
+              <Button
+                leftIcon={<Icon as={FaSync} />}
+                onClick={() => fetchAllGainersData(true)}
+                isLoading={refreshing}
+                loadingText="Refreshing..."
+                bg="#1DB954"
+                color="white"
+                size="sm"
+                _hover={{ bg: '#1ed760' }}
+                variant="solid"
+              >
+                Refresh Data
+              </Button>
             </HStack>
           </VStack>
 
