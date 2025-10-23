@@ -4,14 +4,14 @@
     "symbol": "NVDA",
     "notes": "GPU and AI acceleration leader; core beneficiary of global AI model proliferation.",
     "priceDetails": {
-      "currentPrice": 181.18,
-      "change": -1.46,
-      "percentChange": -0.7994,
-      "highPrice": 182.785,
-      "lowPrice": 179.8,
-      "openPrice": 182.51,
-      "previousClose": 182.64,
-      "lastUpdated": "2025-10-21T19:21:11.180Z"
+      "currentPrice": 180.28,
+      "change": -0.88,
+      "percentChange": -0.4858,
+      "highPrice": 183.44,
+      "lowPrice": 176.76,
+      "openPrice": 181.14,
+      "previousClose": 181.16,
+      "lastUpdated": "2025-10-23T02:44:04.094Z"
     }
   },
   {
@@ -19,14 +19,14 @@
     "symbol": "AMD",
     "notes": "AI compute and data center growth; GPU/CPU innovation leader.",
     "priceDetails": {
-      "currentPrice": 239.15,
-      "change": -1.41,
-      "percentChange": -0.5861,
-      "highPrice": 242.26,
-      "lowPrice": 234.02,
-      "openPrice": 240.38,
-      "previousClose": 240.56,
-      "lastUpdated": "2025-10-21T19:21:12.368Z"
+      "currentPrice": 230.23,
+      "change": -7.8,
+      "percentChange": -3.2769,
+      "highPrice": 240.1324,
+      "lowPrice": 224.88,
+      "openPrice": 236.85,
+      "previousClose": 238.03,
+      "lastUpdated": "2025-10-23T02:44:05.278Z"
     }
   },
   {
@@ -34,14 +34,14 @@
     "symbol": "ASML",
     "notes": "Only EUV lithography provider; essential for advanced semiconductor production.",
     "priceDetails": {
-      "currentPrice": 1026.24,
-      "change": -15.91,
-      "percentChange": -1.5267,
-      "highPrice": 1038.52,
-      "lowPrice": 1025.42,
-      "openPrice": 1038.52,
-      "previousClose": 1042.15,
-      "lastUpdated": "2025-10-21T19:21:13.547Z"
+      "currentPrice": 1011.565,
+      "change": -13.455,
+      "percentChange": -1.3127,
+      "highPrice": 1033.18,
+      "lowPrice": 997.67,
+      "openPrice": 1026.45,
+      "previousClose": 1025.02,
+      "lastUpdated": "2025-10-23T02:44:06.458Z"
     }
   },
   {
@@ -49,14 +49,14 @@
     "symbol": "TSM",
     "notes": "Global semiconductor foundry backbone; increasing AI chip orders.",
     "priceDetails": {
-      "currentPrice": 295.0825,
-      "change": -2.6175,
-      "percentChange": -0.8792,
-      "highPrice": 300.3,
-      "lowPrice": 293.655,
-      "openPrice": 300.3,
-      "previousClose": 297.7,
-      "lastUpdated": "2025-10-21T19:21:14.725Z"
+      "currentPrice": 288.88,
+      "change": -5.63,
+      "percentChange": -1.9116,
+      "highPrice": 295.2,
+      "lowPrice": 284.4,
+      "openPrice": 293,
+      "previousClose": 294.51,
+      "lastUpdated": "2025-10-23T02:44:07.629Z"
     }
   },
   {
@@ -64,14 +64,14 @@
     "symbol": "AVGO",
     "notes": "Networking and AI accelerator infrastructure.",
     "priceDetails": {
-      "currentPrice": 342.257505,
-      "change": -6.982495,
-      "percentChange": -1.9993,
-      "highPrice": 351.1,
-      "lowPrice": 341.31,
-      "openPrice": 349.24,
-      "previousClose": 349.24,
-      "lastUpdated": "2025-10-21T19:21:15.900Z"
+      "currentPrice": 340.3,
+      "change": -2.36,
+      "percentChange": -0.6887,
+      "highPrice": 348.01,
+      "lowPrice": 335.51,
+      "openPrice": 347.3,
+      "previousClose": 342.66,
+      "lastUpdated": "2025-10-23T02:44:08.801Z"
     }
   },
   {
@@ -79,14 +79,14 @@
     "symbol": "MDB",
     "notes": "Leading AI-ready database platform for scalable compute workloads.",
     "priceDetails": {
-      "currentPrice": 328.81,
-      "change": 1.4,
-      "percentChange": 0.4276,
-      "highPrice": 335.3899,
-      "lowPrice": 326.01,
-      "openPrice": 326.74,
-      "previousClose": 327.41,
-      "lastUpdated": "2025-10-21T19:21:17.075Z"
+      "currentPrice": 325.1,
+      "change": -0.66,
+      "percentChange": -0.2026,
+      "highPrice": 330,
+      "lowPrice": 318,
+      "openPrice": 324.3,
+      "previousClose": 325.76,
+      "lastUpdated": "2025-10-23T02:44:09.974Z"
     }
   },
   {
@@ -94,14 +94,14 @@
     "symbol": "TEAM",
     "notes": "Software collaboration infrastructure leveraged by AI development teams.",
     "priceDetails": {
-      "currentPrice": 168.39,
-      "change": 9.6,
-      "percentChange": 6.0457,
-      "highPrice": 168.51,
-      "lowPrice": 158.4,
-      "openPrice": 159.48,
-      "previousClose": 158.79,
-      "lastUpdated": "2025-10-21T19:21:18.255Z"
+      "currentPrice": 167.89,
+      "change": -0.82,
+      "percentChange": -0.486,
+      "highPrice": 171.3,
+      "lowPrice": 167.18,
+      "openPrice": 170.56,
+      "previousClose": 168.71,
+      "lastUpdated": "2025-10-23T02:44:11.148Z"
     }
   },
   {
@@ -109,14 +109,14 @@
     "symbol": "EPAM",
     "notes": "Digital transformation partner supporting AI and automation initiatives.",
     "priceDetails": {
-      "currentPrice": 155.13,
-      "change": 10.13,
-      "percentChange": 6.9862,
-      "highPrice": 157.49,
-      "lowPrice": 142.77,
-      "openPrice": 147.62,
-      "previousClose": 145,
-      "lastUpdated": "2025-10-21T19:21:19.430Z"
+      "currentPrice": 156.47,
+      "change": 1.39,
+      "percentChange": 0.8963,
+      "highPrice": 157.22,
+      "lowPrice": 153.75,
+      "openPrice": 154.77,
+      "previousClose": 155.08,
+      "lastUpdated": "2025-10-23T02:44:12.321Z"
     }
   },
   {
@@ -124,14 +124,14 @@
     "symbol": "CCJ",
     "notes": "Tier-one uranium supplier; benefiting from nuclear power expansion.",
     "priceDetails": {
-      "currentPrice": 82.49,
-      "change": -3.41,
-      "percentChange": -3.9697,
-      "highPrice": 85.94,
-      "lowPrice": 80.53,
-      "openPrice": 85.94,
-      "previousClose": 85.9,
-      "lastUpdated": "2025-10-21T19:21:20.613Z"
+      "currentPrice": 83.54,
+      "change": 0.77,
+      "percentChange": 0.9303,
+      "highPrice": 84.64,
+      "lowPrice": 80.7527,
+      "openPrice": 82.29,
+      "previousClose": 82.77,
+      "lastUpdated": "2025-10-23T02:44:13.505Z"
     }
   },
   {
@@ -139,14 +139,14 @@
     "symbol": "URG",
     "notes": "US-based uranium developer; supports domestic nuclear growth.",
     "priceDetails": {
-      "currentPrice": 1.525,
-      "change": -0.095,
-      "percentChange": -5.8642,
-      "highPrice": 1.6,
-      "lowPrice": 1.5,
-      "openPrice": 1.57,
-      "previousClose": 1.62,
-      "lastUpdated": "2025-10-21T19:21:21.802Z"
+      "currentPrice": 1.56,
+      "change": 0.01,
+      "percentChange": 0.6452,
+      "highPrice": 1.575,
+      "lowPrice": 1.45,
+      "openPrice": 1.48,
+      "previousClose": 1.55,
+      "lastUpdated": "2025-10-23T02:44:14.679Z"
     }
   },
   {
@@ -154,14 +154,14 @@
     "symbol": "BHP",
     "notes": "Diversified mining giant with lithium, copper, and uranium exposure.",
     "priceDetails": {
-      "currentPrice": 55.94,
-      "change": -0.86,
-      "percentChange": -1.5141,
-      "highPrice": 57.04,
-      "lowPrice": 55.6901,
-      "openPrice": 57.04,
-      "previousClose": 56.8,
-      "lastUpdated": "2025-10-21T19:21:22.986Z"
+      "currentPrice": 55.79,
+      "change": -0.18,
+      "percentChange": -0.3216,
+      "highPrice": 55.87,
+      "lowPrice": 55.09,
+      "openPrice": 55.75,
+      "previousClose": 55.97,
+      "lastUpdated": "2025-10-23T02:44:15.856Z"
     }
   },
   {
@@ -169,14 +169,14 @@
     "symbol": "RIO",
     "notes": "Global mining leader supplying copper, lithium, and rare earths.",
     "priceDetails": {
-      "currentPrice": 68.345,
-      "change": -0.895,
-      "percentChange": -1.2926,
-      "highPrice": 69.41,
-      "lowPrice": 68.105,
-      "openPrice": 69.41,
-      "previousClose": 69.24,
-      "lastUpdated": "2025-10-21T19:21:24.187Z"
+      "currentPrice": 69.76,
+      "change": 1.42,
+      "percentChange": 2.0778,
+      "highPrice": 70.12,
+      "lowPrice": 69.04,
+      "openPrice": 69.5,
+      "previousClose": 68.34,
+      "lastUpdated": "2025-10-23T02:44:17.037Z"
     }
   },
   {
@@ -184,14 +184,14 @@
     "symbol": "LIT",
     "notes": "Exposure to global EV battery and energy storage technologies.",
     "priceDetails": {
-      "currentPrice": 56.97,
-      "change": -0.68,
-      "percentChange": -1.1795,
-      "highPrice": 57.98,
-      "lowPrice": 56.78,
-      "openPrice": 57.98,
-      "previousClose": 57.65,
-      "lastUpdated": "2025-10-21T19:21:25.362Z"
+      "currentPrice": 56.39,
+      "change": -0.86,
+      "percentChange": -1.5022,
+      "highPrice": 57.2,
+      "lowPrice": 55.8,
+      "openPrice": 56.7,
+      "previousClose": 57.25,
+      "lastUpdated": "2025-10-23T02:44:18.220Z"
     }
   },
   {
@@ -199,14 +199,14 @@
     "symbol": "HTHIY",
     "notes": "Lithium-ion battery manufacturer; expanding renewable infrastructure.",
     "priceDetails": {
-      "currentPrice": 30.67,
-      "change": 0.296,
-      "percentChange": 0.9745,
-      "highPrice": 31.116,
-      "lowPrice": 30.1,
-      "openPrice": 31,
-      "previousClose": 30.374,
-      "lastUpdated": "2025-10-21T19:21:26.552Z"
+      "currentPrice": 29.21,
+      "change": -0.37,
+      "percentChange": -1.2508,
+      "highPrice": 30,
+      "lowPrice": 28.9,
+      "openPrice": 30,
+      "previousClose": 29.58,
+      "lastUpdated": "2025-10-23T02:44:19.481Z"
     }
   },
   {
@@ -214,14 +214,14 @@
     "symbol": "EETH",
     "notes": "Regulated spot ETH ETF; institutional exposure.",
     "priceDetails": {
-      "currentPrice": 62.28,
-      "change": 0.66,
-      "percentChange": 1.0711,
-      "highPrice": 63.58,
-      "lowPrice": 59.64,
-      "openPrice": 60.17,
-      "previousClose": 61.62,
-      "lastUpdated": "2025-10-21T19:21:27.722Z"
+      "currentPrice": 58.77,
+      "change": -3.11,
+      "percentChange": -5.0259,
+      "highPrice": 59.91,
+      "lowPrice": 58.45,
+      "openPrice": 59.41,
+      "previousClose": 61.88,
+      "lastUpdated": "2025-10-23T02:44:20.662Z"
     }
   },
   {
@@ -229,14 +229,14 @@
     "symbol": "QBTS",
     "notes": "Quantum computing firm intersecting with blockchain cryptography.",
     "priceDetails": {
-      "currentPrice": 31.361,
-      "change": -3.039,
-      "percentChange": -8.8343,
-      "highPrice": 34.52,
-      "lowPrice": 31.12,
-      "openPrice": 34.52,
-      "previousClose": 34.4,
-      "lastUpdated": "2025-10-21T19:21:28.895Z"
+      "currentPrice": 27.29,
+      "change": -4.9,
+      "percentChange": -15.2221,
+      "highPrice": 31.31,
+      "lowPrice": 26.37,
+      "openPrice": 30.11,
+      "previousClose": 32.19,
+      "lastUpdated": "2025-10-23T02:44:21.838Z"
     }
   },
   {
@@ -244,14 +244,14 @@
     "symbol": "LLY",
     "notes": "GLP-1 weight-loss and longevity therapeutics leader.",
     "priceDetails": {
-      "currentPrice": 805.71,
-      "change": -3.25,
-      "percentChange": -0.4018,
-      "highPrice": 812.99,
-      "lowPrice": 803.2301,
-      "openPrice": 806.96,
-      "previousClose": 808.96,
-      "lastUpdated": "2025-10-21T19:21:30.069Z"
+      "currentPrice": 812.43,
+      "change": 12.86,
+      "percentChange": 1.6084,
+      "highPrice": 815.94,
+      "lowPrice": 793.82,
+      "openPrice": 798.4,
+      "previousClose": 799.57,
+      "lastUpdated": "2025-10-23T02:44:23.028Z"
     }
   },
   {
@@ -259,14 +259,14 @@
     "symbol": "NVO",
     "notes": "Obesity and diabetes biotech leader with expanding R&D.",
     "priceDetails": {
-      "currentPrice": 54.8435,
-      "change": -0.8965,
-      "percentChange": -1.6084,
-      "highPrice": 55.5,
-      "lowPrice": 54.5307,
-      "openPrice": 55.5,
-      "previousClose": 55.74,
-      "lastUpdated": "2025-10-21T19:21:31.246Z"
+      "currentPrice": 53.38,
+      "change": -1.4,
+      "percentChange": -2.5557,
+      "highPrice": 53.77,
+      "lowPrice": 52.93,
+      "openPrice": 53.5,
+      "previousClose": 54.78,
+      "lastUpdated": "2025-10-23T02:44:24.210Z"
     }
   },
   {
@@ -274,14 +274,14 @@
     "symbol": "VRTX",
     "notes": "Gene-editing and rare disease therapies driving growth.",
     "priceDetails": {
-      "currentPrice": 425.74,
-      "change": 6.64,
-      "percentChange": 1.5843,
-      "highPrice": 426.74,
-      "lowPrice": 417.57,
-      "openPrice": 419.44,
-      "previousClose": 419.1,
-      "lastUpdated": "2025-10-21T19:21:32.427Z"
+      "currentPrice": 426.44,
+      "change": 0.17,
+      "percentChange": 0.0399,
+      "highPrice": 431.81,
+      "lowPrice": 421.94,
+      "openPrice": 426.27,
+      "previousClose": 426.27,
+      "lastUpdated": "2025-10-23T02:44:25.394Z"
     }
   },
   {
@@ -289,14 +289,14 @@
     "symbol": "CRSP",
     "notes": "Pioneer in gene editing with clinical-stage success.",
     "priceDetails": {
-      "currentPrice": 72.1022,
-      "change": -1.8678,
-      "percentChange": -2.5251,
-      "highPrice": 75.06,
-      "lowPrice": 72.02,
-      "openPrice": 73.71,
-      "previousClose": 73.97,
-      "lastUpdated": "2025-10-21T19:21:33.601Z"
+      "currentPrice": 66.52,
+      "change": -5.8,
+      "percentChange": -8.0199,
+      "highPrice": 70.735,
+      "lowPrice": 64.8,
+      "openPrice": 70.1,
+      "previousClose": 72.32,
+      "lastUpdated": "2025-10-23T02:44:26.581Z"
     }
   },
   {
@@ -304,14 +304,14 @@
     "symbol": "XYZ",
     "notes": "AI-powered fintech ecosystem integrating payments, bitcoin, and lending.",
     "priceDetails": {
-      "currentPrice": 78.11,
-      "change": 1.61,
-      "percentChange": 2.1046,
-      "highPrice": 78.87,
-      "lowPrice": 76.05,
-      "openPrice": 76.23,
-      "previousClose": 76.5,
-      "lastUpdated": "2025-10-21T19:21:34.775Z"
+      "currentPrice": 75.92,
+      "change": -1.81,
+      "percentChange": -2.3286,
+      "highPrice": 77.34,
+      "lowPrice": 75.23,
+      "openPrice": 77.34,
+      "previousClose": 77.73,
+      "lastUpdated": "2025-10-23T02:44:27.758Z"
     }
   },
   {
@@ -319,14 +319,14 @@
     "symbol": "PYPL",
     "notes": "Global payment platform integrating AI fraud prevention.",
     "priceDetails": {
-      "currentPrice": 69.885,
-      "change": 0.685,
-      "percentChange": 0.9899,
-      "highPrice": 70.36,
-      "lowPrice": 68.83,
-      "openPrice": 68.93,
-      "previousClose": 69.2,
-      "lastUpdated": "2025-10-21T19:21:35.956Z"
+      "currentPrice": 68.07,
+      "change": -1.98,
+      "percentChange": -2.8266,
+      "highPrice": 69.37,
+      "lowPrice": 67.91,
+      "openPrice": 69.17,
+      "previousClose": 70.05,
+      "lastUpdated": "2025-10-23T02:44:28.935Z"
     }
   },
   {
@@ -334,14 +334,14 @@
     "symbol": "PGY",
     "notes": "AI lending platform with real-time credit decision automation.",
     "priceDetails": {
-      "currentPrice": 29.395,
-      "change": 0.485,
-      "percentChange": 1.6776,
-      "highPrice": 30.34,
-      "lowPrice": 28.11,
-      "openPrice": 28.9,
-      "previousClose": 28.91,
-      "lastUpdated": "2025-10-21T19:21:37.128Z"
+      "currentPrice": 28.42,
+      "change": -0.8,
+      "percentChange": -2.7379,
+      "highPrice": 29.02,
+      "lowPrice": 26.95,
+      "openPrice": 28.75,
+      "previousClose": 29.22,
+      "lastUpdated": "2025-10-23T02:44:30.113Z"
     }
   },
   {
@@ -349,14 +349,14 @@
     "symbol": "SOFI",
     "notes": "Full-service AI-driven digital bank.",
     "priceDetails": {
-      "currentPrice": 28.635,
-      "change": -0.045,
-      "percentChange": -0.1569,
-      "highPrice": 29.07,
-      "lowPrice": 28.15,
-      "openPrice": 28.71,
-      "previousClose": 28.68,
-      "lastUpdated": "2025-10-21T19:21:38.309Z"
+      "currentPrice": 27.19,
+      "change": -1.56,
+      "percentChange": -5.4261,
+      "highPrice": 28.8,
+      "lowPrice": 26.38,
+      "openPrice": 28.49,
+      "previousClose": 28.75,
+      "lastUpdated": "2025-10-23T02:44:31.284Z"
     }
   },
   {
@@ -364,14 +364,14 @@
     "symbol": "ARKF",
     "notes": "ETF offering exposure to leading global fintech disruptors.",
     "priceDetails": {
-      "currentPrice": 56.075,
-      "change": -0.055,
-      "percentChange": -0.098,
-      "highPrice": 56.44,
-      "lowPrice": 55.42,
-      "openPrice": 55.85,
-      "previousClose": 56.13,
-      "lastUpdated": "2025-10-21T19:21:39.490Z"
+      "currentPrice": 54.4,
+      "change": -1.55,
+      "percentChange": -2.7703,
+      "highPrice": 55.43,
+      "lowPrice": 53.46,
+      "openPrice": 55.43,
+      "previousClose": 55.95,
+      "lastUpdated": "2025-10-23T02:44:32.466Z"
     }
   },
   {
@@ -379,14 +379,14 @@
     "symbol": "MSFT",
     "notes": "AI infrastructure leader with Azure cloud, Copilot, and OpenAI partnership.",
     "priceDetails": {
-      "currentPrice": 516.9578,
-      "change": 0.1678,
-      "percentChange": 0.0325,
-      "highPrice": 518.69,
-      "lowPrice": 513.04,
-      "openPrice": 516.29,
-      "previousClose": 516.79,
-      "lastUpdated": "2025-10-21T19:21:40.664Z"
+      "currentPrice": 520.54,
+      "change": 2.88,
+      "percentChange": 0.5563,
+      "highPrice": 525.23,
+      "lowPrice": 517.71,
+      "openPrice": 521.15,
+      "previousClose": 517.66,
+      "lastUpdated": "2025-10-23T02:44:33.646Z"
     }
   },
   {
@@ -394,14 +394,14 @@
     "symbol": "META",
     "notes": "Social media and AI research leader; investing in metaverse and LLaMA models.",
     "priceDetails": {
-      "currentPrice": 733.5,
-      "change": 1.33,
-      "percentChange": 0.1817,
-      "highPrice": 738.5,
-      "lowPrice": 728.75,
-      "openPrice": 732,
-      "previousClose": 732.17,
-      "lastUpdated": "2025-10-21T19:21:41.925Z"
+      "currentPrice": 733.41,
+      "change": 0.14,
+      "percentChange": 0.0191,
+      "highPrice": 740.6,
+      "lowPrice": 724.03,
+      "openPrice": 733.83,
+      "previousClose": 733.27,
+      "lastUpdated": "2025-10-23T02:44:34.821Z"
     }
   },
   {
@@ -409,14 +409,14 @@
     "symbol": "AMZN",
     "notes": "AWS cloud dominance, AI infrastructure, and e-commerce automation.",
     "priceDetails": {
-      "currentPrice": 222.71,
-      "change": 6.23,
-      "percentChange": 2.8779,
-      "highPrice": 223.32,
-      "lowPrice": 216.83,
-      "openPrice": 216.83,
-      "previousClose": 216.48,
-      "lastUpdated": "2025-10-21T19:21:43.102Z"
+      "currentPrice": 217.95,
+      "change": -4.08,
+      "percentChange": -1.8376,
+      "highPrice": 220.005,
+      "lowPrice": 216.52,
+      "openPrice": 219.3,
+      "previousClose": 222.03,
+      "lastUpdated": "2025-10-23T02:44:36.004Z"
     }
   },
   {
@@ -424,14 +424,14 @@
     "symbol": "COIN",
     "notes": "Leading US crypto exchange; gateway to digital asset ecosystem.",
     "priceDetails": {
-      "currentPrice": 338.85,
-      "change": -4.93,
-      "percentChange": -1.4341,
-      "highPrice": 344.79,
-      "lowPrice": 335.5,
-      "openPrice": 340.22,
-      "previousClose": 343.78,
-      "lastUpdated": "2025-10-21T19:21:44.300Z"
+      "currentPrice": 320.33,
+      "change": -18.29,
+      "percentChange": -5.4013,
+      "highPrice": 334.72,
+      "lowPrice": 310.4801,
+      "openPrice": 333.88,
+      "previousClose": 338.62,
+      "lastUpdated": "2025-10-23T02:44:37.175Z"
     }
   },
   {
@@ -439,14 +439,14 @@
     "symbol": "NEE",
     "notes": "Largest renewable energy producer; solar and wind infrastructure leader.",
     "priceDetails": {
-      "currentPrice": 83.47,
-      "change": -1.3,
-      "percentChange": -1.5336,
-      "highPrice": 85.11,
-      "lowPrice": 83.03,
-      "openPrice": 84.77,
-      "previousClose": 84.77,
-      "lastUpdated": "2025-10-21T19:21:45.474Z"
+      "currentPrice": 82.84,
+      "change": -1.15,
+      "percentChange": -1.3692,
+      "highPrice": 84.22,
+      "lowPrice": 82.47,
+      "openPrice": 84.07,
+      "previousClose": 83.99,
+      "lastUpdated": "2025-10-23T02:44:38.355Z"
     }
   },
   {
@@ -454,14 +454,14 @@
     "symbol": "BABA",
     "notes": "Chinese tech giant with AI, cloud computing, and e-commerce dominance.",
     "priceDetails": {
-      "currentPrice": 166.9128,
-      "change": -6.5572,
-      "percentChange": -3.78,
-      "highPrice": 170.94,
-      "lowPrice": 166.42,
-      "openPrice": 170.87,
-      "previousClose": 173.47,
-      "lastUpdated": "2025-10-21T19:21:46.643Z"
+      "currentPrice": 165.86,
+      "change": -0.81,
+      "percentChange": -0.486,
+      "highPrice": 169.67,
+      "lowPrice": 163.58,
+      "openPrice": 167,
+      "previousClose": 166.67,
+      "lastUpdated": "2025-10-23T02:44:39.534Z"
     }
   },
   {
@@ -469,14 +469,14 @@
     "symbol": "PLTR",
     "notes": "AI-powered data analytics platform for enterprise and government.",
     "priceDetails": {
-      "currentPrice": 181.555,
-      "change": -0.035,
-      "percentChange": -0.0193,
-      "highPrice": 182.2699,
-      "lowPrice": 178.6501,
-      "openPrice": 181.43,
-      "previousClose": 181.59,
-      "lastUpdated": "2025-10-21T19:21:47.822Z"
+      "currentPrice": 175.49,
+      "change": -6.02,
+      "percentChange": -3.3166,
+      "highPrice": 182.21,
+      "lowPrice": 169.42,
+      "openPrice": 181.93,
+      "previousClose": 181.51,
+      "lastUpdated": "2025-10-23T02:44:40.710Z"
     }
   },
   {
@@ -484,14 +484,14 @@
     "symbol": "SFTBY",
     "notes": "Japanese conglomerate investing in AI, robotics, and technology ventures via Vision Fund.",
     "priceDetails": {
-      "currentPrice": 83.76,
-      "change": 5.77,
-      "percentChange": 7.3984,
-      "highPrice": 84.99,
-      "lowPrice": 82.3,
-      "openPrice": 82.4,
-      "previousClose": 77.99,
-      "lastUpdated": "2025-10-21T19:21:49.002Z"
+      "currentPrice": 81.82,
+      "change": -1.94,
+      "percentChange": -2.3161,
+      "highPrice": 83.3,
+      "lowPrice": 81.06,
+      "openPrice": 82.68,
+      "previousClose": 83.76,
+      "lastUpdated": "2025-10-23T02:44:41.917Z"
     }
   },
   {
@@ -499,14 +499,14 @@
     "symbol": "BLK",
     "notes": "World's largest asset manager; leader in ETFs and institutional investment infrastructure.",
     "priceDetails": {
-      "currentPrice": 1138.09,
-      "change": -21.91,
-      "percentChange": -1.8888,
-      "highPrice": 1159.72,
-      "lowPrice": 1137.52,
-      "openPrice": 1158.99,
-      "previousClose": 1160,
-      "lastUpdated": "2025-10-21T19:21:50.178Z"
+      "currentPrice": 1129.68,
+      "change": -0.32,
+      "percentChange": -0.0283,
+      "highPrice": 1134.9364,
+      "lowPrice": 1120.22,
+      "openPrice": 1129.5,
+      "previousClose": 1130,
+      "lastUpdated": "2025-10-23T02:44:43.097Z"
     }
   },
   {
@@ -514,14 +514,14 @@
     "symbol": "SOXX",
     "notes": "Diversified semiconductor industry ETF tracking global chip manufacturers.",
     "priceDetails": {
-      "currentPrice": 291.5401,
-      "change": -1.4299,
-      "percentChange": -0.4881,
-      "highPrice": 292.7,
-      "lowPrice": 289.22,
-      "openPrice": 292.54,
-      "previousClose": 292.97,
-      "lastUpdated": "2025-10-21T19:21:51.396Z"
+      "currentPrice": 284.13,
+      "change": -7.2,
+      "percentChange": -2.4714,
+      "highPrice": 289.825,
+      "lowPrice": 278.46,
+      "openPrice": 288.11,
+      "previousClose": 291.33,
+      "lastUpdated": "2025-10-23T02:44:44.272Z"
     }
   },
   {
@@ -529,14 +529,14 @@
     "symbol": "SMH",
     "notes": "Top semiconductor ETF with exposure to leading chip companies worldwide.",
     "priceDetails": {
-      "currentPrice": 345.739,
-      "change": -1.481,
-      "percentChange": -0.4265,
-      "highPrice": 347.22,
-      "lowPrice": 343.16,
-      "openPrice": 347.22,
-      "previousClose": 347.22,
-      "lastUpdated": "2025-10-21T19:21:52.572Z"
+      "currentPrice": 338.6,
+      "change": -6.7,
+      "percentChange": -1.9403,
+      "highPrice": 344.86,
+      "lowPrice": 332.4,
+      "openPrice": 342.86,
+      "previousClose": 345.3,
+      "lastUpdated": "2025-10-23T02:44:45.441Z"
     }
   },
   {
@@ -544,14 +544,14 @@
     "symbol": "XSD",
     "notes": "Equal-weighted semiconductor ETF for broader sector exposure.",
     "priceDetails": {
-      "currentPrice": 344.31,
-      "change": -6.1,
-      "percentChange": -1.7408,
-      "highPrice": 350.44,
-      "lowPrice": 343.49,
-      "openPrice": 350.44,
-      "previousClose": 350.41,
-      "lastUpdated": "2025-10-21T19:21:53.748Z"
+      "currentPrice": 331.67,
+      "change": -12.97,
+      "percentChange": -3.7633,
+      "highPrice": 340.56,
+      "lowPrice": 325,
+      "openPrice": 339.54,
+      "previousClose": 344.64,
+      "lastUpdated": "2025-10-23T02:44:46.632Z"
     }
   },
   {
@@ -559,14 +559,14 @@
     "symbol": "DOCU",
     "notes": "E-signature and digital transaction management leader enabling remote work.",
     "priceDetails": {
-      "currentPrice": 73.11,
-      "change": 2.43,
-      "percentChange": 3.438,
-      "highPrice": 75,
-      "lowPrice": 69.66,
-      "openPrice": 70.55,
-      "previousClose": 70.68,
-      "lastUpdated": "2025-10-21T19:21:54.920Z"
+      "currentPrice": 70.56,
+      "change": -1.885,
+      "percentChange": -2.602,
+      "highPrice": 72.225,
+      "lowPrice": 70.44,
+      "openPrice": 72.05,
+      "previousClose": 72.445,
+      "lastUpdated": "2025-10-23T02:44:47.811Z"
     }
   },
   {
@@ -574,14 +574,14 @@
     "symbol": "URA",
     "notes": "Comprehensive uranium mining and nuclear energy sector exposure.",
     "priceDetails": {
-      "currentPrice": 49.65,
-      "change": -3.77,
-      "percentChange": -7.0573,
-      "highPrice": 53.72,
-      "lowPrice": 49.57,
-      "openPrice": 53.72,
-      "previousClose": 53.42,
-      "lastUpdated": "2025-10-21T19:21:56.109Z"
+      "currentPrice": 48.94,
+      "change": -0.96,
+      "percentChange": -1.9238,
+      "highPrice": 49.605,
+      "lowPrice": 47.15,
+      "openPrice": 48.42,
+      "previousClose": 49.9,
+      "lastUpdated": "2025-10-23T02:44:48.990Z"
     }
   },
   {
@@ -589,14 +589,14 @@
     "symbol": "XOM",
     "notes": "Energy supermajor investing in traditional and renewable energy transition.",
     "priceDetails": {
-      "currentPrice": 112.65,
-      "change": -0.05,
-      "percentChange": -0.0444,
-      "highPrice": 113.3601,
-      "lowPrice": 111.99,
-      "openPrice": 112.68,
-      "previousClose": 112.7,
-      "lastUpdated": "2025-10-21T19:21:57.293Z"
+      "currentPrice": 114.71,
+      "change": 2,
+      "percentChange": 1.7745,
+      "highPrice": 115.18,
+      "lowPrice": 113.08,
+      "openPrice": 113.45,
+      "previousClose": 112.71,
+      "lastUpdated": "2025-10-23T02:44:50.191Z"
     }
   },
   {
@@ -604,14 +604,14 @@
     "symbol": "SPYD",
     "notes": "High-yield dividend ETF focused on income generation from S&P 500 stocks.",
     "priceDetails": {
-      "currentPrice": 43.7552,
-      "change": 0.1152,
-      "percentChange": 0.264,
-      "highPrice": 43.945,
-      "lowPrice": 43.595,
-      "openPrice": 43.7,
-      "previousClose": 43.64,
-      "lastUpdated": "2025-10-21T19:21:58.477Z"
+      "currentPrice": 43.83,
+      "change": 0.05,
+      "percentChange": 0.1142,
+      "highPrice": 44.085,
+      "lowPrice": 43.675,
+      "openPrice": 43.75,
+      "previousClose": 43.78,
+      "lastUpdated": "2025-10-23T02:44:51.368Z"
     }
   },
   {
@@ -619,14 +619,14 @@
     "symbol": "RDVY",
     "notes": "Dividend growth ETF targeting companies with consistent payout increases.",
     "priceDetails": {
-      "currentPrice": 67.415,
-      "change": 0.415,
-      "percentChange": 0.6194,
-      "highPrice": 67.425,
-      "lowPrice": 66.79,
-      "openPrice": 66.96,
-      "previousClose": 67,
-      "lastUpdated": "2025-10-21T19:21:59.646Z"
+      "currentPrice": 66.9,
+      "change": -0.41,
+      "percentChange": -0.6091,
+      "highPrice": 67.44,
+      "lowPrice": 66.5291,
+      "openPrice": 67.42,
+      "previousClose": 67.31,
+      "lastUpdated": "2025-10-23T02:44:52.545Z"
     }
   },
   {
@@ -634,14 +634,14 @@
     "symbol": "UNH",
     "notes": "Healthcare and insurance giant with expanding digital health initiatives.",
     "priceDetails": {
-      "currentPrice": 368.04,
-      "change": 3.56,
-      "percentChange": 0.9767,
-      "highPrice": 371.05,
-      "lowPrice": 361.5,
-      "openPrice": 363.32,
-      "previousClose": 364.48,
-      "lastUpdated": "2025-10-21T19:22:00.828Z"
+      "currentPrice": 361.49,
+      "change": -3.88,
+      "percentChange": -1.0619,
+      "highPrice": 364,
+      "lowPrice": 358,
+      "openPrice": 363.96,
+      "previousClose": 365.37,
+      "lastUpdated": "2025-10-23T02:44:53.722Z"
     }
   },
   {
@@ -649,14 +649,14 @@
     "symbol": "PFE",
     "notes": "Pharmaceutical leader with strong vaccine and oncology drug pipeline.",
     "priceDetails": {
-      "currentPrice": 24.805,
-      "change": 0.115,
-      "percentChange": 0.4658,
-      "highPrice": 24.96,
-      "lowPrice": 24.6,
-      "openPrice": 24.71,
-      "previousClose": 24.69,
-      "lastUpdated": "2025-10-21T19:22:02.005Z"
+      "currentPrice": 24.72,
+      "change": -0.13,
+      "percentChange": -0.5231,
+      "highPrice": 24.93,
+      "lowPrice": 24.62,
+      "openPrice": 24.79,
+      "previousClose": 24.85,
+      "lastUpdated": "2025-10-23T02:44:55.038Z"
     }
   },
   {
@@ -664,14 +664,14 @@
     "symbol": "OKLO",
     "notes": "Next-generation small modular nuclear reactors for AI data centers; Sam Altman-backed clean nuclear addressing exponential AI energy demands.",
     "priceDetails": {
-      "currentPrice": 137.89,
-      "change": -21.16,
-      "percentChange": -13.304,
-      "highPrice": 158.01,
-      "lowPrice": 137.82,
-      "openPrice": 158.01,
-      "previousClose": 159.05,
-      "lastUpdated": "2025-10-21T19:22:03.178Z"
+      "currentPrice": 120.12,
+      "change": -19.32,
+      "percentChange": -13.8554,
+      "highPrice": 136.1818,
+      "lowPrice": 114,
+      "openPrice": 132.81,
+      "previousClose": 139.44,
+      "lastUpdated": "2025-10-23T02:44:56.246Z"
     }
   },
   {
@@ -679,14 +679,14 @@
     "symbol": "APLD",
     "notes": "High-performance computing and AI model training data center hosting infrastructure; purpose-built for AI/ML workloads with recurring revenue model.",
     "priceDetails": {
-      "currentPrice": 32.2851,
-      "change": -3.6149,
-      "percentChange": -10.0694,
-      "highPrice": 35.5,
-      "lowPrice": 32.23,
-      "openPrice": 35.5,
-      "previousClose": 35.9,
-      "lastUpdated": "2025-10-21T19:22:04.351Z"
+      "currentPrice": 30.62,
+      "change": -1.92,
+      "percentChange": -5.9004,
+      "highPrice": 33.84,
+      "lowPrice": 29.0942,
+      "openPrice": 33.29,
+      "previousClose": 32.54,
+      "lastUpdated": "2025-10-23T02:44:57.425Z"
     }
   },
   {
@@ -694,14 +694,14 @@
     "symbol": "MP",
     "notes": "Only US-based rare earth mining and processing at scale; essential for EV motors, wind turbines, military applications; China alternative with government support.",
     "priceDetails": {
-      "currentPrice": 73.875,
-      "change": -9.025,
-      "percentChange": -10.8866,
-      "highPrice": 82.7,
-      "lowPrice": 73.24,
-      "openPrice": 82.7,
-      "previousClose": 82.9,
-      "lastUpdated": "2025-10-21T19:22:05.614Z"
+      "currentPrice": 69.8,
+      "change": -4.31,
+      "percentChange": -5.8157,
+      "highPrice": 73.48,
+      "lowPrice": 66.31,
+      "openPrice": 72.07,
+      "previousClose": 74.11,
+      "lastUpdated": "2025-10-23T02:44:58.611Z"
     }
   },
   {
@@ -709,14 +709,14 @@
     "symbol": "USAR",
     "notes": "Heavy rare earth specialist; critical for defense applications including precision-guided munitions, jet engines, and satellites; DoD strategic mineral positioning.",
     "priceDetails": {
-      "currentPrice": 26.9031,
-      "change": -4.6869,
-      "percentChange": -14.8367,
-      "highPrice": 31.05,
-      "lowPrice": 26.34,
-      "openPrice": 31.05,
-      "previousClose": 31.59,
-      "lastUpdated": "2025-10-21T19:22:06.799Z"
+      "currentPrice": 24.46,
+      "change": -2.27,
+      "percentChange": -8.4923,
+      "highPrice": 26.45,
+      "lowPrice": 23.4,
+      "openPrice": 25.29,
+      "previousClose": 26.73,
+      "lastUpdated": "2025-10-23T02:44:59.786Z"
     }
   },
   {
@@ -724,14 +724,14 @@
     "symbol": "PTGX",
     "notes": "Peptide-based therapies for inflammatory bowel disease and autoimmune conditions; strong Phase 2/3 clinical data with acquisition target potential.",
     "priceDetails": {
-      "currentPrice": 75.05,
-      "change": -1.67,
-      "percentChange": -2.1767,
-      "highPrice": 77.22,
-      "lowPrice": 74.78,
-      "openPrice": 76.61,
-      "previousClose": 76.72,
-      "lastUpdated": "2025-10-21T19:22:07.977Z"
+      "currentPrice": 73.5,
+      "change": -1.5,
+      "percentChange": -2,
+      "highPrice": 74.95,
+      "lowPrice": 73.29,
+      "openPrice": 74.51,
+      "previousClose": 75,
+      "lastUpdated": "2025-10-23T02:45:00.972Z"
     }
   },
   {
@@ -739,14 +739,14 @@
     "symbol": "ABVX",
     "notes": "Obefazimod for ulcerative colitis; late-stage approaching commercialization with 882% 52-week return indicating major catalyst; European biotech diversification.",
     "priceDetails": {
-      "currentPrice": 91.32,
-      "change": -0.17,
-      "percentChange": -0.1858,
-      "highPrice": 92.64,
-      "lowPrice": 91.215,
-      "openPrice": 92,
-      "previousClose": 91.49,
-      "lastUpdated": "2025-10-21T19:22:09.146Z"
+      "currentPrice": 90.71,
+      "change": -0.96,
+      "percentChange": -1.0472,
+      "highPrice": 91.28,
+      "lowPrice": 87.6,
+      "openPrice": 91.07,
+      "previousClose": 91.67,
+      "lastUpdated": "2025-10-23T02:45:02.177Z"
     }
   },
   {
@@ -754,14 +754,14 @@
     "symbol": "PPTA",
     "notes": "Only US antimony mine (Stibnite Gold Project, Idaho); antimony essential for batteries, flame retardants, military; 95% of supply from China creates strategic opportunity.",
     "priceDetails": {
-      "currentPrice": 23.59,
-      "change": -3.68,
-      "percentChange": -13.4947,
-      "highPrice": 26.57,
-      "lowPrice": 23.27,
-      "openPrice": 26.57,
-      "previousClose": 27.27,
-      "lastUpdated": "2025-10-21T19:22:10.325Z"
+      "currentPrice": 23.65,
+      "change": -0.06,
+      "percentChange": -0.2531,
+      "highPrice": 24.11,
+      "lowPrice": 22.5001,
+      "openPrice": 22.84,
+      "previousClose": 23.71,
+      "lastUpdated": "2025-10-23T02:45:03.367Z"
     }
   },
   {
@@ -769,14 +769,14 @@
     "symbol": "NAMS",
     "notes": "Obicetrapib for LDL cholesterol reduction; addresses cardiovascular disease (global #1 cause of death); late-stage trials with strong safety profile.",
     "priceDetails": {
-      "currentPrice": 36.36,
-      "change": -1.3,
-      "percentChange": -3.4519,
-      "highPrice": 37.66,
-      "lowPrice": 35.32,
-      "openPrice": 36.935,
-      "previousClose": 37.66,
-      "lastUpdated": "2025-10-21T19:22:11.508Z"
+      "currentPrice": 35,
+      "change": -1.48,
+      "percentChange": -4.057,
+      "highPrice": 36.5,
+      "lowPrice": 34.335,
+      "openPrice": 36.08,
+      "previousClose": 36.48,
+      "lastUpdated": "2025-10-23T02:45:04.547Z"
     }
   },
   {
@@ -784,14 +784,14 @@
     "symbol": "MLYS",
     "notes": "Lorundrostat for treatment-resistant hypertension; addresses unmet need (30% of 1.3B hypertension patients don't respond to standard treatments).",
     "priceDetails": {
-      "currentPrice": 43.4,
-      "change": -0.76,
-      "percentChange": -1.721,
-      "highPrice": 44.6,
-      "lowPrice": 43.4,
-      "openPrice": 44.21,
-      "previousClose": 44.16,
-      "lastUpdated": "2025-10-21T19:22:12.686Z"
+      "currentPrice": 42.04,
+      "change": -1.33,
+      "percentChange": -3.0666,
+      "highPrice": 43.39,
+      "lowPrice": 40.62,
+      "openPrice": 43,
+      "previousClose": 43.37,
+      "lastUpdated": "2025-10-23T02:45:05.728Z"
     }
   },
   {
@@ -799,14 +799,14 @@
     "symbol": "ESTC",
     "notes": "Elasticsearch for AI/ML data indexing and analysis; vector search capabilities for LLM/RAG applications; complements database layer for AI infrastructure stack.",
     "priceDetails": {
-      "currentPrice": 86.04,
-      "change": 2.21,
-      "percentChange": 2.6363,
-      "highPrice": 86.0794,
-      "lowPrice": 83.49,
-      "openPrice": 84.26,
-      "previousClose": 83.83,
-      "lastUpdated": "2025-10-21T19:22:13.864Z"
+      "currentPrice": 86.07,
+      "change": -0.63,
+      "percentChange": -0.7266,
+      "highPrice": 86.545,
+      "lowPrice": 84.8049,
+      "openPrice": 86.18,
+      "previousClose": 86.7,
+      "lastUpdated": "2025-10-23T02:45:06.900Z"
     }
   },
   {
@@ -814,14 +814,14 @@
     "symbol": "UUUU",
     "notes": "US uranium + rare earths; improving fuel cycle security",
     "priceDetails": {
-      "currentPrice": 20.49,
-      "change": -2.09,
-      "percentChange": -9.256,
-      "highPrice": 22.49,
-      "lowPrice": 20.46,
-      "openPrice": 22.49,
-      "previousClose": 22.58,
-      "lastUpdated": "2025-10-21T19:22:15.047Z"
+      "currentPrice": 22.74,
+      "change": 2.11,
+      "percentChange": 10.2278,
+      "highPrice": 22.95,
+      "lowPrice": 18.76,
+      "openPrice": 18.89,
+      "previousClose": 20.63,
+      "lastUpdated": "2025-10-23T02:45:08.080Z"
     }
   },
   {
@@ -829,14 +829,14 @@
     "symbol": "UEC",
     "notes": "ISR-led, US-centric leverage to global nuclear demand gap",
     "priceDetails": {
-      "currentPrice": 13.2895,
-      "change": -1.8305,
-      "percentChange": -12.1065,
-      "highPrice": 14.73,
-      "lowPrice": 13.24,
-      "openPrice": 14.5,
-      "previousClose": 15.12,
-      "lastUpdated": "2025-10-21T19:22:16.222Z"
+      "currentPrice": 13.89,
+      "change": 0.38,
+      "percentChange": 2.8127,
+      "highPrice": 13.94,
+      "lowPrice": 12.6,
+      "openPrice": 12.73,
+      "previousClose": 13.51,
+      "lastUpdated": "2025-10-23T02:45:09.260Z"
     }
   },
   {
@@ -844,14 +844,14 @@
     "symbol": "SMR",
     "notes": "Small Modular Reactor commercialization; US-approved; policy tailwinds",
     "priceDetails": {
-      "currentPrice": 38.58,
-      "change": -5.63,
-      "percentChange": -12.7347,
-      "highPrice": 41.8,
-      "lowPrice": 38.562388,
-      "openPrice": 41.8,
-      "previousClose": 44.21,
-      "lastUpdated": "2025-10-21T19:22:17.397Z"
+      "currentPrice": 34.72,
+      "change": -3.65,
+      "percentChange": -9.5126,
+      "highPrice": 38.9,
+      "lowPrice": 32.69,
+      "openPrice": 38.72,
+      "previousClose": 38.37,
+      "lastUpdated": "2025-10-23T02:45:10.443Z"
     }
   },
   {
@@ -859,14 +859,14 @@
     "symbol": "NNE",
     "notes": "Microreactor developer; early stage high-beta nuclear exposure",
     "priceDetails": {
-      "currentPrice": 41.94,
-      "change": -4.13,
-      "percentChange": -8.9646,
-      "highPrice": 45.8,
-      "lowPrice": 41.86,
-      "openPrice": 45.8,
-      "previousClose": 46.07,
-      "lastUpdated": "2025-10-21T19:22:18.571Z"
+      "currentPrice": 38.85,
+      "change": -3.24,
+      "percentChange": -7.6978,
+      "highPrice": 41.69,
+      "lowPrice": 36.7,
+      "openPrice": 41.46,
+      "previousClose": 42.09,
+      "lastUpdated": "2025-10-23T02:45:11.624Z"
     }
   },
   {
@@ -874,14 +874,14 @@
     "symbol": "NVTS",
     "notes": "GaN/SiC semiconductors for AI power delivery",
     "priceDetails": {
-      "currentPrice": 15.285,
-      "change": -1.815,
-      "percentChange": -10.614,
-      "highPrice": 17.2,
-      "lowPrice": 14.74,
-      "openPrice": 17.2,
-      "previousClose": 17.1,
-      "lastUpdated": "2025-10-21T19:22:19.745Z"
+      "currentPrice": 13.605,
+      "change": -1.425,
+      "percentChange": -9.481,
+      "highPrice": 15.19,
+      "lowPrice": 12.47,
+      "openPrice": 14.4,
+      "previousClose": 15.03,
+      "lastUpdated": "2025-10-23T02:45:12.808Z"
     }
   },
   {
@@ -889,14 +889,14 @@
     "symbol": "POWI",
     "notes": "Power ICs for AI servers, chargers, and renewables",
     "priceDetails": {
-      "currentPrice": 44.65,
-      "change": -0.65,
-      "percentChange": -1.4349,
-      "highPrice": 45.125,
-      "lowPrice": 43.05,
-      "openPrice": 44.56,
-      "previousClose": 45.3,
-      "lastUpdated": "2025-10-21T19:22:20.952Z"
+      "currentPrice": 42.39,
+      "change": -2.305,
+      "percentChange": -5.1572,
+      "highPrice": 43.68,
+      "lowPrice": 41.6295,
+      "openPrice": 43.08,
+      "previousClose": 44.695,
+      "lastUpdated": "2025-10-23T02:45:13.977Z"
     }
   },
   {
@@ -904,14 +904,14 @@
     "symbol": "FLNC",
     "notes": "Grid-scale energy storage systems integrator",
     "priceDetails": {
-      "currentPrice": 16.13,
-      "change": -2.32,
-      "percentChange": -12.5745,
-      "highPrice": 18.375,
-      "lowPrice": 16.05,
-      "openPrice": 18.375,
-      "previousClose": 18.45,
-      "lastUpdated": "2025-10-21T19:22:22.148Z"
+      "currentPrice": 15.22,
+      "change": -1.04,
+      "percentChange": -6.3961,
+      "highPrice": 16.131,
+      "lowPrice": 14.31,
+      "openPrice": 16.04,
+      "previousClose": 16.26,
+      "lastUpdated": "2025-10-23T02:45:15.161Z"
     }
   },
   {
@@ -919,14 +919,14 @@
     "symbol": "EOSE",
     "notes": "Zinc-based long-duration storage systems; speculative upside",
     "priceDetails": {
-      "currentPrice": 16.0199,
-      "change": 1.0099,
-      "percentChange": 6.7282,
-      "highPrice": 17.33,
-      "lowPrice": 15.49,
-      "openPrice": 15.49,
-      "previousClose": 15.01,
-      "lastUpdated": "2025-10-21T19:22:23.343Z"
+      "currentPrice": 15.06,
+      "change": -1.24,
+      "percentChange": -7.6074,
+      "highPrice": 16.34,
+      "lowPrice": 14.192,
+      "openPrice": 15.6,
+      "previousClose": 16.3,
+      "lastUpdated": "2025-10-23T02:45:16.336Z"
     }
   },
   {
@@ -934,14 +934,14 @@
     "symbol": "IONQ",
     "notes": "Trapped-ion quantum computing leader; early commercialization",
     "priceDetails": {
-      "currentPrice": 58.33,
-      "change": -1.61,
-      "percentChange": -2.686,
-      "highPrice": 60.9,
-      "lowPrice": 57.21,
-      "openPrice": 60.5,
-      "previousClose": 59.94,
-      "lastUpdated": "2025-10-21T19:22:24.517Z"
+      "currentPrice": 55.45,
+      "change": -4.05,
+      "percentChange": -6.8067,
+      "highPrice": 59.35,
+      "lowPrice": 52.27,
+      "openPrice": 58.2,
+      "previousClose": 59.5,
+      "lastUpdated": "2025-10-23T02:45:17.522Z"
     }
   },
   {
@@ -949,14 +949,14 @@
     "symbol": "RGTI",
     "notes": "Superconducting quantum chip developer; roadmap milestones ahead",
     "priceDetails": {
-      "currentPrice": 39.385,
-      "change": -3.925,
-      "percentChange": -9.0626,
-      "highPrice": 43.6,
-      "lowPrice": 39.05,
-      "openPrice": 43.02,
-      "previousClose": 43.31,
-      "lastUpdated": "2025-10-21T19:22:25.767Z"
+      "currentPrice": 36.06,
+      "change": -3.94,
+      "percentChange": -9.85,
+      "highPrice": 39.72,
+      "lowPrice": 34.14,
+      "openPrice": 38.52,
+      "previousClose": 40,
+      "lastUpdated": "2025-10-23T02:45:18.694Z"
     }
   },
   {
@@ -964,14 +964,14 @@
     "symbol": "LAC",
     "notes": "US lithium developer (Thacker Pass) with strong government support",
     "priceDetails": {
-      "currentPrice": 6.9409,
-      "change": -0.0391,
-      "percentChange": -0.5602,
-      "highPrice": 7.28,
-      "lowPrice": 6.65,
-      "openPrice": 7.28,
-      "previousClose": 6.98,
-      "lastUpdated": "2025-10-21T19:22:26.940Z"
+      "currentPrice": 6.69,
+      "change": -0.25,
+      "percentChange": -3.6023,
+      "highPrice": 6.83,
+      "lowPrice": 6.37,
+      "openPrice": 6.61,
+      "previousClose": 6.94,
+      "lastUpdated": "2025-10-23T02:45:19.876Z"
     }
   },
   {
@@ -979,14 +979,14 @@
     "symbol": "TMC",
     "notes": "Seabed polymetallic nodules; potential lithium/nickel source",
     "priceDetails": {
-      "currentPrice": 7.785,
-      "change": -0.595,
-      "percentChange": -7.1002,
-      "highPrice": 8.36,
-      "lowPrice": 7.73,
-      "openPrice": 8.36,
-      "previousClose": 8.38,
-      "lastUpdated": "2025-10-21T19:22:28.119Z"
+      "currentPrice": 7.26,
+      "change": -0.55,
+      "percentChange": -7.0423,
+      "highPrice": 7.8,
+      "lowPrice": 6.975,
+      "openPrice": 7.42,
+      "previousClose": 7.81,
+      "lastUpdated": "2025-10-23T02:45:21.049Z"
     }
   },
   {
@@ -994,14 +994,14 @@
     "symbol": "UAMY",
     "notes": "Critical antimony supply for batteries & defense; China-diversification play",
     "priceDetails": {
-      "currentPrice": 12.27,
-      "change": -1.16,
-      "percentChange": -8.6374,
-      "highPrice": 12.6,
-      "lowPrice": 11.21,
-      "openPrice": 12.5,
-      "previousClose": 13.43,
-      "lastUpdated": "2025-10-21T19:22:29.301Z"
+      "currentPrice": 13.11,
+      "change": 0.72,
+      "percentChange": 5.8111,
+      "highPrice": 13.71,
+      "lowPrice": 11.51,
+      "openPrice": 12.06,
+      "previousClose": 12.39,
+      "lastUpdated": "2025-10-23T02:45:22.228Z"
     }
   },
   {
@@ -1009,14 +1009,14 @@
     "symbol": "ALM",
     "notes": "Tungsten mining; key input for defense and heavy manufacturing",
     "priceDetails": {
-      "currentPrice": 8.19,
-      "change": -0.81,
-      "percentChange": -9,
-      "highPrice": 8.65,
-      "lowPrice": 7.68,
-      "openPrice": 8.65,
-      "previousClose": 9,
-      "lastUpdated": "2025-10-21T19:22:30.478Z"
+      "currentPrice": 7.69,
+      "change": -0.69,
+      "percentChange": -8.2339,
+      "highPrice": 8.13,
+      "lowPrice": 7.31,
+      "openPrice": 7.585,
+      "previousClose": 8.38,
+      "lastUpdated": "2025-10-23T02:45:23.407Z"
     }
   },
   {
@@ -1024,14 +1024,14 @@
     "symbol": "SOUN",
     "notes": "Voice AI infrastructure; automotive and consumer integrations",
     "priceDetails": {
-      "currentPrice": 18.1151,
-      "change": -0.9449,
-      "percentChange": -4.9575,
-      "highPrice": 19.35,
-      "lowPrice": 18.05,
-      "openPrice": 19.17,
-      "previousClose": 19.06,
-      "lastUpdated": "2025-10-21T19:22:31.656Z"
+      "currentPrice": 17.76,
+      "change": -0.47,
+      "percentChange": -2.5782,
+      "highPrice": 18.17,
+      "lowPrice": 16.56,
+      "openPrice": 17.93,
+      "previousClose": 18.23,
+      "lastUpdated": "2025-10-23T02:45:24.581Z"
     }
   },
   {
@@ -1039,14 +1039,14 @@
     "symbol": "RXRX",
     "notes": "AI/ML-driven drug discovery; partnerships with Roche and Bayer.",
     "priceDetails": {
-      "currentPrice": 6.035,
-      "change": -0.645,
-      "percentChange": -9.6557,
-      "highPrice": 6.6983,
-      "lowPrice": 6,
-      "openPrice": 6.66,
-      "previousClose": 6.68,
-      "lastUpdated": "2025-10-21T19:22:32.834Z"
+      "currentPrice": 5.75,
+      "change": -0.36,
+      "percentChange": -5.892,
+      "highPrice": 6.31,
+      "lowPrice": 5.58,
+      "openPrice": 6.07,
+      "previousClose": 6.11,
+      "lastUpdated": "2025-10-23T02:45:25.761Z"
     }
   },
   {
@@ -1054,14 +1054,14 @@
     "symbol": "SSTI",
     "notes": "AI-powered public safety (ShotSpotter) and analytics for municipalities.",
     "priceDetails": {
-      "currentPrice": 11.32,
-      "change": -0.02,
-      "percentChange": -0.1764,
-      "highPrice": 11.4299,
-      "lowPrice": 11.15,
-      "openPrice": 11.33,
-      "previousClose": 11.34,
-      "lastUpdated": "2025-10-21T19:22:34.018Z"
+      "currentPrice": 10.92,
+      "change": -0.48,
+      "percentChange": -4.2105,
+      "highPrice": 11.6067,
+      "lowPrice": 10.85,
+      "openPrice": 11.44,
+      "previousClose": 11.4,
+      "lastUpdated": "2025-10-23T02:45:26.947Z"
     }
   },
   {
@@ -1075,14 +1075,14 @@
     "symbol": "ABSI",
     "notes": "AI-native protein design and biologics engineering platform.",
     "priceDetails": {
-      "currentPrice": 4.52,
-      "change": -0.285,
-      "percentChange": -5.9313,
-      "highPrice": 4.7699,
-      "lowPrice": 4.48,
-      "openPrice": 4.72,
-      "previousClose": 4.805,
-      "lastUpdated": "2025-10-21T19:22:36.380Z"
+      "currentPrice": 4.285,
+      "change": -0.325,
+      "percentChange": -7.0499,
+      "highPrice": 4.62,
+      "lowPrice": 4.13,
+      "openPrice": 4.54,
+      "previousClose": 4.61,
+      "lastUpdated": "2025-10-23T02:45:29.327Z"
     }
   },
   {
@@ -1090,14 +1090,14 @@
     "symbol": "ACHR",
     "notes": "eVTOL air taxi developer; nearing FAA certification milestones.",
     "priceDetails": {
-      "currentPrice": 11.3835,
-      "change": -0.5965,
-      "percentChange": -4.9791,
-      "highPrice": 11.97,
-      "lowPrice": 11.375,
-      "openPrice": 11.9,
-      "previousClose": 11.98,
-      "lastUpdated": "2025-10-21T19:22:37.566Z"
+      "currentPrice": 10.86,
+      "change": -0.55,
+      "percentChange": -4.8203,
+      "highPrice": 11.39,
+      "lowPrice": 10.38,
+      "openPrice": 11.26,
+      "previousClose": 11.41,
+      "lastUpdated": "2025-10-23T02:45:30.502Z"
     }
   },
   {
@@ -1111,14 +1111,14 @@
     "symbol": "STEM",
     "notes": "AI software + storage for grid optimization and DER orchestration.",
     "priceDetails": {
-      "currentPrice": 24.38,
-      "change": -0.21,
-      "percentChange": -0.854,
-      "highPrice": 25.425,
-      "lowPrice": 23.15,
-      "openPrice": 25.01,
-      "previousClose": 24.59,
-      "lastUpdated": "2025-10-21T19:22:39.930Z"
+      "currentPrice": 20.75,
+      "change": -2.9,
+      "percentChange": -12.2622,
+      "highPrice": 23,
+      "lowPrice": 19.755,
+      "openPrice": 22.94,
+      "previousClose": 23.65,
+      "lastUpdated": "2025-10-23T02:45:32.861Z"
     }
   },
   {
@@ -1126,14 +1126,14 @@
     "symbol": "ENVX",
     "notes": "Silicon-anode battery technology targeting consumer & EV segments.",
     "priceDetails": {
-      "currentPrice": 11.87,
-      "change": -0.8,
-      "percentChange": -6.3141,
-      "highPrice": 12.64,
-      "lowPrice": 11.87,
-      "openPrice": 12.64,
-      "previousClose": 12.67,
-      "lastUpdated": "2025-10-21T19:22:41.116Z"
+      "currentPrice": 11.215,
+      "change": -0.635,
+      "percentChange": -5.3586,
+      "highPrice": 11.7285,
+      "lowPrice": 10.84,
+      "openPrice": 11.6,
+      "previousClose": 11.85,
+      "lastUpdated": "2025-10-23T02:45:34.052Z"
     }
   },
   {
@@ -1147,14 +1147,14 @@
     "symbol": "PATH",
     "notes": "Enterprise process automation with AI copilots; broad platform adoption.",
     "priceDetails": {
-      "currentPrice": 16.3035,
-      "change": 0.3735,
-      "percentChange": 2.3446,
-      "highPrice": 16.59,
-      "lowPrice": 15.425,
-      "openPrice": 15.93,
-      "previousClose": 15.93,
-      "lastUpdated": "2025-10-21T19:22:43.520Z"
+      "currentPrice": 15.03,
+      "change": -1.25,
+      "percentChange": -7.6781,
+      "highPrice": 15.83,
+      "lowPrice": 14.7,
+      "openPrice": 15.8,
+      "previousClose": 16.28,
+      "lastUpdated": "2025-10-23T02:45:36.418Z"
     }
   },
   {
@@ -1162,14 +1162,14 @@
     "symbol": "IOT",
     "notes": "Industrial IoT telemetry & analytics; AI for fleets/operations.",
     "priceDetails": {
-      "currentPrice": 39,
-      "change": 1.79,
-      "percentChange": 4.8105,
-      "highPrice": 39.005,
-      "lowPrice": 37.05,
-      "openPrice": 37.29,
-      "previousClose": 37.21,
-      "lastUpdated": "2025-10-21T19:22:44.709Z"
+      "currentPrice": 38.14,
+      "change": -1.01,
+      "percentChange": -2.5798,
+      "highPrice": 39.25,
+      "lowPrice": 37.74,
+      "openPrice": 38.83,
+      "previousClose": 39.15,
+      "lastUpdated": "2025-10-23T02:45:37.599Z"
     }
   }
 ]
