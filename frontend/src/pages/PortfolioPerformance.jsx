@@ -26,7 +26,15 @@ import {
   InputGroup,
   InputLeftElement,
   Select,
-  Tooltip
+  Tooltip,
+  useDisclosure,
+  Drawer,
+  DrawerBody,
+  DrawerHeader,
+  DrawerOverlay,
+  DrawerContent,
+  DrawerCloseButton,
+  IconButton
 } from '@chakra-ui/react'
 import {
   FaChartLine,
@@ -44,11 +52,15 @@ import {
   FaUniversity,
   FaLaptopCode,
   FaChartPie,
-  FaAtom
+  FaAtom,
+  FaBars,
+  FaCrown,
+  FaTrophy
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
 
 function PortfolioPerformance() {
+  const { isOpen: isMobileMenuOpen, onOpen: onMobileMenuOpen, onClose: onMobileMenuClose } = useDisclosure()
   const [currentAssets, setCurrentAssets] = useState([])
   const [inceptionAssets, setInceptionAssets] = useState([])
   const [filteredAssets, setFilteredAssets] = useState([])
@@ -382,7 +394,9 @@ function PortfolioPerformance() {
                 Affect.fund
               </Heading>
             </HStack>
-            <HStack spacing={4}>
+
+            {/* Desktop Navigation */}
+            <HStack spacing={4} display={{ base: "none", md: "flex" }}>
               <Button
                 variant="outline"
                 size="sm"
@@ -390,14 +404,158 @@ function PortfolioPerformance() {
                 color="#1DB954"
                 _hover={{ bg: "#1DB954", color: "white" }}
                 as={RouterLink}
-                to="/"
+                to="/pulse"
               >
-                Back to Home
+                Market Pulse
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/portfolio"
+                bg="#1DB954"
+                color="white"
+              >
+                Portfolio
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/news"
+              >
+                News Hub
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#FFD700"
+                color="#FFD700"
+                _hover={{ bg: "#FFD700", color: "black" }}
+                as={RouterLink}
+                to="/ai-predictions"
+                leftIcon={<FaCrown />}
+              >
+                AI Predictions
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#FF6B6B"
+                color="#FF6B6B"
+                _hover={{ bg: "#FF6B6B", color: "white" }}
+                as={RouterLink}
+                to="/top-performers"
+                leftIcon={<FaTrophy />}
+              >
+                Top Performers
               </Button>
             </HStack>
+
+            {/* Mobile Menu Button */}
+            <IconButton
+              display={{ base: "flex", md: "none" }}
+              onClick={onMobileMenuOpen}
+              icon={<FaBars />}
+              variant="outline"
+              borderColor="#1DB954"
+              color="#1DB954"
+              _hover={{ bg: "#1DB954", color: "white" }}
+              aria-label="Open menu"
+            />
           </Flex>
         </Container>
       </Box>
+
+      {/* Mobile Navigation Drawer */}
+      <Drawer isOpen={isMobileMenuOpen} placement="right" onClose={onMobileMenuClose}>
+        <DrawerOverlay />
+        <DrawerContent bg="#121212" borderLeft="1px solid" borderColor="#2a2a2a">
+          <DrawerCloseButton color="#1DB954" />
+          <DrawerHeader color="#1DB954" borderBottom="1px solid" borderColor="#2a2a2a">
+            Menu
+          </DrawerHeader>
+          <DrawerBody>
+            <VStack spacing={4} align="stretch" pt={4}>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/pulse"
+                onClick={onMobileMenuClose}
+                w="full"
+              >
+                Market Pulse
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/portfolio"
+                onClick={onMobileMenuClose}
+                w="full"
+                bg="#1DB954"
+                color="white"
+              >
+                Portfolio
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/news"
+                onClick={onMobileMenuClose}
+                w="full"
+              >
+                News Hub
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#FFD700"
+                color="#FFD700"
+                _hover={{ bg: "#FFD700", color: "black" }}
+                as={RouterLink}
+                to="/ai-predictions"
+                onClick={onMobileMenuClose}
+                w="full"
+                leftIcon={<FaCrown />}
+              >
+                AI Predictions
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#FF6B6B"
+                color="#FF6B6B"
+                _hover={{ bg: "#FF6B6B", color: "white" }}
+                as={RouterLink}
+                to="/top-performers"
+                onClick={onMobileMenuClose}
+                w="full"
+                leftIcon={<FaTrophy />}
+              >
+                Top Performers
+              </Button>
+            </VStack>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
 
       {/* Breaking News Banner */}
       <Box bg="linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%)" borderBottom="2px solid" borderColor="blue.700">

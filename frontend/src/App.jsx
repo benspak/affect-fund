@@ -79,7 +79,8 @@ import {
   FaBars,
   FaArrowDown,
   FaCrown,
-  FaNewspaper
+  FaNewspaper,
+  FaTrophy
 } from 'react-icons/fa'
 import { Link as RouterLink } from 'react-router-dom'
 
@@ -98,6 +99,7 @@ const HackerNoonFinance = lazy(() => import('./pages/HackerNoonFinance'))
 const LinkedInNews = lazy(() => import('./pages/LinkedInNews'))
 const YahooGainers = lazy(() => import('./pages/YahooGainers'))
 const AIPredictions = lazy(() => import('./pages/AIPredictions'))
+const TopPerformers = lazy(() => import('./pages/TopPerformers'))
 
 // Loading fallback component for lazy-loaded pages
 function PageLoadingFallback() {
@@ -411,15 +413,14 @@ function HomePage() {
               <Button
                 variant="outline"
                 size="sm"
-                borderColor="#1DB954"
-                color="#1DB954"
-                _hover={{ bg: "#1DB954", color: "white" }}
-                as="a"
-                href="https://tidycal.com/benvspak/investment-consultation"
-                target="_blank"
-                rel="noopener noreferrer"
+                borderColor="#FF6B6B"
+                color="#FF6B6B"
+                _hover={{ bg: "#FF6B6B", color: "white" }}
+                as={RouterLink}
+                to="/top-performers"
+                leftIcon={<FaTrophy />}
               >
-                Schedule Meeting
+                Top Performers
               </Button>
             </HStack>
 
@@ -490,17 +491,30 @@ function HomePage() {
               <Button
                 variant="outline"
                 size="md"
-                borderColor="#1DB954"
-                color="#1DB954"
-                _hover={{ bg: "#1DB954", color: "white" }}
-                as="a"
-                href="https://tidycal.com/benvspak/investment-consultation"
-                target="_blank"
-                rel="noopener noreferrer"
+                borderColor="#FFD700"
+                color="#FFD700"
+                _hover={{ bg: "#FFD700", color: "black" }}
+                as={RouterLink}
+                to="/ai-predictions"
                 onClick={onMobileMenuClose}
                 w="full"
+                leftIcon={<FaCrown />}
               >
-                Schedule Meeting
+                AI Predictions
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#FF6B6B"
+                color="#FF6B6B"
+                _hover={{ bg: "#FF6B6B", color: "white" }}
+                as={RouterLink}
+                to="/top-performers"
+                onClick={onMobileMenuClose}
+                w="full"
+                leftIcon={<FaTrophy />}
+              >
+                Top Performers
               </Button>
             </VStack>
           </DrawerBody>
@@ -886,7 +900,7 @@ function HomePage() {
             </Text>
           </VStack>
 
-          <SimpleGrid columns={{ base: 1, md: 1 }} spacing={6} w="full">
+          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6} w="full">
 
             <Card bg="linear-gradient(135deg, #1a1a1a 0%, #2d1b69 100%)" borderRadius="xl" border="2px solid" borderColor="#FFD700">
               <CardBody>
@@ -917,56 +931,40 @@ function HomePage() {
                 </VStack>
               </CardBody>
             </Card>
+
+            <Card bg="linear-gradient(135deg, #1a1a1a 0%, #8B0000 100%)" borderRadius="xl" border="2px solid" borderColor="#FF6B6B">
+              <CardBody>
+                <VStack spacing={4}>
+                  <HStack spacing={2}>
+                    <Icon as={FaTrophy} boxSize={10} color="#FF6B6B" />
+                    <Icon as={FaChartLine} boxSize={6} color="#FF6B6B" />
+                  </HStack>
+                  <Heading size="md" color="white">Top Performers</Heading>
+                  <Text color="gray.300" fontSize="sm" textAlign="center">
+                    Comprehensive view of best performing assets across portfolio and tracked markets
+                  </Text>
+                  <VStack spacing={2} w="full">
+                    <Badge colorScheme="red" variant="solid" fontSize="sm">ANALYSIS</Badge>
+                    <Button
+                      size="sm"
+                      bg="#FF6B6B"
+                      color="white"
+                      _hover={{ bg: "#DC143C" }}
+                      as={RouterLink}
+                      to="/top-performers"
+                      w="full"
+                      leftIcon={<FaTrophy />}
+                    >
+                      View Top Performers
+                    </Button>
+                  </VStack>
+                </VStack>
+              </CardBody>
+            </Card>
           </SimpleGrid>
         </VStack>
       </Container>
 
-      <Divider borderColor="#2a2a2a" />
-
-      {/* Investment Strategy */}
-      <Container maxW="7xl" py={12}>
-        <VStack spacing={8}>
-          <Heading size="xl" color="white" textAlign="center">
-            Investment Strategy
-          </Heading>
-
-          <Card bg="#1a1a1a" borderRadius="xl" border="1px solid" borderColor="#1DB954" w="full">
-            <CardBody>
-              <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={6}>
-                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaRocket} color="#1DB954" boxSize={8} />
-                  <Text color="gray.400" fontSize="sm" textAlign="center">Target Annual Return</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="2xl" textAlign="center">20-25%</Text>
-                  <Text color="gray.500" fontSize="xs" textAlign="center">vs. 10-12% for S&P 500</Text>
-                </VStack>
-
-                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaShieldAlt} color="yellow.400" boxSize={8} />
-                  <Text color="gray.400" fontSize="sm" textAlign="center">Risk Level</Text>
-                  <Text color="yellow.400" fontWeight="bold" fontSize="2xl" textAlign="center">Moderate</Text>
-                  <Text color="gray.500" fontSize="xs" textAlign="center">Balanced growth strategy</Text>
-                </VStack>
-
-                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaChartLine} color="#1DB954" boxSize={8} />
-                  <Text color="gray.400" fontSize="sm" textAlign="center">Investment Style</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="xl" textAlign="center">Long-Term Growth</Text>
-                  <Text color="gray.500" fontSize="xs" textAlign="center">25+ year time horizon</Text>
-                </VStack>
-
-                <VStack spacing={3} p={4} bg="#121212" borderRadius="md" border="1px solid" borderColor="#2a2a2a">
-                  <Icon as={FaAward} color="#1DB954" boxSize={8} />
-                  <Text color="gray.400" fontSize="sm" textAlign="center">Target Alpha</Text>
-                  <Text color="#1DB954" fontWeight="bold" fontSize="2xl" textAlign="center">+10-15%</Text>
-                  <Text color="gray.500" fontSize="xs" textAlign="center">Market outperformance</Text>
-                </VStack>
-              </SimpleGrid>
-            </CardBody>
-          </Card>
-        </VStack>
-      </Container>
-
-      <Divider borderColor="#2a2a2a" />
 
       {/* Risk Disclosure */}
       <Container maxW="7xl" py={12}>
@@ -1002,46 +1000,6 @@ function HomePage() {
         </Card>
       </Container>
 
-      {/* CTA Section */}
-      <Container maxW="7xl" py={12}>
-        <Card bg="#1a1a1a" borderRadius="xl" border="2px solid" borderColor="#1DB954">
-          <CardBody p={8}>
-            <VStack spacing={6} textAlign="center">
-              <VStack spacing={3}>
-                <Heading size="lg" color="white">
-                  Schedule an Investment Consultation
-                </Heading>
-                <Text fontSize="md" color="gray.300" maxW="2xl">
-                  Discuss your investment goals and learn how Affect.fund can help you
-                  build wealth through our professionally managed portfolio.
-                </Text>
-              </VStack>
-
-              <Button
-                size="lg"
-                bg="#1DB954"
-                color="white"
-                leftIcon={<FaUsers />}
-                _hover={{ bg: "#1ed760" }}
-                px={8}
-                py={6}
-                fontSize="lg"
-                borderRadius="xl"
-                as="a"
-                href="https://tidycal.com/benvspak/investment-consultation"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Schedule Meeting
-              </Button>
-
-              <Text fontSize="sm" color="gray.400" textAlign="center">
-                Minimum investment: $10,000 • Professional portfolio management
-              </Text>
-            </VStack>
-          </CardBody>
-        </Card>
-      </Container>
 
       {/* Footer */}
       <Box bg="#121212" py={8} borderTop="1px solid" borderColor="#2a2a2a">
@@ -1058,6 +1016,10 @@ function HomePage() {
               <Text>•</Text>
               <Link as={RouterLink} to="/risk-disclosures" _hover={{ color: "#1DB954" }}>
                 Risk Disclosures
+              </Link>
+              <Text>•</Text>
+              <Link as={RouterLink} to="/top-performers" _hover={{ color: "#FF6B6B" }}>
+                Top Performers
               </Link>
             </HStack>
             <Text color="gray.400" textAlign="center" fontSize="sm">
@@ -1095,6 +1057,7 @@ function App() {
           <Route path="/news/linkedin" element={<LinkedInNews />} />
           <Route path="/news/yahoo-gainers" element={<YahooGainers />} />
           <Route path="/ai-predictions" element={<AIPredictions />} />
+          <Route path="/top-performers" element={<TopPerformers />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/risk-disclosures" element={<RiskDisclosures />} />

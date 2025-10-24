@@ -1,7 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
+import {
+  Box,
+  Container,
+  Heading,
+  Text,
+  Button,
+  VStack,
+  HStack,
+  Flex,
+  Icon,
+  useDisclosure,
+  Drawer,
+  DrawerBody,
+  DrawerHeader,
+  DrawerOverlay,
+  DrawerContent,
+  DrawerCloseButton,
+  IconButton
+} from '@chakra-ui/react';
+import {
+  FaBars,
+  FaCrown,
+  FaTrophy
+} from 'react-icons/fa';
 
 const NewsHub = () => {
+  const { isOpen: isMobileMenuOpen, onOpen: onMobileMenuOpen, onClose: onMobileMenuClose } = useDisclosure();
   const [entrepreneurArticles, setEntrepreneurArticles] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -20,41 +45,6 @@ const NewsHub = () => {
       });
   }, []);
 
-  const headerStyles = {
-    container: {
-      backgroundColor: '#121212',
-      borderBottom: '1px solid #2a2a2a',
-      padding: '1rem 0'
-    },
-    innerContainer: {
-      maxWidth: '1280px',
-      margin: '0 auto',
-      padding: '0 1rem',
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center'
-    },
-    logo: {
-      fontSize: '1.5rem',
-      fontWeight: 'bold',
-      color: '#1DB954',
-      textDecoration: 'none',
-      cursor: 'pointer'
-    },
-    button: {
-      padding: '0.5rem 1rem',
-      borderRadius: '0.375rem',
-      border: '1px solid #1DB954',
-      color: '#1DB954',
-      backgroundColor: 'transparent',
-      fontSize: '0.875rem',
-      fontWeight: '500',
-      cursor: 'pointer',
-      textDecoration: 'none',
-      transition: 'all 0.3s',
-      display: 'inline-block'
-    }
-  };
 
   const newsCategories = [
     {
@@ -137,29 +127,178 @@ const NewsHub = () => {
   ];
 
   return (
-    <div style={{ backgroundColor: '#191414', minHeight: '100vh' }}>
-      {/* Header Navigation */}
-      <header style={headerStyles.container}>
-        <div style={headerStyles.innerContainer}>
-          <RouterLink to="/" style={headerStyles.logo}>
-            Affect.fund
-          </RouterLink>
-          <RouterLink
-            to="/"
-            style={headerStyles.button}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#1DB954';
-              e.currentTarget.style.color = 'white';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'transparent';
-              e.currentTarget.style.color = '#1DB954';
-            }}
-          >
-            Back to Fund
-          </RouterLink>
-        </div>
-      </header>
+    <Box minH="100vh" bg="#191414">
+      {/* Header */}
+      <Box bg="#121212" borderBottom="1px solid" borderColor="#2a2a2a" py={4}>
+        <Container maxW="7xl">
+          <Flex justify="space-between" align="center">
+            <HStack spacing={4}>
+              <Heading size="lg" color="#1DB954" as={RouterLink} to="/" cursor="pointer">
+                Affect.fund
+              </Heading>
+            </HStack>
+
+            {/* Desktop Navigation */}
+            <HStack spacing={4} display={{ base: "none", md: "flex" }}>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/pulse"
+              >
+                Market Pulse
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/portfolio"
+              >
+                Portfolio
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/news"
+                bg="#1DB954"
+                color="white"
+              >
+                News Hub
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#FFD700"
+                color="#FFD700"
+                _hover={{ bg: "#FFD700", color: "black" }}
+                as={RouterLink}
+                to="/ai-predictions"
+                leftIcon={<FaCrown />}
+              >
+                AI Predictions
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                borderColor="#FF6B6B"
+                color="#FF6B6B"
+                _hover={{ bg: "#FF6B6B", color: "white" }}
+                as={RouterLink}
+                to="/top-performers"
+                leftIcon={<FaTrophy />}
+              >
+                Top Performers
+              </Button>
+            </HStack>
+
+            {/* Mobile Menu Button */}
+            <IconButton
+              display={{ base: "flex", md: "none" }}
+              onClick={onMobileMenuOpen}
+              icon={<FaBars />}
+              variant="outline"
+              borderColor="#1DB954"
+              color="#1DB954"
+              _hover={{ bg: "#1DB954", color: "white" }}
+              aria-label="Open menu"
+            />
+          </Flex>
+        </Container>
+      </Box>
+
+      {/* Mobile Navigation Drawer */}
+      <Drawer isOpen={isMobileMenuOpen} placement="right" onClose={onMobileMenuClose}>
+        <DrawerOverlay />
+        <DrawerContent bg="#121212" borderLeft="1px solid" borderColor="#2a2a2a">
+          <DrawerCloseButton color="#1DB954" />
+          <DrawerHeader color="#1DB954" borderBottom="1px solid" borderColor="#2a2a2a">
+            Menu
+          </DrawerHeader>
+          <DrawerBody>
+            <VStack spacing={4} align="stretch" pt={4}>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/pulse"
+                onClick={onMobileMenuClose}
+                w="full"
+              >
+                Market Pulse
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/portfolio"
+                onClick={onMobileMenuClose}
+                w="full"
+              >
+                Portfolio
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#1DB954"
+                color="#1DB954"
+                _hover={{ bg: "#1DB954", color: "white" }}
+                as={RouterLink}
+                to="/news"
+                onClick={onMobileMenuClose}
+                w="full"
+                bg="#1DB954"
+                color="white"
+              >
+                News Hub
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#FFD700"
+                color="#FFD700"
+                _hover={{ bg: "#FFD700", color: "black" }}
+                as={RouterLink}
+                to="/ai-predictions"
+                onClick={onMobileMenuClose}
+                w="full"
+                leftIcon={<FaCrown />}
+              >
+                AI Predictions
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                borderColor="#FF6B6B"
+                color="#FF6B6B"
+                _hover={{ bg: "#FF6B6B", color: "white" }}
+                as={RouterLink}
+                to="/top-performers"
+                onClick={onMobileMenuClose}
+                w="full"
+                leftIcon={<FaTrophy />}
+              >
+                Top Performers
+              </Button>
+            </VStack>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
 
       {/* Breaking News Banner */}
       <div style={{
@@ -406,7 +545,7 @@ const NewsHub = () => {
           </div>
         </div>
       </main>
-    </div>
+    </Box>
   );
 };
 
