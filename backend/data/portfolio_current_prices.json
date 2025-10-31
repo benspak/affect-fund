@@ -3,1066 +3,427 @@
     "company": "NVIDIA Corporation",
     "symbol": "NVDA",
     "notes": "GPU and AI acceleration leader; core beneficiary of global AI model proliferation.",
-    "priceDetails": {
-      "currentPrice": 201.03,
-      "change": 9.54,
-      "percentChange": 4.982,
-      "highPrice": 203.15,
-      "lowPrice": 191.91,
-      "openPrice": 193.05,
-      "previousClose": 191.49,
-      "lastUpdated": "2025-10-28T23:29:59.754Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Advanced Micro Devices",
     "symbol": "AMD",
     "notes": "AI compute and data center growth; GPU/CPU innovation leader.",
-    "priceDetails": {
-      "currentPrice": 258.01,
-      "change": -1.66,
-      "percentChange": -0.6393,
-      "highPrice": 264.58,
-      "lowPrice": 257,
-      "openPrice": 259.14,
-      "previousClose": 259.67,
-      "lastUpdated": "2025-10-28T23:30:00.939Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "ASML Holding N.V.",
     "symbol": "ASML",
     "notes": "Only EUV lithography provider; essential for advanced semiconductor production.",
-    "priceDetails": {
-      "currentPrice": 1052.48,
-      "change": -7.5,
-      "percentChange": -0.7076,
-      "highPrice": 1060.64,
-      "lowPrice": 1051.73,
-      "openPrice": 1056.8,
-      "previousClose": 1059.98,
-      "lastUpdated": "2025-10-28T23:30:02.135Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Taiwan Semiconductor Manufacturing Co.",
     "symbol": "TSM",
     "notes": "Global semiconductor foundry backbone; increasing AI chip orders.",
-    "priceDetails": {
-      "currentPrice": 301.53,
-      "change": 3.28,
-      "percentChange": 1.0997,
-      "highPrice": 302.13,
-      "lowPrice": 296.08,
-      "openPrice": 298.315,
-      "previousClose": 298.25,
-      "lastUpdated": "2025-10-28T23:30:03.309Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Broadcom Inc.",
     "symbol": "AVGO",
     "notes": "Networking and AI accelerator infrastructure.",
-    "priceDetails": {
-      "currentPrice": 372.97,
-      "change": 10.92,
-      "percentChange": 3.0162,
-      "highPrice": 374.06,
-      "lowPrice": 362.5,
-      "openPrice": 362.62,
-      "previousClose": 362.05,
-      "lastUpdated": "2025-10-28T23:30:04.483Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "MongoDB Inc.",
     "symbol": "MDB",
     "notes": "Leading AI-ready database platform for scalable compute workloads.",
-    "priceDetails": {
-      "currentPrice": 336.46,
-      "change": -3.71,
-      "percentChange": -1.0906,
-      "highPrice": 343.82,
-      "lowPrice": 335.8795,
-      "openPrice": 343,
-      "previousClose": 340.17,
-      "lastUpdated": "2025-10-28T23:30:05.690Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Atlassian Corp.",
     "symbol": "TEAM",
     "notes": "Software collaboration infrastructure leveraged by AI development teams.",
-    "priceDetails": {
-      "currentPrice": 163.96,
-      "change": -0.3,
-      "percentChange": -0.1826,
-      "highPrice": 164.8804,
-      "lowPrice": 162.06,
-      "openPrice": 163.9,
-      "previousClose": 164.26,
-      "lastUpdated": "2025-10-28T23:30:06.862Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "EPAM Systems Inc.",
     "symbol": "EPAM",
     "notes": "Digital transformation partner supporting AI and automation initiatives.",
-    "priceDetails": {
-      "currentPrice": 161.9,
-      "change": -0.55,
-      "percentChange": -0.3386,
-      "highPrice": 163.27,
-      "lowPrice": 159.9,
-      "openPrice": 161.18,
-      "previousClose": 162.45,
-      "lastUpdated": "2025-10-28T23:30:08.038Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Cameco Corporation",
     "symbol": "CCJ",
     "notes": "Tier-one uranium supplier; benefiting from nuclear power expansion.",
-    "priceDetails": {
-      "currentPrice": 106.91,
-      "change": 20.29,
-      "percentChange": 23.4242,
-      "highPrice": 110.155,
-      "lowPrice": 98,
-      "openPrice": 100.53,
-      "previousClose": 86.62,
-      "lastUpdated": "2025-10-28T23:30:09.228Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Ur-Energy Inc.",
     "symbol": "URG",
     "notes": "US-based uranium developer; supports domestic nuclear growth.",
-    "priceDetails": {
-      "currentPrice": 1.69,
-      "change": 0.11,
-      "percentChange": 6.962,
-      "highPrice": 1.72,
-      "lowPrice": 1.61,
-      "openPrice": 1.65,
-      "previousClose": 1.58,
-      "lastUpdated": "2025-10-28T23:30:10.423Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "BHP Group",
     "symbol": "BHP",
     "notes": "Diversified mining giant with lithium, copper, and uranium exposure.",
-    "priceDetails": {
-      "currentPrice": 57.13,
-      "change": 0.75,
-      "percentChange": 1.3303,
-      "highPrice": 57.61,
-      "lowPrice": 56.42,
-      "openPrice": 56.6,
-      "previousClose": 56.38,
-      "lastUpdated": "2025-10-28T23:30:11.599Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Rio Tinto plc",
     "symbol": "RIO",
     "notes": "Global mining leader supplying copper, lithium, and rare earths.",
-    "priceDetails": {
-      "currentPrice": 71.99,
-      "change": 1.06,
-      "percentChange": 1.4944,
-      "highPrice": 72.2,
-      "lowPrice": 70.89,
-      "openPrice": 71.02,
-      "previousClose": 70.93,
-      "lastUpdated": "2025-10-28T23:30:12.777Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Global X Lithium & Battery Tech ETF",
     "symbol": "LIT",
     "notes": "Exposure to global EV battery and energy storage technologies.",
-    "priceDetails": {
-      "currentPrice": 60.37,
-      "change": 0.99,
-      "percentChange": 1.6672,
-      "highPrice": 60.6477,
-      "lowPrice": 59.89,
-      "openPrice": 60.38,
-      "previousClose": 59.38,
-      "lastUpdated": "2025-10-28T23:30:13.952Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Hithium",
     "symbol": "HTHIY",
     "notes": "Lithium-ion battery manufacturer; expanding renewable infrastructure.",
-    "priceDetails": {
-      "currentPrice": 31.01,
-      "change": 0.93,
-      "percentChange": 3.0918,
-      "highPrice": 31.8,
-      "lowPrice": 30.6,
-      "openPrice": 31.58,
-      "previousClose": 30.08,
-      "lastUpdated": "2025-10-28T23:30:15.169Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "VanEck Ethereum ETF",
     "symbol": "EETH",
     "notes": "Regulated spot ETH ETF; institutional exposure.",
-    "priceDetails": {
-      "currentPrice": 62.37,
-      "change": -2.55,
-      "percentChange": -3.9279,
-      "highPrice": 64.4189,
-      "lowPrice": 62.24,
-      "openPrice": 64.09,
-      "previousClose": 64.92,
-      "lastUpdated": "2025-10-28T23:30:16.359Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "D-Wave Quantum Inc.",
     "symbol": "QBTS",
     "notes": "Quantum computing firm intersecting with blockchain cryptography.",
-    "priceDetails": {
-      "currentPrice": 32,
-      "change": -3.04,
-      "percentChange": -8.6758,
-      "highPrice": 36.57,
-      "lowPrice": 31.85,
-      "openPrice": 35.2954,
-      "previousClose": 35.04,
-      "lastUpdated": "2025-10-28T23:30:17.538Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Eli Lilly and Company",
     "symbol": "LLY",
     "notes": "GLP-1 weight-loss and longevity therapeutics leader.",
-    "priceDetails": {
-      "currentPrice": 820.1,
-      "change": -6.31,
-      "percentChange": -0.7635,
-      "highPrice": 829.4599,
-      "lowPrice": 814.053,
-      "openPrice": 826,
-      "previousClose": 826.41,
-      "lastUpdated": "2025-10-28T23:30:18.717Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Novo Nordisk A/S",
     "symbol": "NVO",
     "notes": "Obesity and diabetes biotech leader with expanding R&D.",
-    "priceDetails": {
-      "currentPrice": 52.05,
-      "change": -0.84,
-      "percentChange": -1.5882,
-      "highPrice": 52.88,
-      "lowPrice": 51.5,
-      "openPrice": 52.81,
-      "previousClose": 52.89,
-      "lastUpdated": "2025-10-28T23:30:19.892Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Vertex Pharmaceuticals",
     "symbol": "VRTX",
     "notes": "Gene-editing and rare disease therapies driving growth.",
-    "priceDetails": {
-      "currentPrice": 422.39,
-      "change": 2.22,
-      "percentChange": 0.5284,
-      "highPrice": 422.57,
-      "lowPrice": 417.365,
-      "openPrice": 418,
-      "previousClose": 420.17,
-      "lastUpdated": "2025-10-28T23:30:21.077Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "CRISPR Therapeutics",
     "symbol": "CRSP",
     "notes": "Pioneer in gene editing with clinical-stage success.",
-    "priceDetails": {
-      "currentPrice": 64.17,
-      "change": -1.55,
-      "percentChange": -2.3585,
-      "highPrice": 65.71,
-      "lowPrice": 63.59,
-      "openPrice": 65.66,
-      "previousClose": 65.72,
-      "lastUpdated": "2025-10-28T23:30:22.261Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Block, Inc.",
     "symbol": "XYZ",
     "notes": "AI-powered fintech ecosystem integrating payments, bitcoin, and lending.",
-    "priceDetails": {
-      "currentPrice": 80.18,
-      "change": 0.03,
-      "percentChange": 0.0374,
-      "highPrice": 81.7,
-      "lowPrice": 79.77,
-      "openPrice": 80.16,
-      "previousClose": 80.15,
-      "lastUpdated": "2025-10-28T23:30:23.432Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "PayPal Holdings, Inc.",
     "symbol": "PYPL",
     "notes": "Global payment platform integrating AI fraud prevention.",
-    "priceDetails": {
-      "currentPrice": 73.02,
-      "change": 2.77,
-      "percentChange": 3.9431,
-      "highPrice": 79.215,
-      "lowPrice": 72.83,
-      "openPrice": 76.21,
-      "previousClose": 70.25,
-      "lastUpdated": "2025-10-28T23:30:24.683Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Pagaya Technologies",
     "symbol": "PGY",
     "notes": "AI lending platform with real-time credit decision automation.",
-    "priceDetails": {
-      "currentPrice": 28.47,
-      "change": -0.54,
-      "percentChange": -1.8614,
-      "highPrice": 29.26,
-      "lowPrice": 28.19,
-      "openPrice": 29.185,
-      "previousClose": 29.01,
-      "lastUpdated": "2025-10-28T23:30:25.880Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "SoFi Technologies",
     "symbol": "SOFI",
     "notes": "Full-service AI-driven digital bank.",
-    "priceDetails": {
-      "currentPrice": 31.66,
-      "change": 1.66,
-      "percentChange": 5.5333,
-      "highPrice": 31.98,
-      "lowPrice": 28.8,
-      "openPrice": 30.99,
-      "previousClose": 30,
-      "lastUpdated": "2025-10-28T23:30:27.359Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "ARK Fintech Innovation ETF",
     "symbol": "ARKF",
     "notes": "ETF offering exposure to leading global fintech disruptors.",
-    "priceDetails": {
-      "currentPrice": 58.14,
-      "change": -0.32,
-      "percentChange": -0.5474,
-      "highPrice": 58.63,
-      "lowPrice": 58.14,
-      "openPrice": 58.62,
-      "previousClose": 58.46,
-      "lastUpdated": "2025-10-28T23:30:28.548Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Microsoft Corporation",
     "symbol": "MSFT",
     "notes": "AI infrastructure leader with Azure cloud, Copilot, and OpenAI partnership.",
-    "priceDetails": {
-      "currentPrice": 542.07,
-      "change": 10.55,
-      "percentChange": 1.9849,
-      "highPrice": 553.72,
-      "lowPrice": 540.77,
-      "openPrice": 550,
-      "previousClose": 531.52,
-      "lastUpdated": "2025-10-28T23:30:29.730Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Meta Platforms Inc.",
     "symbol": "META",
     "notes": "Social media and AI research leader; investing in metaverse and LLaMA models.",
-    "priceDetails": {
-      "currentPrice": 751.44,
-      "change": 0.62,
-      "percentChange": 0.0826,
-      "highPrice": 758.4,
-      "lowPrice": 745.5201,
-      "openPrice": 752.63,
-      "previousClose": 750.82,
-      "lastUpdated": "2025-10-28T23:30:30.910Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Amazon.com Inc.",
     "symbol": "AMZN",
     "notes": "AWS cloud dominance, AI infrastructure, and e-commerce automation.",
-    "priceDetails": {
-      "currentPrice": 229.25,
-      "change": 2.28,
-      "percentChange": 1.0045,
-      "highPrice": 231.485,
-      "lowPrice": 226.21,
-      "openPrice": 228.215,
-      "previousClose": 226.97,
-      "lastUpdated": "2025-10-28T23:30:32.089Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Coinbase Global Inc.",
     "symbol": "COIN",
     "notes": "Leading US crypto exchange; gateway to digital asset ecosystem.",
-    "priceDetails": {
-      "currentPrice": 355.22,
-      "change": -6.21,
-      "percentChange": -1.7182,
-      "highPrice": 368.125,
-      "lowPrice": 354.07,
-      "openPrice": 363.23,
-      "previousClose": 361.43,
-      "lastUpdated": "2025-10-28T23:30:33.271Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "NextEra Energy Inc.",
     "symbol": "NEE",
     "notes": "Largest renewable energy producer; solar and wind infrastructure leader.",
-    "priceDetails": {
-      "currentPrice": 83.57,
-      "change": -2.46,
-      "percentChange": -2.8595,
-      "highPrice": 87.53,
-      "lowPrice": 82.91,
-      "openPrice": 87.52,
-      "previousClose": 86.03,
-      "lastUpdated": "2025-10-28T23:30:34.451Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Alibaba Group Holding Ltd.",
     "symbol": "BABA",
     "notes": "Chinese tech giant with AI, cloud computing, and e-commerce dominance.",
-    "priceDetails": {
-      "currentPrice": 176.72,
-      "change": -2.73,
-      "percentChange": -1.5213,
-      "highPrice": 179.38,
-      "lowPrice": 175.24,
-      "openPrice": 177.48,
-      "previousClose": 179.45,
-      "lastUpdated": "2025-10-28T23:30:35.629Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Palantir Technologies Inc.",
     "symbol": "PLTR",
     "notes": "AI-powered data analytics platform for enterprise and government.",
-    "priceDetails": {
-      "currentPrice": 189.6,
-      "change": 0.42,
-      "percentChange": 0.222,
-      "highPrice": 191.78,
-      "lowPrice": 186.78,
-      "openPrice": 189.48,
-      "previousClose": 189.18,
-      "lastUpdated": "2025-10-28T23:30:36.811Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "SoftBank Group Corp.",
     "symbol": "SFTBY",
     "notes": "Japanese conglomerate investing in AI, robotics, and technology ventures via Vision Fund.",
-    "priceDetails": {
-      "currentPrice": 83.66,
-      "change": 4.9,
-      "percentChange": 6.2214,
-      "highPrice": 83.93,
-      "lowPrice": 82.52,
-      "openPrice": 82.72,
-      "previousClose": 78.76,
-      "lastUpdated": "2025-10-28T23:30:37.997Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "BlackRock Inc.",
     "symbol": "BLK",
     "notes": "World's largest asset manager; leader in ETFs and institutional investment infrastructure.",
-    "priceDetails": {
-      "currentPrice": 1124.95,
-      "change": -6.36,
-      "percentChange": -0.5622,
-      "highPrice": 1138.65,
-      "lowPrice": 1124.54,
-      "openPrice": 1131.97,
-      "previousClose": 1131.31,
-      "lastUpdated": "2025-10-28T23:30:39.166Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "iShares Semiconductor ETF",
     "symbol": "SOXX",
     "notes": "Diversified semiconductor industry ETF tracking global chip manufacturers.",
-    "priceDetails": {
-      "currentPrice": 304.45,
-      "change": 0.37,
-      "percentChange": 0.1217,
-      "highPrice": 305.97,
-      "lowPrice": 302.38,
-      "openPrice": 303.46,
-      "previousClose": 304.08,
-      "lastUpdated": "2025-10-28T23:30:40.344Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "VanEck Semiconductor ETF",
     "symbol": "SMH",
     "notes": "Top semiconductor ETF with exposure to leading chip companies worldwide.",
-    "priceDetails": {
-      "currentPrice": 363.11,
-      "change": 3.17,
-      "percentChange": 0.8807,
-      "highPrice": 364.67,
-      "lowPrice": 358.46,
-      "openPrice": 359.61,
-      "previousClose": 359.94,
-      "lastUpdated": "2025-10-28T23:30:41.516Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "SPDR S&P Semiconductor ETF",
     "symbol": "XSD",
     "notes": "Equal-weighted semiconductor ETF for broader sector exposure.",
-    "priceDetails": {
-      "currentPrice": 350.42,
-      "change": -3.23,
-      "percentChange": -0.9133,
-      "highPrice": 356.995,
-      "lowPrice": 350.42,
-      "openPrice": 352.99,
-      "previousClose": 353.65,
-      "lastUpdated": "2025-10-28T23:30:42.683Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "DocuSign Inc.",
     "symbol": "DOCU",
     "notes": "E-signature and digital transaction management leader enabling remote work.",
-    "priceDetails": {
-      "currentPrice": 70.7,
-      "change": -0.74,
-      "percentChange": -1.0358,
-      "highPrice": 71.61,
-      "lowPrice": 70.28,
-      "openPrice": 71.61,
-      "previousClose": 71.44,
-      "lastUpdated": "2025-10-28T23:30:43.863Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Global X Uranium ETF",
     "symbol": "URA",
     "notes": "Comprehensive uranium mining and nuclear energy sector exposure.",
-    "priceDetails": {
-      "currentPrice": 55.02,
-      "change": 4.26,
-      "percentChange": 8.3924,
-      "highPrice": 56.11,
-      "lowPrice": 52.9315,
-      "openPrice": 53.65,
-      "previousClose": 50.76,
-      "lastUpdated": "2025-10-28T23:30:45.041Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Exxon Mobil Corporation",
     "symbol": "XOM",
     "notes": "Energy supermajor investing in traditional and renewable energy transition.",
-    "priceDetails": {
-      "currentPrice": 115.03,
-      "change": -0.91,
-      "percentChange": -0.7849,
-      "highPrice": 116.18,
-      "lowPrice": 114.99,
-      "openPrice": 115.49,
-      "previousClose": 115.94,
-      "lastUpdated": "2025-10-28T23:30:46.258Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "SPDR Portfolio S&P 500 High Dividend ETF",
     "symbol": "SPYD",
     "notes": "High-yield dividend ETF focused on income generation from S&P 500 stocks.",
-    "priceDetails": {
-      "currentPrice": 43.6,
-      "change": -0.46,
-      "percentChange": -1.044,
-      "highPrice": 43.98,
-      "lowPrice": 43.54,
-      "openPrice": 43.93,
-      "previousClose": 44.06,
-      "lastUpdated": "2025-10-28T23:30:47.492Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "First Trust Rising Dividend Achievers ETF",
     "symbol": "RDVY",
     "notes": "Dividend growth ETF targeting companies with consistent payout increases.",
-    "priceDetails": {
-      "currentPrice": 68.09,
-      "change": -0.22,
-      "percentChange": -0.3221,
-      "highPrice": 68.345,
-      "lowPrice": 68.005,
-      "openPrice": 68.21,
-      "previousClose": 68.31,
-      "lastUpdated": "2025-10-28T23:30:48.672Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "UnitedHealth Group Inc.",
     "symbol": "UNH",
     "notes": "Healthcare and insurance giant with expanding digital health initiatives.",
-    "priceDetails": {
-      "currentPrice": 367.84,
-      "change": 1.86,
-      "percentChange": 0.5082,
-      "highPrice": 381,
-      "lowPrice": 358.633,
-      "openPrice": 380.68,
-      "previousClose": 365.98,
-      "lastUpdated": "2025-10-28T23:30:49.846Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Pfizer Inc.",
     "symbol": "PFE",
     "notes": "Pharmaceutical leader with strong vaccine and oncology drug pipeline.",
-    "priceDetails": {
-      "currentPrice": 24.5,
-      "change": -0.27,
-      "percentChange": -1.09,
-      "highPrice": 24.78,
-      "lowPrice": 24.38,
-      "openPrice": 24.78,
-      "previousClose": 24.77,
-      "lastUpdated": "2025-10-28T23:30:51.091Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Oklo Inc.",
     "symbol": "OKLO",
     "notes": "Next-generation small modular nuclear reactors for AI data centers; Sam Altman-backed clean nuclear addressing exponential AI energy demands.",
-    "priceDetails": {
-      "currentPrice": 132.28,
-      "change": -5.15,
-      "percentChange": -3.7474,
-      "highPrice": 144.4,
-      "lowPrice": 131.2,
-      "openPrice": 138.1,
-      "previousClose": 137.43,
-      "lastUpdated": "2025-10-28T23:30:52.292Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Applied Digital Corporation",
     "symbol": "APLD",
     "notes": "High-performance computing and AI model training data center hosting infrastructure; purpose-built for AI/ML workloads with recurring revenue model.",
-    "priceDetails": {
-      "currentPrice": 34.33,
-      "change": -0.02,
-      "percentChange": -0.0582,
-      "highPrice": 37.17,
-      "lowPrice": 33.63,
-      "openPrice": 34.195,
-      "previousClose": 34.35,
-      "lastUpdated": "2025-10-28T23:30:53.470Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "MP Materials Corp.",
     "symbol": "MP",
     "notes": "Only US-based rare earth mining and processing at scale; essential for EV motors, wind turbines, military applications; China alternative with government support.",
-    "priceDetails": {
-      "currentPrice": 64.94,
-      "change": -0.63,
-      "percentChange": -0.9608,
-      "highPrice": 67.7778,
-      "lowPrice": 64.27,
-      "openPrice": 65.59,
-      "previousClose": 65.57,
-      "lastUpdated": "2025-10-28T23:30:54.676Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "USA Rare Earth, Inc.",
     "symbol": "USAR",
     "notes": "Heavy rare earth specialist; critical for defense applications including precision-guided munitions, jet engines, and satellites; DoD strategic mineral positioning.",
-    "priceDetails": {
-      "currentPrice": 20.13,
-      "change": -1.47,
-      "percentChange": -6.8056,
-      "highPrice": 22.17,
-      "lowPrice": 20.03,
-      "openPrice": 21.25,
-      "previousClose": 21.6,
-      "lastUpdated": "2025-10-28T23:30:55.877Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Protagonist Therapeutics, Inc.",
     "symbol": "PTGX",
     "notes": "Peptide-based therapies for inflammatory bowel disease and autoimmune conditions; strong Phase 2/3 clinical data with acquisition target potential.",
-    "priceDetails": {
-      "currentPrice": 78.51,
-      "change": 3.26,
-      "percentChange": 4.3322,
-      "highPrice": 78.78,
-      "lowPrice": 74.8,
-      "openPrice": 75.06,
-      "previousClose": 75.25,
-      "lastUpdated": "2025-10-28T23:30:57.056Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "ABIVAX Société Anonyme",
     "symbol": "ABVX",
     "notes": "Obefazimod for ulcerative colitis; late-stage approaching commercialization with 882% 52-week return indicating major catalyst; European biotech diversification.",
-    "priceDetails": {
-      "currentPrice": 94.245,
-      "change": -0.595,
-      "percentChange": -0.6274,
-      "highPrice": 97.1,
-      "lowPrice": 93.36,
-      "openPrice": 95.92,
-      "previousClose": 94.84,
-      "lastUpdated": "2025-10-28T23:30:58.240Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Perpetua Resources Corp.",
     "symbol": "PPTA",
     "notes": "Only US antimony mine (Stibnite Gold Project, Idaho); antimony essential for batteries, flame retardants, military; 95% of supply from China creates strategic opportunity.",
-    "priceDetails": {
-      "currentPrice": 25.38,
-      "change": 0.54,
-      "percentChange": 2.1739,
-      "highPrice": 26,
-      "lowPrice": 23.97,
-      "openPrice": 24.73,
-      "previousClose": 24.84,
-      "lastUpdated": "2025-10-28T23:30:59.414Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "NewAmsterdam Pharma Company N.V.",
     "symbol": "NAMS",
     "notes": "Obicetrapib for LDL cholesterol reduction; addresses cardiovascular disease (global #1 cause of death); late-stage trials with strong safety profile.",
-    "priceDetails": {
-      "currentPrice": 36.14,
-      "change": 0.1,
-      "percentChange": 0.2775,
-      "highPrice": 36.56,
-      "lowPrice": 35.6707,
-      "openPrice": 36.18,
-      "previousClose": 36.04,
-      "lastUpdated": "2025-10-28T23:31:00.674Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Mineralys Therapeutics, Inc.",
     "symbol": "MLYS",
     "notes": "Lorundrostat for treatment-resistant hypertension; addresses unmet need (30% of 1.3B hypertension patients don't respond to standard treatments).",
-    "priceDetails": {
-      "currentPrice": 40.67,
-      "change": 0.11,
-      "percentChange": 0.2712,
-      "highPrice": 41.37,
-      "lowPrice": 39.8034,
-      "openPrice": 40.34,
-      "previousClose": 40.56,
-      "lastUpdated": "2025-10-28T23:31:01.861Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Elastic N.V.",
     "symbol": "ESTC",
     "notes": "Elasticsearch for AI/ML data indexing and analysis; vector search capabilities for LLM/RAG applications; complements database layer for AI infrastructure stack.",
-    "priceDetails": {
-      "currentPrice": 87.22,
-      "change": -1.46,
-      "percentChange": -1.6464,
-      "highPrice": 90.18,
-      "lowPrice": 86.56,
-      "openPrice": 89.15,
-      "previousClose": 88.68,
-      "lastUpdated": "2025-10-28T23:31:03.039Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Energy Fuels",
     "symbol": "UUUU",
     "notes": "US uranium + rare earths; improving fuel cycle security",
-    "priceDetails": {
-      "currentPrice": 20.03,
-      "change": 0.93,
-      "percentChange": 4.8691,
-      "highPrice": 20.95,
-      "lowPrice": 19.21,
-      "openPrice": 19.71,
-      "previousClose": 19.1,
-      "lastUpdated": "2025-10-28T23:31:04.213Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Uranium Energy",
     "symbol": "UEC",
     "notes": "ISR-led, US-centric leverage to global nuclear demand gap",
-    "priceDetails": {
-      "currentPrice": 15.23,
-      "change": 1.91,
-      "percentChange": 14.3393,
-      "highPrice": 15.355,
-      "lowPrice": 13.86,
-      "openPrice": 14.13,
-      "previousClose": 13.32,
-      "lastUpdated": "2025-10-28T23:31:05.385Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "NuScale Power",
     "symbol": "SMR",
     "notes": "Small Modular Reactor commercialization; US-approved; policy tailwinds",
-    "priceDetails": {
-      "currentPrice": 42.12,
-      "change": 3.41,
-      "percentChange": 8.8091,
-      "highPrice": 44.48,
-      "lowPrice": 39.17,
-      "openPrice": 39.76,
-      "previousClose": 38.71,
-      "lastUpdated": "2025-10-28T23:31:06.568Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "NANO Nuclear Energy",
     "symbol": "NNE",
     "notes": "Microreactor developer; early stage high-beta nuclear exposure",
-    "priceDetails": {
-      "currentPrice": 44.14,
-      "change": 0.6,
-      "percentChange": 1.378,
-      "highPrice": 46.7,
-      "lowPrice": 43.34,
-      "openPrice": 44.06,
-      "previousClose": 43.54,
-      "lastUpdated": "2025-10-28T23:31:07.754Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Navitas Semiconductor",
     "symbol": "NVTS",
     "notes": "GaN/SiC semiconductors for AI power delivery",
-    "priceDetails": {
-      "currentPrice": 12.83,
-      "change": -1.08,
-      "percentChange": -7.7642,
-      "highPrice": 14.123,
-      "lowPrice": 12.605,
-      "openPrice": 13.74,
-      "previousClose": 13.91,
-      "lastUpdated": "2025-10-28T23:31:08.933Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Power Integrations",
     "symbol": "POWI",
     "notes": "Power ICs for AI servers, chargers, and renewables",
-    "priceDetails": {
-      "currentPrice": 42.66,
-      "change": -0.38,
-      "percentChange": -0.8829,
-      "highPrice": 43.12,
-      "lowPrice": 41.75,
-      "openPrice": 42.97,
-      "previousClose": 43.04,
-      "lastUpdated": "2025-10-28T23:31:10.112Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Fluence Energy",
     "symbol": "FLNC",
     "notes": "Grid-scale energy storage systems integrator",
-    "priceDetails": {
-      "currentPrice": 18.1,
-      "change": -0.64,
-      "percentChange": -3.4152,
-      "highPrice": 19.305,
-      "lowPrice": 17.9001,
-      "openPrice": 19.2,
-      "previousClose": 18.74,
-      "lastUpdated": "2025-10-28T23:31:11.294Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Eos Energy Enterprises",
     "symbol": "EOSE",
     "notes": "Zinc-based long-duration storage systems; speculative upside",
-    "priceDetails": {
-      "currentPrice": 15.01,
-      "change": -0.37,
-      "percentChange": -2.4057,
-      "highPrice": 16.04,
-      "lowPrice": 14.64,
-      "openPrice": 15.2,
-      "previousClose": 15.38,
-      "lastUpdated": "2025-10-28T23:31:12.474Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "IonQ",
     "symbol": "IONQ",
     "notes": "Trapped-ion quantum computing leader; early commercialization",
-    "priceDetails": {
-      "currentPrice": 57.15,
-      "change": -5.65,
-      "percentChange": -8.9968,
-      "highPrice": 64.57,
-      "lowPrice": 57.07,
-      "openPrice": 62.8,
-      "previousClose": 62.8,
-      "lastUpdated": "2025-10-28T23:31:13.667Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Rigetti Computing",
     "symbol": "RGTI",
     "notes": "Superconducting quantum chip developer; roadmap milestones ahead",
-    "priceDetails": {
-      "currentPrice": 37.07,
-      "change": -3.17,
-      "percentChange": -7.8777,
-      "highPrice": 42.93,
-      "lowPrice": 36.9911,
-      "openPrice": 40.045,
-      "previousClose": 40.24,
-      "lastUpdated": "2025-10-28T23:31:14.845Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Lithium Americas",
     "symbol": "LAC",
     "notes": "US lithium developer (Thacker Pass) with strong government support",
-    "priceDetails": {
-      "currentPrice": 5.8,
-      "change": -0.21,
-      "percentChange": -3.4942,
-      "highPrice": 6.05,
-      "lowPrice": 5.72,
-      "openPrice": 5.89,
-      "previousClose": 6.01,
-      "lastUpdated": "2025-10-28T23:31:16.021Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "The Metals Company",
     "symbol": "TMC",
     "notes": "Seabed polymetallic nodules; potential lithium/nickel source",
-    "priceDetails": {
-      "currentPrice": 6.99,
-      "change": 0.11,
-      "percentChange": 1.5988,
-      "highPrice": 7.02,
-      "lowPrice": 6.71,
-      "openPrice": 6.85,
-      "previousClose": 6.88,
-      "lastUpdated": "2025-10-28T23:31:17.218Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "U.S. Antimony Corp.",
     "symbol": "UAMY",
     "notes": "Critical antimony supply for batteries & defense; China-diversification play",
-    "priceDetails": {
-      "currentPrice": 9.14,
-      "change": -0.43,
-      "percentChange": -4.4932,
-      "highPrice": 9.68,
-      "lowPrice": 8.93,
-      "openPrice": 8.99,
-      "previousClose": 9.57,
-      "lastUpdated": "2025-10-28T23:31:18.398Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Almonty Industries",
     "symbol": "ALM",
     "notes": "Tungsten mining; key input for defense and heavy manufacturing",
-    "priceDetails": {
-      "currentPrice": 7.43,
-      "change": 0.75,
-      "percentChange": 11.2275,
-      "highPrice": 7.54,
-      "lowPrice": 7.02,
-      "openPrice": 7.27,
-      "previousClose": 6.68,
-      "lastUpdated": "2025-10-28T23:31:19.577Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "SoundHound AI",
     "symbol": "SOUN",
     "notes": "Voice AI infrastructure; automotive and consumer integrations",
-    "priceDetails": {
-      "currentPrice": 17.71,
-      "change": -0.62,
-      "percentChange": -3.3824,
-      "highPrice": 18.76,
-      "lowPrice": 17.5501,
-      "openPrice": 18.37,
-      "previousClose": 18.33,
-      "lastUpdated": "2025-10-28T23:31:20.757Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Recursion Pharmaceuticals",
     "symbol": "RXRX",
     "notes": "AI/ML-driven drug discovery; partnerships with Roche and Bayer.",
-    "priceDetails": {
-      "currentPrice": 5.91,
-      "change": -0.39,
-      "percentChange": -6.1905,
-      "highPrice": 6.25,
-      "lowPrice": 5.85,
-      "openPrice": 6.22,
-      "previousClose": 6.3,
-      "lastUpdated": "2025-10-28T23:31:21.932Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "SoundThinking Inc.",
     "symbol": "SSTI",
     "notes": "AI-powered public safety (ShotSpotter) and analytics for municipalities.",
-    "priceDetails": {
-      "currentPrice": 9.9,
-      "change": 0.21,
-      "percentChange": 2.1672,
-      "highPrice": 10,
-      "lowPrice": 9.65,
-      "openPrice": 9.69,
-      "previousClose": 9.69,
-      "lastUpdated": "2025-10-28T23:31:23.114Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Exscientia plc",
@@ -1074,31 +435,13 @@
     "company": "Absci Corporation",
     "symbol": "ABSI",
     "notes": "AI-native protein design and biologics engineering platform.",
-    "priceDetails": {
-      "currentPrice": 4.4,
-      "change": -0.1,
-      "percentChange": -2.2222,
-      "highPrice": 4.53,
-      "lowPrice": 4.35,
-      "openPrice": 4.51,
-      "previousClose": 4.5,
-      "lastUpdated": "2025-10-28T23:31:25.473Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Archer Aviation Inc.",
     "symbol": "ACHR",
     "notes": "eVTOL air taxi developer; nearing FAA certification milestones.",
-    "priceDetails": {
-      "currentPrice": 11.14,
-      "change": -0.2,
-      "percentChange": -1.7637,
-      "highPrice": 11.595,
-      "lowPrice": 11.03,
-      "openPrice": 11.34,
-      "previousClose": 11.34,
-      "lastUpdated": "2025-10-28T23:31:26.642Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Lilium N.V.",
@@ -1110,31 +453,13 @@
     "company": "Stem, Inc.",
     "symbol": "STEM",
     "notes": "AI software + storage for grid optimization and DER orchestration.",
-    "priceDetails": {
-      "currentPrice": 23.46,
-      "change": 0.94,
-      "percentChange": 4.1741,
-      "highPrice": 23.745,
-      "lowPrice": 22.3,
-      "openPrice": 22.98,
-      "previousClose": 22.52,
-      "lastUpdated": "2025-10-28T23:31:29.007Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Enovix Corporation",
     "symbol": "ENVX",
     "notes": "Silicon-anode battery technology targeting consumer & EV segments.",
-    "priceDetails": {
-      "currentPrice": 11.68,
-      "change": -0.49,
-      "percentChange": -4.0263,
-      "highPrice": 12.28,
-      "lowPrice": 11.615,
-      "openPrice": 12.165,
-      "previousClose": 12.17,
-      "lastUpdated": "2025-10-28T23:31:30.201Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Recogni Inc.",
@@ -1146,30 +471,12 @@
     "company": "UiPath Inc.",
     "symbol": "PATH",
     "notes": "Enterprise process automation with AI copilots; broad platform adoption.",
-    "priceDetails": {
-      "currentPrice": 16.16,
-      "change": -1.23,
-      "percentChange": -7.073,
-      "highPrice": 17.5,
-      "lowPrice": 16.11,
-      "openPrice": 17.38,
-      "previousClose": 17.39,
-      "lastUpdated": "2025-10-28T23:31:32.644Z"
-    }
+    "priceDetails": null
   },
   {
     "company": "Samsara Inc.",
     "symbol": "IOT",
     "notes": "Industrial IoT telemetry & analytics; AI for fleets/operations.",
-    "priceDetails": {
-      "currentPrice": 39.99,
-      "change": 0.08,
-      "percentChange": 0.2005,
-      "highPrice": 40.72,
-      "lowPrice": 39.835,
-      "openPrice": 40,
-      "previousClose": 39.91,
-      "lastUpdated": "2025-10-28T23:31:33.840Z"
-    }
+    "priceDetails": null
   }
 ]
